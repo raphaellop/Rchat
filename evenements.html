@@ -63,8 +63,8 @@ const EVENTS_TABLE = "rchat_events";
 const ANSWERS_TABLE = "rchat_qcm_reponses";
 const $ = s => document.querySelector(s);
 const $$ = s => [...document.querySelectorAll(s)];
-const configured = () => SUPABASE_URL.startsWith("https://") && SUPABASE_ANON_KEY.length > 20;
-function headers(extra={}){return {apikey:SUPABASE_ANON_KEY,Authorization:"Bearer "+SUPABASE_ANON_KEY,...extra};}
+const configured = () => SUPABASE_URL.startsWith("https://iqqllfcwdisomsyypeuu.supabase.co") && sb_publishable_XE9etqdqqg7BmLronBNgTw_1tkHblfk.length > 20;
+function headers(extra={}){return {apikey:sb_publishable_XE9etqdqqg7BmLronBNgTw_1tkHblfk,Authorization:"Bearer "+sb_publishable_XE9etqdqqg7BmLronBNgTw_1tkHblfk,...extra};}
 function setStatus(message,type=""){const el=$("#formStatus");el.textContent=message;el.className="status "+type;}
 function escapeHTML(v){return String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
 function formatDate(value){if(!value)return "Date à confirmer";const d=new Date(value);return Number.isNaN(d.getTime())?"Date à confirmer":new Intl.DateTimeFormat("fr-FR",{dateStyle:"long",timeStyle:"short"}).format(d);}
