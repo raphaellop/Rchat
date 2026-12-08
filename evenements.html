@@ -1,3 +1,4 @@
+```html
 <!doctype html>
 <html lang="fr">
 <head>
@@ -9,115 +10,614 @@
 <link rel="stylesheet" href="rchat-global.css">
 <style>
 :root{--bg:#070b19;--panel:rgba(15,25,52,.78);--line:#b9caff25;--txt:#edf2ff;--muted:#a7b5d2;--cyan:#75e8d7;--blue:#438fff;--purple:#9575ff}
-*{box-sizing:border-box}body{margin:0;min-height:100vh;color:var(--txt);font:15px/1.55 Inter,system-ui,-apple-system,Segoe UI,sans-serif;background:radial-gradient(ellipse at 10% 0%,#176c6640,transparent 38%),radial-gradient(ellipse at 90% 10%,#6344a044,transparent 34%),var(--bg)}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;color:var(--txt);font:15px/1.55 Inter,system-ui,-apple-system,Segoe UI,sans-serif;background:radial-gradient(ellipse at 10% 0%,#176c6640,transparent 38%),radial-gradient(ellipse at 90% 10%,#6344a044,transparent 34%),var(--bg)}
 header.top{display:flex;align-items:center;justify-content:space-between;gap:18px;padding:12px clamp(14px,3vw,38px);flex-wrap:wrap;border-bottom:1px solid #ffffff0d}
-.brand{display:flex;align-items:center;gap:11px;color:#fff;text-decoration:none;font-weight:900;font-size:1.12rem}.mark{display:grid;place-items:center;width:42px;height:42px;border-radius:15px;background:linear-gradient(135deg,#67b7ff,#9575ff 65%,#64e2df);font-weight:950;color:#071020}.brand small{display:block;color:#9eafd0;font-size:.62rem;letter-spacing:.16em}.nav{display:flex;gap:5px;align-items:center;overflow:auto}.nav a{padding:9px 12px;color:#b9c7e4;font-size:.86rem;text-decoration:none;border-radius:999px;white-space:nowrap}.nav a.active,.nav a:hover{background:#ffffff12;color:white}
-.wrap{width:min(1120px,calc(100% - 30px));margin:34px auto 70px}.hero{padding:24px 0 28px}.eyebrow{color:var(--cyan);font-weight:850;font-size:.76rem;letter-spacing:.16em}.hero h1{font-size:clamp(2.1rem,5vw,3.8rem);line-height:1.02;letter-spacing:-.06em;margin:12px 0}.gradient{background:linear-gradient(100deg,#75e8d7,#8db8ff,#b49aff);background-clip:text;color:transparent}.hero p{color:var(--muted);max-width:680px;line-height:1.7}
-.tabs{display:flex;gap:8px;flex-wrap:wrap;margin:5px 0 20px}.tab{border:1px solid var(--line);border-radius:999px;padding:10px 16px;color:#cbd8f4;background:#ffffff08;font-weight:750;cursor:pointer}.tab.active{background:linear-gradient(110deg,#438fff,#8b70ff);border-color:transparent;color:white}
-.grid{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(290px,.85fr);gap:17px}.panel{border:1px solid var(--line);border-radius:23px;background:var(--panel);backdrop-filter:blur(18px);padding:22px;box-shadow:0 18px 55px #0003}.panel h2{margin:0 0 7px;font-size:1.18rem}.muted{color:var(--muted)}.event{padding:17px;border:1px solid var(--line);border-radius:17px;background:#ffffff08;margin-top:13px}.event-top{display:flex;justify-content:space-between;gap:10px;align-items:center;flex-wrap:wrap}.tag{font-size:.72rem;padding:5px 9px;border-radius:999px;background:#5fe0c21a;color:#83ead2;border:1px solid #5fe0c233}.event h3{margin:10px 0 5px}.event p{margin:4px 0;color:var(--muted)}.event-meta{font-size:.83rem;color:#c2cde6}.empty{padding:22px;border:1px dashed #9eb8e744;border-radius:17px;color:var(--muted);margin-top:15px;text-align:center}
-label{display:block;color:#cbd8f4;font-size:.88rem;font-weight:700;margin:15px 0 7px}input[type=text],textarea,select{width:100%;border:1px solid var(--line);border-radius:13px;background:#080f23;color:#fff;padding:12px 13px;font:inherit}textarea{min-height:90px;resize:vertical}.option{display:flex;align-items:flex-start;gap:10px;margin:9px 0;padding:11px;border:1px solid var(--line);border-radius:13px;background:#ffffff06;cursor:pointer}.option:has(input:checked){border-color:#75e8d7;background:#75e8d711}.option input{margin-top:4px;accent-color:#75e8d7}.actions{display:flex;gap:9px;flex-wrap:wrap;margin-top:17px}.btn{border:0;border-radius:13px;padding:12px 17px;background:linear-gradient(110deg,#438fff,#8b70ff);color:#fff;font-weight:850;cursor:pointer}.btn.secondary{background:#ffffff10;border:1px solid var(--line)}.btn:disabled{opacity:.55;cursor:not-allowed}.notice{border:1px solid #82b5ff30;background:#82b5ff0d;border-radius:14px;padding:12px;color:#b9c9e8;font-size:.84rem;line-height:1.55;margin-top:14px}.status{font-size:.86rem;margin-top:12px;min-height:22px}.status.ok{color:#83ead2}.status.err{color:#ff9aa8}.hidden{display:none!important}.scale{display:flex;gap:8px}.scale label{flex:1;text-align:center;border:1px solid var(--line);border-radius:12px;padding:10px;margin:5px 0}.scale input{accent-color:#75e8d7}.section-title{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}.small{font-size:.8rem}
-@media(max-width:780px){.grid{grid-template-columns:1fr}.nav{width:100%;order:3}.panel{padding:17px}.wrap{margin-top:22px}}
+.brand{display:flex;align-items:center;gap:11px;color:#fff;text-decoration:none;font-weight:900;font-size:1.12rem}
+.mark{display:grid;place-items:center;width:42px;height:42px;border-radius:15px;background:linear-gradient(135deg,#67b7ff,#9575ff 65%,#64e2df);font-weight:950;color:#071020}
+.brand small{display:block;color:#9eafd0;font-size:.62rem;letter-spacing:.16em}
+.nav{display:flex;gap:5px;align-items:center;overflow:auto}
+.nav a{padding:9px 12px;color:#b9c7e4;font-size:.86rem;text-decoration:none;border-radius:999px;white-space:nowrap}
+.nav a.active,.nav a:hover{background:#ffffff12;color:white}
+.wrap{width:min(1120px,calc(100% - 30px));margin:34px auto 70px}
+.hero{padding:24px 0 28px}
+.eyebrow{color:var(--cyan);font-weight:850;font-size:.76rem;letter-spacing:.16em}
+.hero h1{font-size:clamp(2.1rem,5vw,3.8rem);line-height:1.02;letter-spacing:-.06em;margin:12px 0}
+.gradient{background:linear-gradient(100deg,#75e8d7,#8db8ff,#b49aff);background-clip:text;color:transparent}
+.hero p{color:var(--muted);max-width:680px;line-height:1.7}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin:5px 0 20px}
+.tab{border:1px solid var(--line);border-radius:999px;padding:10px 16px;color:#cbd8f4;background:#ffffff08;font-weight:750;cursor:pointer}
+.tab.active{background:linear-gradient(110deg,#438fff,#8b70ff);border-color:transparent;color:white}
+.grid{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(290px,.85fr);gap:17px}
+.panel{border:1px solid var(--line);border-radius:23px;background:var(--panel);backdrop-filter:blur(18px);padding:22px;box-shadow:0 18px 55px #0003}
+.panel h2{margin:0 0 7px;font-size:1.18rem}
+.muted{color:var(--muted)}
+.event{padding:17px;border:1px solid var(--line);border-radius:17px;background:#ffffff08;margin-top:13px}
+.event-top{display:flex;justify-content:space-between;gap:10px;align-items:center;flex-wrap:wrap}
+.tag{font-size:.72rem;padding:5px 9px;border-radius:999px;background:#5fe0c21a;color:#83ead2;border:1px solid #5fe0c233}
+.event h3{margin:10px 0 5px}
+.event p{margin:4px 0;color:var(--muted)}
+.event-meta{font-size:.83rem;color:#c2cde6}
+.empty{padding:22px;border:1px dashed #9eb8e744;border-radius:17px;color:var(--muted);margin-top:15px;text-align:center}
+label{display:block;color:#cbd8f4;font-size:.88rem;font-weight:700;margin:15px 0 7px}
+input[type=text],textarea,select{width:100%;border:1px solid var(--line);border-radius:13px;background:#080f23;color:#fff;padding:12px 13px;font:inherit}
+textarea{min-height:90px;resize:vertical}
+.option{display:flex;align-items:flex-start;gap:10px;margin:9px 0;padding:11px;border:1px solid var(--line);border-radius:13px;background:#ffffff06;cursor:pointer}
+.option:has(input:checked){border-color:#75e8d7;background:#75e8d711}
+.option input{margin-top:4px;accent-color:#75e8d7}
+.actions{display:flex;gap:9px;flex-wrap:wrap;margin-top:17px}
+.btn{border:0;border-radius:13px;padding:12px 17px;background:linear-gradient(110deg,#438fff,#8b70ff);color:#fff;font-weight:850;cursor:pointer}
+.btn.secondary{background:#ffffff10;border:1px solid var(--line)}
+.btn:disabled{opacity:.55;cursor:not-allowed}
+.notice{border:1px solid #82b5ff30;background:#82b5ff0d;border-radius:14px;padding:12px;color:#b9c9e8;font-size:.84rem;line-height:1.55;margin-top:14px}
+.status{font-size:.86rem;margin-top:12px;min-height:22px}
+.status.ok{color:#83ead2}
+.status.err{color:#ff9aa8}
+.hidden{display:none!important}
+.scale{display:flex;gap:8px}
+.scale label{flex:1;text-align:center;border:1px solid var(--line);border-radius:12px;padding:10px;margin:5px 0}
+.scale input{accent-color:#75e8d7}
+.section-title{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.small{font-size:.8rem}
+@media(max-width:780px){
+.grid{grid-template-columns:1fr}
+.nav{width:100%;order:3}
+.panel{padding:17px}
+.wrap{margin-top:22px}
+}
 </style>
 </head>
 <body>
+
 <header class="top">
-<a class="brand" href="index.html"><span class="mark">R</span><span>Rchat<small>COMMUNITY SPACE</small></span></a>
-<nav class="nav" aria-label="Navigation principale"><a href="index.html">Accueil</a><a href="chat.html">Chat</a><a class="active" href="evenements.html">Évènements</a><a href="defis.html">Défis</a><a href="ia.html">IA</a><a href="conversations.html">CODE CHAT</a><a href="profil.html">Profil</a><a href="premium.html">Rchat+</a></nav>
+<a class="brand" href="index.html">
+<span class="mark">R</span>
+<span>Rchat<small>COMMUNITY SPACE</small></span>
+</a>
+<nav class="nav" aria-label="Navigation principale">
+<a href="index.html">Accueil</a>
+<a href="chat.html">Chat</a>
+<a class="active" href="evenements.html">Évènements</a>
+<a href="defis.html">Défis</a>
+<a href="ia.html">IA</a>
+<a href="conversations.html">CODE CHAT</a>
+<a href="profil.html">Profil</a>
+<a href="premium.html">Rchat+</a>
+</nav>
 </header>
+
 <main class="wrap">
-<section class="hero"><div class="eyebrow">LA VIE DE LA COMMUNAUTÉ</div><h1>Évènements <span class="gradient">& sondages</span></h1><p>Découvre les activités de Rchat, partage tes idées et aide la communauté à choisir les prochaines nouveautés. Tes réponses sont enregistrées dans la base Supabase lorsque la connexion est configurée.</p></section>
-<div class="tabs" role="tablist"><button class="tab active" data-tab="events" type="button">Évènements</button><button class="tab" data-tab="survey" type="button">Donner mon avis</button></div>
-<section id="eventsView" class="grid">
-<div class="panel"><div class="section-title"><div><h2>Évènements à découvrir</h2><p class="muted">Les activités publiées par l'équipe Rchat apparaissent ici.</p></div><span class="tag" id="eventCount">Chargement…</span></div><div id="eventList"><div class="empty">Chargement des évènements…</div></div><div class="notice">Les évènements sont gérés dans Supabase. Seuls ceux marqués comme publiés sont visibles publiquement.</div></div>
-<aside class="panel"><h2>La communauté décide</h2><p class="muted">Un sondage rapide permet de mieux préparer les prochains rendez-vous.</p><div class="event"><span class="tag">SONDAGE</span><h3>Quel évènement aimerais-tu ?</h3><p>Jeux, créations, discussions ou quiz : donne ton avis dans l'onglet « Donner mon avis ».</p><button class="btn" type="button" id="goSurvey">Participer au sondage</button></div><div class="notice">Aucune réponse n'est publiée avec ton adresse e-mail. Le formulaire enregistre uniquement les réponses et le pseudo saisi.</div></aside>
+
+<section class="hero">
+<div class="eyebrow">LA VIE DE LA COMMUNAUTÉ</div>
+<h1>Évènements <span class="gradient">& sondages</span></h1>
+<p>Découvre les activités de Rchat, partage tes idées et aide la communauté à choisir les prochaines nouveautés. Tes réponses sont enregistrées dans la base Supabase lorsque la connexion est configurée.</p>
 </section>
+
+<div class="tabs" role="tablist">
+<button class="tab active" data-tab="events" type="button">Évènements</button>
+<button class="tab" data-tab="survey" type="button">Donner mon avis</button>
+</div>
+
+<section id="eventsView" class="grid">
+
+<div class="panel">
+<div class="section-title">
+<div>
+<h2>Évènements à découvrir</h2>
+<p class="muted">Les activités publiées par l'équipe Rchat apparaissent ici.</p>
+</div>
+<span class="tag" id="eventCount">Chargement…</span>
+</div>
+
+<div id="eventList">
+<div class="empty">Chargement des évènements…</div>
+</div>
+
+<div class="notice">
+Les évènements sont gérés dans Supabase. Seuls ceux marqués comme publiés sont visibles publiquement.
+</div>
+</div>
+
+<aside class="panel">
+<h2>La communauté décide</h2>
+<p class="muted">Un sondage rapide permet de mieux préparer les prochains rendez-vous.</p>
+
+<div class="event">
+<span class="tag">SONDAGE</span>
+<h3>Quel évènement aimerais-tu ?</h3>
+<p>Jeux, créations, discussions ou quiz : donne ton avis dans l'onglet « Donner mon avis ».</p>
+<button class="btn" type="button" id="goSurvey">Participer au sondage</button>
+</div>
+
+<div class="notice">
+Aucune réponse n'est publiée avec ton adresse e-mail. Le formulaire enregistre uniquement les réponses et le pseudo saisi.
+</div>
+</aside>
+
+</section>
+
 <section id="surveyView" class="grid hidden">
-<div class="panel"><h2>Et maintenant, on fait quoi pour Rchat ?</h2><p class="muted">Quelques questions pour orienter les prochaines améliorations.</p>
+
+<div class="panel">
+<h2>Et maintenant, on fait quoi pour Rchat ?</h2>
+<p class="muted">Quelques questions pour orienter les prochaines améliorations.</p>
+
 <form id="surveyForm">
-<label for="nickname">Ton pseudo</label><input id="nickname" type="text" maxlength="30" autocomplete="nickname" placeholder="Ton pseudo" required>
-<div class="event"><h3>1. Aujourd'hui, Rchat a surtout besoin de…</h3>
+
+<label for="nickname">Ton pseudo</label>
+<input id="nickname" type="text" maxlength="30" autocomplete="nickname" placeholder="Ton pseudo" required>
+
+<div class="event">
+<h3>1. Aujourd'hui, Rchat a surtout besoin de…</h3>
 <label class="option"><input type="radio" name="priorite" value="fond" required> Améliorer le fond : vitesse, stabilité, sécurité, design</label>
 <label class="option"><input type="radio" name="priorite" value="module"> Créer un nouveau module</label>
-<label class="option"><input type="radio" name="priorite" value="autre"> Autre chose</label></div>
-<div class="event hidden" id="fondBox"><h3>2. Côté fond, qu'est-ce qui compte le plus ?</h3><p class="muted small">Plusieurs choix possibles.</p>
-<label class="option"><input type="checkbox" name="chantiers_fond" value="vitesse"> Rapidité et fluidité du chat</label><label class="option"><input type="checkbox" name="chantiers_fond" value="bugs"> Moins de bugs et plus de stabilité</label><label class="option"><input type="checkbox" name="chantiers_fond" value="securite"> Sécurité et filtre d'insultes</label><label class="option"><input type="checkbox" name="chantiers_fond" value="design"> Design et lisibilité</label><label class="option"><input type="checkbox" name="chantiers_fond" value="notifs"> Notifications</label><label class="option"><input type="checkbox" name="chantiers_fond" value="recherche"> Recherche dans les messages</label><label class="option"><input type="checkbox" name="chantiers_fond" value="admin"> Outils d'administration</label></div>
-<div class="event hidden" id="moduleBox"><h3>2. Quel nouveau module te ferait le plus envie ?</h3><p class="muted small">Plusieurs choix possibles.</p>
-<label class="option"><input type="checkbox" name="modules" value="jeux"> Jeux et défis</label><label class="option"><input type="checkbox" name="modules" value="ia"> Assistant IA</label><label class="option"><input type="checkbox" name="modules" value="vocal"> Salons vocaux et appels</label><label class="option"><input type="checkbox" name="modules" value="profils"> Profils, amis et badges</label><label class="option"><input type="checkbox" name="modules" value="boutique"> Boutique et Rchat+</label><label class="option"><input type="checkbox" name="modules" value="autre" id="otherModule"> Un autre module</label>
-<div id="otherModuleBox" class="hidden"><label for="moduleOther">Précise ton idée</label><input id="moduleOther" type="text" maxlength="200" placeholder="Le module que tu imagines…"></div></div>
-<div class="event"><h3>3. Qu'est-ce qui te gêne le plus aujourd'hui ?</h3><select id="gene"><option value="">Pas de réponse</option><option value="rien">Rien, tout va bien</option><option value="lent">C'est parfois lent</option><option value="bug">Des bugs</option><option value="manque">Il manque des fonctionnalités</option><option value="moderation">La modération</option></select></div>
-<div class="event"><h3>4. Le chat en direct, c'est comment ?</h3><p class="muted small">1 = pas fluide, 5 = très fluide.</p><div class="scale" id="scale"></div></div>
-<div class="event"><h3>5. Tu utilises Rchat…</h3><select id="frequence"><option value="">Pas de réponse</option><option value="jour">Tous les jours</option><option value="semaine">Chaque semaine</option><option value="rare">Rarement</option><option value="premiere">C'est ma première fois</option></select>
-<h3 style="margin-top:18px">6. Sur quel appareil ?</h3><select id="appareil"><option value="">Pas de réponse</option><option value="mobile">Téléphone</option><option value="pc">Ordinateur</option><option value="les2">Les deux</option></select></div>
-<div class="event"><h3>7. Une idée ou un commentaire ?</h3><textarea id="commentaire" maxlength="600" placeholder="Ton idée (facultatif)…"></textarea></div>
-<div class="actions"><button class="btn" id="submitBtn" type="submit">Envoyer mes réponses</button><button class="btn secondary" type="reset">Effacer</button></div><div id="formStatus" class="status" role="status" aria-live="polite"></div>
-</form></div>
-<aside class="panel"><h2>Comment ça fonctionne ?</h2><p class="muted">Tes réponses servent à comprendre ce que la communauté souhaite voir évoluer.</p><div class="event"><span class="tag">1 — TU RÉPONDS</span><p>Le formulaire adapte les questions selon tes choix.</p></div><div class="event"><span class="tag">2 — SUPABASE</span><p>Les réponses sont enregistrées dans la table <code>rchat_qcm_reponses</code>.</p></div><div class="event"><span class="tag">3 — EXPLOITATION</span><p>Les résultats peuvent ensuite être consultés depuis le tableau de bord Supabase.</p></div><div class="notice">Configure l'URL du projet et la clé anon publique dans le bloc de configuration du fichier. Ne mets jamais une clé <code>service_role</code> dans une page HTML.</div></aside>
+<label class="option"><input type="radio" name="priorite" value="autre"> Autre chose</label>
+</div>
+
+<div class="event hidden" id="fondBox">
+<h3>2. Côté fond, qu'est-ce qui compte le plus ?</h3>
+<p class="muted small">Plusieurs choix possibles.</p>
+<label class="option"><input type="checkbox" name="chantiers_fond" value="vitesse"> Rapidité et fluidité du chat</label>
+<label class="option"><input type="checkbox" name="chantiers_fond" value="bugs"> Moins de bugs et plus de stabilité</label>
+<label class="option"><input type="checkbox" name="chantiers_fond" value="securite"> Sécurité et filtre d'insultes</label>
+<label class="option"><input type="checkbox" name="chantiers_fond" value="design"> Design et lisibilité</label>
+<label class="option"><input type="checkbox" name="chantiers_fond" value="notifs"> Notifications</label>
+<label class="option"><input type="checkbox" name="chantiers_fond" value="recherche"> Recherche dans les messages</label>
+<label class="option"><input type="checkbox" name="chantiers_fond" value="admin"> Outils d'administration</label>
+</div>
+
+<div class="event hidden" id="moduleBox">
+<h3>2. Quel nouveau module te ferait le plus envie ?</h3>
+<p class="muted small">Plusieurs choix possibles.</p>
+<label class="option"><input type="checkbox" name="modules" value="jeux"> Jeux et défis</label>
+<label class="option"><input type="checkbox" name="modules" value="ia"> Assistant IA</label>
+<label class="option"><input type="checkbox" name="modules" value="vocal"> Salons vocaux et appels</label>
+<label class="option"><input type="checkbox" name="modules" value="profils"> Profils, amis et badges</label>
+<label class="option"><input type="checkbox" name="modules" value="boutique"> Boutique et Rchat+</label>
+<label class="option"><input type="checkbox" name="modules" value="autre" id="otherModule"> Un autre module</label>
+
+<div id="otherModuleBox" class="hidden">
+<label for="moduleOther">Précise ton idée</label>
+<input id="moduleOther" type="text" maxlength="200" placeholder="Le module que tu imagines…">
+</div>
+</div>
+
+<div class="event">
+<h3>3. Qu'est-ce qui te gêne le plus aujourd'hui ?</h3>
+<select id="gene">
+<option value="">Pas de réponse</option>
+<option value="rien">Rien, tout va bien</option>
+<option value="lent">C'est parfois lent</option>
+<option value="bug">Des bugs</option>
+<option value="manque">Il manque des fonctionnalités</option>
+<option value="moderation">La modération</option>
+</select>
+</div>
+
+<div class="event">
+<h3>4. Le chat en direct, c'est comment ?</h3>
+<p class="muted small">1 = pas fluide, 5 = très fluide.</p>
+<div class="scale" id="scale"></div>
+</div>
+
+<div class="event">
+<h3>5. Tu utilises Rchat…</h3>
+<select id="frequence">
+<option value="">Pas de réponse</option>
+<option value="jour">Tous les jours</option>
+<option value="semaine">Chaque semaine</option>
+<option value="rare">Rarement</option>
+<option value="premiere">C'est ma première fois</option>
+</select>
+
+<h3 style="margin-top:18px">6. Sur quel appareil ?</h3>
+<select id="appareil">
+<option value="">Pas de réponse</option>
+<option value="mobile">Téléphone</option>
+<option value="pc">Ordinateur</option>
+<option value="les2">Les deux</option>
+</select>
+</div>
+
+<div class="event">
+<h3>7. Une idée ou un commentaire ?</h3>
+<textarea id="commentaire" maxlength="600" placeholder="Ton idée (facultatif)…"></textarea>
+</div>
+
+<div class="actions">
+<button class="btn" id="submitBtn" type="submit">Envoyer mes réponses</button>
+<button class="btn secondary" type="reset">Effacer</button>
+</div>
+
+<div id="formStatus" class="status" role="status" aria-live="polite"></div>
+
+</form>
+</div>
+
+<aside class="panel">
+<h2>Comment ça fonctionne ?</h2>
+<p class="muted">Tes réponses servent à comprendre ce que la communauté souhaite voir évoluer.</p>
+
+<div class="event">
+<span class="tag">1 — TU RÉPONDS</span>
+<p>Le formulaire adapte les questions selon tes choix.</p>
+</div>
+
+<div class="event">
+<span class="tag">2 — SUPABASE</span>
+<p>Les réponses sont enregistrées dans la table <code>rchat_qcm_reponses</code>.</p>
+</div>
+
+<div class="event">
+<span class="tag">3 — EXPLOITATION</span>
+<p>Les résultats peuvent ensuite être consultés depuis le tableau de bord Supabase.</p>
+</div>
+
+<div class="notice">
+Configure l'URL du projet et la clé publique dans le bloc de configuration du fichier. Ne mets jamais une clé <code>service_role</code> dans une page HTML.
+</div>
+</aside>
+
 </section>
 </main>
+
 <script src="rchat-global.js"></script>
+
 <script>
-/* CONFIGURATION SUPABASE : Settings > API. Utiliser uniquement la clé anon/public. */
-const SUPABASE_URL = "";
-const SUPABASE_ANON_KEY = "";
+
+/* ==========================================
+   CONFIGURATION SUPABASE RCHAT
+========================================== */
+
+const SUPABASE_URL = "https://iqqllfcwdisomsyypeuu.supabase.co";
+
+const SUPABASE_ANON_KEY = "sb_publishable_XE9etqdqqg7BmLronBNgTw_1tkHblfk";
+
 const EVENTS_TABLE = "rchat_events";
 const ANSWERS_TABLE = "rchat_qcm_reponses";
+
 const $ = s => document.querySelector(s);
 const $$ = s => [...document.querySelectorAll(s)];
-const configured = () => SUPABASE_URL.startsWith("https://iqqllfcwdisomsyypeuu.supabase.co") && sb_publishable_XE9etqdqqg7BmLronBNgTw_1tkHblfk.length > 20;
-function headers(extra={}){return {apikey:sb_publishable_XE9etqdqqg7BmLronBNgTw_1tkHblfk,Authorization:"Bearer "+sb_publishable_XE9etqdqqg7BmLronBNgTw_1tkHblfk,...extra};}
-function setStatus(message,type=""){const el=$("#formStatus");el.textContent=message;el.className="status "+type;}
-function escapeHTML(v){return String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
-function formatDate(value){if(!value)return "Date à confirmer";const d=new Date(value);return Number.isNaN(d.getTime())?"Date à confirmer":new Intl.DateTimeFormat("fr-FR",{dateStyle:"long",timeStyle:"short"}).format(d);}
-function showTab(tab){const events=tab==="events";$("#eventsView").classList.toggle("hidden",!events);$("#surveyView").classList.toggle("hidden",events);$$(".tab").forEach(b=>b.classList.toggle("active",b.dataset.tab===tab));}
-$$(".tab").forEach(b=>b.addEventListener("click",()=>showTab(b.dataset.tab)));
+
+const configured = () =>
+  SUPABASE_URL.startsWith("https://") &&
+  SUPABASE_ANON_KEY.length > 20;
+
+function headers(extra = {}) {
+  return {
+    apikey: SUPABASE_ANON_KEY,
+    Authorization: "Bearer " + SUPABASE_ANON_KEY,
+    ...extra
+  };
+}
+
+function setStatus(message,type="") {
+  const el = $("#formStatus");
+  el.textContent = message;
+  el.className = "status " + type;
+}
+
+function escapeHTML(v) {
+  return String(v ?? "").replace(/[&<>"']/g,c=>({
+    "&":"&amp;",
+    "<":"&lt;",
+    ">":"&gt;",
+    '"':"&quot;",
+    "'":"&#39;"
+  }[c]));
+}
+
+function formatDate(value) {
+  if(!value) return "Date à confirmer";
+  const d = new Date(value);
+  return Number.isNaN(d.getTime())
+    ? "Date à confirmer"
+    : new Intl.DateTimeFormat("fr-FR",{
+        dateStyle:"long",
+        timeStyle:"short"
+      }).format(d);
+}
+
+/* ==========================================
+   NAVIGATION ENTRE LES ONGLETS
+========================================== */
+
+function showTab(tab) {
+  const events = tab === "events";
+
+  $("#eventsView").classList.toggle("hidden",!events);
+  $("#surveyView").classList.toggle("hidden",events);
+
+  $$(".tab").forEach(b =>
+    b.classList.toggle("active",b.dataset.tab===tab)
+  );
+}
+
+$$(".tab").forEach(b =>
+  b.addEventListener("click",()=>showTab(b.dataset.tab))
+);
+
 $("#goSurvey").addEventListener("click",()=>showTab("survey"));
-$$('input[name="priorite"]').forEach(i=>i.addEventListener("change",()=>{const v=$('input[name="priorite"]:checked')?.value;$("#fondBox").classList.toggle("hidden",v!=="fond");$("#moduleBox").classList.toggle("hidden",v!=="module");}));
-$("#otherModule").addEventListener("change",()=>$("#otherModuleBox").classList.toggle("hidden",!$("#otherModule").checked));
-[1,2,3,4,5].forEach(n=>{const label=document.createElement("label");label.innerHTML=`<input type="radio" name="fluidite" value="${n}"> ${n}`;$("#scale").append(label);});
-async function loadEvents(){
- const list=$("#eventList"),count=$("#eventCount");
- if(!configured()){list.innerHTML='<div class="empty">Connecte Supabase pour afficher les évènements publiés.</div>';count.textContent="Non connecté";return;}
- try{
-  const url=SUPABASE_URL.replace(/\/$/,"")+"/rest/v1/"+EVENTS_TABLE+"?select=id,title,description,category,starts_at,location&published=eq.true&order=starts_at.asc";
-  const r=await fetch(url,{headers:headers()});if(!r.ok)throw new Error("HTTP "+r.status);
-  const rows=await r.json();count.textContent=rows.length+" évènement"+(rows.length>1?"s":"");
-  if(!rows.length){list.innerHTML='<div class="empty">Aucun évènement publié pour le moment. Reviens bientôt !</div>';return;}
-  list.innerHTML=rows.map(e=>`<article class="event"><div class="event-top"><span class="tag">${escapeHTML(e.category||"COMMUNAUTÉ")}</span><span class="event-meta">${escapeHTML(formatDate(e.starts_at))}</span></div><h3>${escapeHTML(e.title)}</h3><p>${escapeHTML(e.description||"Plus d'informations bientôt.")}</p>${e.location?`<p class="event-meta">Lieu : ${escapeHTML(e.location)}</p>`:""}</article>`).join("");
- }catch(err){count.textContent="Erreur";list.innerHTML='<div class="empty">Impossible de charger les évènements. Vérifie les tables, les règles RLS et la configuration Supabase.</div>';console.error(err);}
-}
-function collect(){
- const priorite=$('input[name="priorite"]:checked')?.value;
- return {
-  pseudo:$("#nickname").value.trim(),priorite,
-  chantiers_fond:priorite==="fond"?$$('input[name="chantiers_fond"]:checked').map(x=>x.value):[],
-  modules:priorite==="module"?$$('input[name="modules"]:checked').map(x=>x.value):[],
-  module_autre:priorite==="module"&&$("#otherModule").checked?$("#moduleOther").value.trim()||null:null,
-  gene:$("#gene").value||null,
-  fluidite:Number($('input[name="fluidite"]:checked')?.value)||null,
-  frequence:$("#frequence").value||null,appareil:$("#appareil").value||null,
-  commentaire:$("#commentaire").value.trim()||null
- };
-}
-function validate(p){
- if(!p.pseudo)return "Indique ton pseudo.";
- if(!p.priorite)return "Choisis la priorité principale.";
- if(p.priorite==="module"&&!p.modules.length)return "Choisis au moins un module.";
- if(p.modules.includes("autre")&&!p.module_autre)return "Précise le module que tu imagines.";
- if(p.priorite==="autre"&&!p.commentaire)return "Précise ce que tu imagines dans le commentaire.";
- return "";
-}
-$("#surveyForm").addEventListener("submit",async e=>{
- e.preventDefault();const p=collect(),err=validate(p);if(err){setStatus(err,"err");return;}
- if(!configured()){setStatus("Supabase n'est pas configuré. Ajoute l'URL et la clé anon publique dans le fichier HTML.","err");return;}
- const btn=$("#submitBtn");btn.disabled=true;setStatus("Enregistrement de tes réponses…");
- try{
-  const r=await fetch(SUPABASE_URL.replace(/\/$/,"")+"/rest/v1/"+ANSWERS_TABLE,{method:"POST",headers:headers({"Content-Type":"application/json",Prefer:"return=minimal"}),body:JSON.stringify(p)});
-  if(!r.ok){const detail=await r.text();throw new Error("Erreur "+r.status+" : "+detail.slice(0,250));}
-  setStatus("Merci "+p.pseudo+" ! Tes réponses ont bien été enregistrées.","ok");$("#surveyForm").reset();$("#fondBox").classList.add("hidden");$("#moduleBox").classList.add("hidden");$("#otherModuleBox").classList.add("hidden");
- }catch(err){console.error(err);setStatus("Enregistrement impossible. "+err.message,"err");}
- finally{btn.disabled=false;}
+
+/* ==========================================
+   QUESTIONS CONDITIONNELLES
+========================================== */
+
+$$('input[name="priorite"]').forEach(i => {
+  i.addEventListener("change",()=>{
+    const v = $('input[name="priorite"]:checked')?.value;
+
+    $("#fondBox").classList.toggle("hidden",v!=="fond");
+    $("#moduleBox").classList.toggle("hidden",v!=="module");
+  });
 });
-$("#surveyForm").addEventListener("reset",()=>setTimeout(()=>{setStatus("");$("#fondBox").classList.add("hidden");$("#moduleBox").classList.add("hidden");$("#otherModuleBox").classList.add("hidden");},0));
+
+$("#otherModule").addEventListener("change",()=>{
+  $("#otherModuleBox").classList.toggle(
+    "hidden",
+    !$("#otherModule").checked
+  );
+});
+
+/* ==========================================
+   ÉCHELLE DE FLUIDITÉ
+========================================== */
+
+[1,2,3,4,5].forEach(n=>{
+  const label = document.createElement("label");
+  label.innerHTML = `<input type="radio" name="fluidite" value="${n}"> ${n}`;
+  $("#scale").append(label);
+});
+
+/* ==========================================
+   CHARGEMENT DES ÉVÈNEMENTS
+========================================== */
+
+async function loadEvents() {
+
+  const list = $("#eventList");
+  const count = $("#eventCount");
+
+  if(!configured()) {
+    list.innerHTML = '<div class="empty">Connexion Supabase indisponible.</div>';
+    count.textContent = "Non connecté";
+    return;
+  }
+
+  try {
+
+    const url =
+      SUPABASE_URL.replace(/\/$/,"") +
+      "/rest/v1/" +
+      EVENTS_TABLE +
+      "?select=id,title,description,category,starts_at,location&published=eq.true&order=starts_at.asc";
+
+    const r = await fetch(url,{
+      headers:headers()
+    });
+
+    if(!r.ok) {
+      throw new Error("HTTP " + r.status);
+    }
+
+    const rows = await r.json();
+
+    count.textContent =
+      rows.length +
+      " évènement" +
+      (rows.length > 1 ? "s" : "");
+
+    if(!rows.length) {
+      list.innerHTML =
+        '<div class="empty">Aucun évènement publié pour le moment. Reviens bientôt !</div>';
+      return;
+    }
+
+    list.innerHTML = rows.map(e=>`
+      <article class="event">
+        <div class="event-top">
+          <span class="tag">${escapeHTML(e.category || "COMMUNAUTÉ")}</span>
+          <span class="event-meta">${escapeHTML(formatDate(e.starts_at))}</span>
+        </div>
+        <h3>${escapeHTML(e.title)}</h3>
+        <p>${escapeHTML(e.description || "Plus d'informations bientôt.")}</p>
+        ${e.location
+          ? `<p class="event-meta">Lieu : ${escapeHTML(e.location)}</p>`
+          : ""}
+      </article>
+    `).join("");
+
+  } catch(err) {
+
+    count.textContent = "Erreur";
+
+    list.innerHTML =
+      '<div class="empty">Impossible de charger les évènements. Vérifie les tables, les règles RLS et la configuration Supabase.</div>';
+
+    console.error(err);
+  }
+}
+
+/* ==========================================
+   RÉCUPÉRATION DES RÉPONSES
+========================================== */
+
+function collect() {
+
+  const priorite =
+    $('input[name="priorite"]:checked')?.value;
+
+  return {
+
+    pseudo:$("#nickname").value.trim(),
+
+    priorite,
+
+    chantiers_fond:
+      priorite==="fond"
+        ? $$('input[name="chantiers_fond"]:checked').map(x=>x.value)
+        : [],
+
+    modules:
+      priorite==="module"
+        ? $$('input[name="modules"]:checked').map(x=>x.value)
+        : [],
+
+    module_autre:
+      priorite==="module" && $("#otherModule").checked
+        ? $("#moduleOther").value.trim() || null
+        : null,
+
+    gene:$("#gene").value || null,
+
+    fluidite:
+      Number($('input[name="fluidite"]:checked')?.value) || null,
+
+    frequence:$("#frequence").value || null,
+
+    appareil:$("#appareil").value || null,
+
+    commentaire:$("#commentaire").value.trim() || null
+
+  };
+}
+
+/* ==========================================
+   VALIDATION
+========================================== */
+
+function validate(p) {
+
+  if(!p.pseudo)
+    return "Indique ton pseudo.";
+
+  if(!p.priorite)
+    return "Choisis la priorité principale.";
+
+  if(p.priorite==="module" && !p.modules.length)
+    return "Choisis au moins un module.";
+
+  if(p.modules.includes("autre") && !p.module_autre)
+    return "Précise le module que tu imagines.";
+
+  if(p.priorite==="autre" && !p.commentaire)
+    return "Précise ce que tu imagines dans le commentaire.";
+
+  return "";
+}
+
+/* ==========================================
+   ENREGISTREMENT SUPABASE
+========================================== */
+
+$("#surveyForm").addEventListener("submit",async e=>{
+
+  e.preventDefault();
+
+  const p = collect();
+  const err = validate(p);
+
+  if(err) {
+    setStatus(err,"err");
+    return;
+  }
+
+  if(!configured()) {
+    setStatus("Supabase n'est pas configuré.","err");
+    return;
+  }
+
+  const btn = $("#submitBtn");
+
+  btn.disabled = true;
+
+  setStatus("Enregistrement de tes réponses…");
+
+  try {
+
+    const r = await fetch(
+      SUPABASE_URL.replace(/\/$/,"") +
+      "/rest/v1/" +
+      ANSWERS_TABLE,
+      {
+        method:"POST",
+
+        headers:headers({
+          "Content-Type":"application/json",
+          Prefer:"return=minimal"
+        }),
+
+        body:JSON.stringify(p)
+      }
+    );
+
+    if(!r.ok) {
+
+      const detail = await r.text();
+
+      throw new Error(
+        "Erreur " +
+        r.status +
+        " : " +
+        detail.slice(0,250)
+      );
+    }
+
+    setStatus(
+      "Merci " + p.pseudo +
+      " ! Tes réponses ont bien été enregistrées.",
+      "ok"
+    );
+
+    $("#surveyForm").reset();
+
+    $("#fondBox").classList.add("hidden");
+    $("#moduleBox").classList.add("hidden");
+    $("#otherModuleBox").classList.add("hidden");
+
+  } catch(err) {
+
+    console.error(err);
+
+    setStatus(
+      "Enregistrement impossible. " + err.message,
+      "err"
+    );
+
+  } finally {
+
+    btn.disabled = false;
+
+  }
+
+});
+
+/* ==========================================
+   RÉINITIALISATION DU FORMULAIRE
+========================================== */
+
+$("#surveyForm").addEventListener("reset",()=>{
+
+  setTimeout(()=>{
+
+    setStatus("");
+
+    $("#fondBox").classList.add("hidden");
+    $("#moduleBox").classList.add("hidden");
+    $("#otherModuleBox").classList.add("hidden");
+
+  },0);
+
+});
+
+/* ==========================================
+   INITIALISATION
+========================================== */
+
 loadEvents();
+
 </script>
-</body></html>
+</body>
+</html>
+```
