@@ -39,7 +39,8 @@ nav{height:74px;display:flex;align-items:center;justify-content:space-between;ga
 .brand-mark:after{content:"";position:absolute;inset:-70%;background:linear-gradient(110deg,transparent 42%,#ffffff55 50%,transparent 58%);transform:translateX(-60%);animation:shine 5s ease-in-out infinite}
 .nav-links{display:flex;gap:24px;color:var(--muted);font-size:.9rem}
 .nav-links a:hover{color:white}
-.install-btn{display:inline-flex;align-items:center;gap:8px;padding:10px 13px;border-radius:13px;border:1px solid #91b7ff55;background:#8bb5ff12;color:#e4edff;font-weight:800;cursor:pointer;transition:.2s}.install-btn:hover{background:#8bb5ff25;transform:translateY(-2px)}\n.nav-cta,.btn{display:inline-flex;align-items:center;justify-content:center;gap:9px;border:1px solid var(--line);border-radius:14px;padding:11px 17px;font-weight:800;transition:.25s}
+.install-btn{display:inline-flex;align-items:center;gap:8px;padding:10px 13px;border-radius:13px;border:1px solid #91b7ff55;background:#8bb5ff12;color:#e4edff;font-weight:800;cursor:pointer;transition:.2s}.install-btn:hover{background:#8bb5ff25;transform:translateY(-2px)}
+.nav-cta,.btn{display:inline-flex;align-items:center;justify-content:center;gap:9px;border:1px solid var(--line);border-radius:14px;padding:11px 17px;font-weight:800;transition:.25s}
 .nav-cta,.btn.primary{background:linear-gradient(110deg,#438fff,#8b70ff);border:0;box-shadow:0 10px 28px #648aff3d;color:white}
 .btn.secondary{background:rgba(255,255,255,.055)}
 .nav-cta:hover,.btn:hover{transform:translateY(-3px);filter:brightness(1.12)}
@@ -81,7 +82,6 @@ h2{font-size:clamp(1.8rem,4vw,2.7rem);line-height:1.1;letter-spacing:-.045em;mar
 .app-card p{font-size:.86rem;color:var(--muted);margin:0;max-width:250px}
 .app-open{display:flex;align-items:center;justify-content:space-between;margin-top:17px;font-size:.78rem;color:#d9e4ff;font-weight:850}
 .app-open span:last-child{font-size:1.1rem;transition:transform .2s}.app-card:hover .app-open span:last-child{transform:translateX(5px)}
-.rr{--accent:#8870ec}.rr .app-icon svg{width:38px;height:18px}
 .chat{--accent:#65b5ff}.challenge{--accent:#ffbd72}.events{--accent:#65e5c2}.ai{--accent:#a88aff}.plus{--accent:#ffd77b}.profile{--accent:#69dfd3}.moderation{--accent:#86a8ff}.media{--accent:#f18fc4}.settings{--accent:#aab8d7}
 .app-card.featured{grid-column:span 2;min-height:205px;background:linear-gradient(115deg,rgba(42,77,145,.72),rgba(39,31,91,.68))}
 .app-card.featured .app-icon{float:right;width:75px;height:75px;font-size:2.1rem;margin:0 2px 0 12px}
@@ -119,17 +119,64 @@ footer{padding:30px 0 42px;border-top:1px solid var(--line);color:#8290b4;font-s
 @media(max-width:900px){.hero-inner{grid-template-columns:1fr .8fr}.app-grid{grid-template-columns:repeat(2,1fr)}.nav-links{gap:14px}}
 @media(max-width:650px){.wrap{width:min(100% - 28px,1160px)}nav{height:66px}.nav-links{display:none}.nav-cta{padding:10px 12px;font-size:.82rem}.hero{padding:55px 0 25px}.hero-inner{grid-template-columns:1fr}.hero-art{min-height:260px;margin-top:4px}.orbit{width:220px;height:220px}.hub-preview{max-width:310px}.section{padding:35px 0 42px}.section-head{display:block}.app-grid{gap:11px}.app-card{padding:17px;min-height:190px}.app-card.featured{grid-column:span 2}.app-icon{width:50px;height:50px;border-radius:16px;font-size:1.5rem}.quick-strip{grid-template-columns:1fr}.info-grid,.rules{grid-template-columns:1fr}.cta{padding:27px 18px}}
 @media(max-width:390px){.app-grid{grid-template-columns:1fr 1fr}.app-card{min-height:190px}.app-card.featured .app-icon{float:none;margin:0 0 13px;width:50px;height:50px}.app-card.featured{grid-column:span 2}}
+
+/* ===== Structure & navigation améliorées ===== */
+.skip{position:absolute;left:-999px;top:8px;z-index:60;background:#fff;color:#1b2852;padding:10px 14px;border-radius:10px;font-weight:800}.skip:focus{left:12px}
+:focus-visible{outline:2px solid var(--cyan);outline-offset:3px;border-radius:10px}
+.nav-links a{position:relative;padding:6px 2px;transition:color .2s}
+.nav-links a:after{content:"";position:absolute;left:0;right:0;bottom:-4px;height:2px;border-radius:2px;background:linear-gradient(90deg,var(--blue),var(--cyan));transform:scaleX(0);transition:transform .25s}
+.nav-links a.active{color:#fff}.nav-links a.active:after{transform:scaleX(1)}
+.menu-btn{display:none;width:42px;height:42px;border-radius:13px;border:1px solid var(--line);background:rgba(255,255,255,.055);color:#fff;font-size:1.2rem;cursor:pointer}
+.nav-actions{display:flex;align-items:center;gap:9px}
+.progress{position:fixed;left:0;top:0;height:3px;width:0;z-index:50;background:linear-gradient(90deg,var(--blue),var(--violet),var(--cyan))}
+.stats{display:flex;gap:10px;flex-wrap:wrap;margin-top:22px}
+.stat{padding:9px 14px;border:1px solid var(--line);border-radius:14px;background:rgba(255,255,255,.04);font-size:.8rem;color:var(--muted)}.stat b{display:block;color:#fff;font-size:1.05rem}
+.toolbar{display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin-bottom:26px}
+.search{flex:1 1 240px;display:flex;align-items:center;gap:10px;padding:0 15px;height:46px;border:1px solid var(--line);border-radius:14px;background:rgba(255,255,255,.05)}
+.search input{flex:1;min-width:0;background:none;border:0;outline:0;color:var(--text);font:inherit;font-size:.92rem}
+.search:focus-within{border-color:#8bb5ff88;box-shadow:0 0 0 4px #8bb5ff18}
+.chips{display:flex;gap:8px;flex-wrap:wrap}
+.chip{padding:9px 14px;border-radius:999px;border:1px solid var(--line);background:rgba(255,255,255,.04);color:var(--muted);font-weight:800;font-size:.82rem;cursor:pointer;transition:.2s}
+.chip:hover{color:#fff}.chip.on{background:linear-gradient(110deg,#438fff,#8b70ff);border-color:transparent;color:#fff}
+.group{margin-top:34px}.group:first-of-type{margin-top:0}
+.group-title{display:flex;align-items:center;gap:12px;margin:0 0 14px;font-size:.78rem;letter-spacing:.16em;text-transform:uppercase;color:#c4d3f5;font-weight:900}
+.group-title:after{content:"";flex:1;height:1px;background:var(--line)}
+.group .app-grid{grid-template-columns:repeat(3,1fr)}
+.group .app-card{min-height:190px}
+.group .app-card.featured{grid-column:span 1}
+.group.first .app-card.featured{grid-column:span 2}
+.badge{position:absolute;top:16px;right:16px;padding:4px 9px;border-radius:999px;font-size:.68rem;font-weight:900;background:color-mix(in srgb,var(--accent),transparent 80%);border:1px solid color-mix(in srgb,var(--accent),transparent 60%);color:#fff}
+.empty{display:none;text-align:center;padding:30px;border:1px dashed var(--line);border-radius:18px;color:var(--muted)}
+.quick-strip{grid-template-columns:repeat(4,1fr)}
+.sub{margin:28px 0 12px;font-size:1.05rem}
+.rules{counter-reset:r}
+.foot-cols{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:28px;width:100%}
+.foot-cols h4{margin:0 0 10px;color:#e6ebff;font-size:.82rem;text-transform:uppercase;letter-spacing:.12em}
+.foot-cols a{display:block;padding:3px 0}.foot-cols a:hover{color:#fff}
+.foot-bottom{width:100%;border-top:1px solid var(--line);padding-top:18px;margin-top:6px;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+@media(max-width:900px){.group .app-grid{grid-template-columns:repeat(2,1fr)}.group.first .app-card.featured{grid-column:span 2}.quick-strip{grid-template-columns:repeat(2,1fr)}.foot-cols{grid-template-columns:1fr 1fr}.foot-cols>div:first-child{grid-column:span 2}}
+@media(max-width:760px){
+ .menu-btn{display:inline-grid;place-items:center}
+ .nav-links{position:absolute;left:0;right:0;top:100%;display:none;flex-direction:column;gap:0;padding:10px 21px 16px;background:rgba(7,10,25,.96);border-bottom:1px solid var(--line);font-size:1rem}
+ .nav-links.open{display:flex}.nav-links a{padding:13px 4px;border-bottom:1px solid var(--line)}.nav-links a:after{display:none}
+ .install-btn{display:none}
+}
+@media(max-width:650px){.group .app-grid{grid-template-columns:1fr 1fr}.quick-strip{grid-template-columns:1fr 1fr}.search{flex-basis:100%}.toolbar{gap:10px}.foot-cols{grid-template-columns:1fr}.foot-cols>div:first-child{grid-column:auto}.badge{display:none}}
+@media(max-width:430px){.group .app-grid{grid-template-columns:1fr}.group.first .app-card.featured{grid-column:auto}.quick-strip{grid-template-columns:1fr}}
 </style>
   <link rel="stylesheet" href="rchat-global.css">
 </head>
 <body>
+<a class="skip" href="#applications">Aller aux applications</a>
+<div class="progress" id="progress"></div>
 <header>
   <nav class="wrap">
     <a class="brand" href="#accueil"><span class="brand-mark">R</span><span>Rchat <span style="color:#9fbaff">Hub</span></span></a>
-    <div class="nav-links"><a href="#applications">Applications</a><a href="evenements.html">Évènements</a><a href="#decouvrir">Découvrir</a><a href="#regles">Règlement</a></div>
-    <div style="display:flex;align-items:center;gap:9px">
+    <div class="nav-links" id="navLinks"><a href="#applications">Applications</a><a href="#decouvrir">Découvrir</a><a href="#equipe">Équipe</a><a href="#regles">Règlement</a><a href="#faq">FAQ</a><a href="evenements.html">Évènements ↗</a></div>
+    <div class="nav-actions">
       <button class="install-btn" id="installButton" type="button">＋ Installer</button>
       <a class="nav-cta" href="chat.html">Ouvrir Rchat <span>↗</span></a>
+      <button class="menu-btn" id="menuBtn" type="button" aria-label="Menu" aria-expanded="false" aria-controls="navLinks">☰</button>
     </div>
   </nav>
 </header>
@@ -145,7 +192,7 @@ footer{padding:30px 0 42px;border-top:1px solid var(--line);color:#8290b4;font-s
           <a class="btn primary" href="#applications">Explorer les applications <span>↓</span></a>
           <a class="btn secondary" href="#regles">Lire le règlement</a>
         </div>
-        <p class="hero-note">Rchat Hub · Le point de départ de tous tes espaces.</p>
+        <div class="stats"><div class="stat"><b>9</b>modules</div><div class="stat"><b>10</b>règles claires</div><div class="stat"><b>1</b>seul point d’entrée</div></div>
       </div>
       <div class="hero-art" aria-hidden="true">
         <div class="orbit"></div>
@@ -170,61 +217,63 @@ footer{padding:30px 0 42px;border-top:1px solid var(--line);color:#8290b4;font-s
         <div><span class="kicker">Ton espace de lancement</span><h2>Choisis ton application.</h2><p>Chaque module a son identité. Clique sur une tuile pour ouvrir l'espace correspondant.</p></div>
         <span class="small-label">RCHAT HUB / 01</span>
       </div>
-      <div class="app-grid">
-        <a class="app-card chat featured reveal" href="chat.html">
+      <div class="toolbar reveal"><label class="search"><span aria-hidden="true">🔎</span><input id="q" type="search" placeholder="Rechercher un module…" aria-label="Rechercher un module"></label><div class="chips" role="group" aria-label="Filtrer"><button class="chip on" data-f="all" type="button">Tout</button><button class="chip" data-f="essentiel" type="button">Essentiels</button><button class="chip" data-f="outils" type="button">Outils</button><button class="chip" data-f="compte" type="button">Compte &amp; équipe</button></div></div>
+<section class="group first" data-group><h3 class="group-title">Essentiels</h3><div class="app-grid">
+<a data-cat="essentiel" class="app-card chat featured reveal" href="chat.html">
           <div class="app-icon">💬</div><h3>Rchat — Discussions</h3>
           <p>Retrouve les membres, participe aux conversations et partage tes idées dans le salon.</p>
           <div class="app-open"><span>Ouvrir l'application</span><span>↗</span></div>
         </a>
-        <a class="app-card challenge reveal" href="defis.html">
+<a data-cat="essentiel" class="app-card challenge reveal" href="defis.html">
           <div class="app-icon">🏆</div><h3>Défis</h3>
           <p>Découvre les défis, propose tes idées et participe aux challenges de la communauté.</p>
           <div class="app-open"><span>Ouvrir l'application</span><span>↗</span></div>
         </a>
-        <a class="app-card events reveal" href="evenements.html">
+<a data-cat="essentiel" class="app-card events reveal" href="evenements.html">
           <div class="app-icon">📅</div><h3>Évènements</h3>
           <p>Retrouve les actualités et participe aux consultations de la communauté, dont le QCM Rchat.</p>
           <div class="app-open"><span>Voir les évènements</span><span>↗</span></div>
         </a>
-        <a class="app-card ai reveal" href="ia.html">
+</div></section>
+<section class="group " data-group><h3 class="group-title">Outils &amp; offres</h3><div class="app-grid">
+<a data-cat="outils" class="app-card ai reveal" href="ia.html">
           <div class="app-icon">✧</div><h3>RchatIA</h3>
           <p>Explore l'espace consacré à l'intelligence artificielle et à ses possibilités.</p>
           <div class="app-open"><span>Ouvrir l'application</span><span>↗</span></div>
         </a>
-        <a class="app-card plus reveal" href="premium.html">
-          <div class="app-icon">✦</div><h3>Rchat+</h3>
+<a data-cat="outils" class="app-card plus reveal" href="premium.html">
+          <span class="badge">Option</span><div class="app-icon">✦</div><h3>Rchat+</h3>
           <p>Personnalisation, badge distinctif, thèmes et options supplémentaires.</p>
           <div class="app-open"><span>Découvrir Rchat+</span><span>↗</span></div>
         </a>
-        <a class="app-card profile reveal" href="chat.html#profil">
+</div></section>
+<section class="group " data-group><h3 class="group-title">Compte, partage &amp; équipe</h3><div class="app-grid">
+<a data-cat="compte" class="app-card profile reveal" href="chat.html#profil">
           <div class="app-icon">👤</div><h3>Profils</h3>
           <p>Personnalise ton profil et découvre les informations publiques des membres.</p>
           <div class="app-open"><span>Accéder aux profils</span><span>↗</span></div>
         </a>
-        <a class="app-card moderation reveal" href="chat.html#moderation">
-          <div class="app-icon">🛡️</div><h3>Modération</h3>
+<a data-cat="compte" class="app-card moderation reveal" href="chat.html#moderation">
+          <span class="badge">Équipe</span><div class="app-icon">🛡️</div><h3>Modération</h3>
           <p>Un espace réservé aux personnes disposant des autorisations nécessaires.</p>
           <div class="app-open"><span>Voir les outils</span><span>↗</span></div>
         </a>
-        <a class="app-card media reveal" href="chat.html">
+<a data-cat="compte" class="app-card media reveal" href="chat.html">
           <div class="app-icon">🖼️</div><h3>Partage</h3>
           <p>Retrouve les possibilités de partage de messages et de médias dans le chat.</p>
           <div class="app-open"><span>Ouvrir le chat</span><span>↗</span></div>
         </a>
-        <a class="app-card settings reveal" href="chat.html">
+<a data-cat="compte" class="app-card settings reveal" href="chat.html">
           <div class="app-icon">⚙️</div><h3>Paramètres</h3>
           <p>Retrouve les options de compte et les préférences disponibles dans Rchat.</p>
           <div class="app-open"><span>Gérer mon espace</span><span>↗</span></div>
         </a>
-        <a class="app-card rr featured reveal" href="RR_animations_premium(1).html">
-          <div class="app-icon" aria-hidden="true"><svg viewBox="0 0 120 54" fill="none"><defs><linearGradient id="rrModuleGradient" x1="0" y1="0" x2="1" y2="0"><stop offset="0%" stop-color="#8870ec"/><stop offset="100%" stop-color="#48b7ed"/></linearGradient></defs><path d="M25 27C12 8 2 17 2 27s10 19 23 0 23-19 36 0 23 19 36 0-10-19-23 0-23 19-36 0" stroke="url(#rrModuleGradient)" stroke-width="6" stroke-linecap="round"/></svg></div><h3>R.R — Rechercher autrement</h3>
-          <p>Explore le Web avec ton moteur de recherche R.R : des résultats pertinents, des articles et une expérience de recherche unique.</p>
-          <div class="app-open"><span>Ouvrir le moteur de recherche</span><span>↗</span></div>
-        </a>
-      </div>
+</div></section>
+<p class="empty" id="empty">Aucun module ne correspond à ta recherche.</p>
+      <h3 class="sub">Raccourcis</h3>
       <div class="quick-strip reveal">
-        <a class="quick" href="evenements.html"><span class="quick-icon">📅</span><span><strong>Évènements</strong><small>Participer au QCM communautaire</small></span></a>
-        <a class="quick" href="#decouvrir"><span class="quick-icon">✨</span><span><strong>Découvrir Rchat</strong><small>Comprendre les différents espaces</small></span></a>
+        <a class="quick" href="evenements.html"><span class="quick-icon">🗳️</span><span><strong>QCM communautaire</strong><small>Donne ton avis</small></span></a>
+        <a class="quick" href="#decouvrir"><span class="quick-icon">✨</span><span><strong>Découvrir Rchat</strong><small>Les différents espaces</small></span></a>
         <a class="quick" href="#equipe"><span class="quick-icon">🛡️</span><span><strong>Équipe & modération</strong><small>Comprendre les rôles</small></span></a>
         <a class="quick" href="#regles"><span class="quick-icon">📜</span><span><strong>Règlement</strong><small>Les règles de la communauté</small></span></a>
       </div>
@@ -288,7 +337,11 @@ footer{padding:30px 0 42px;border-top:1px solid var(--line);color:#8290b4;font-s
   </section>
 </main>
 
-<footer><div class="wrap foot"><div><strong style="color:#e6ebff">Rchat Hub</strong><br>Un projet indépendant, en évolution.</div><div><a href="#accueil">Accueil</a> · <a href="#regles">Règlement</a> · <a href="chat.html">Ouvrir Rchat</a></div><div>© <span id="year"></span> Rchat</div></div></footer>
+<footer><div class="wrap"><div class="foot-cols">
+<div><strong style="color:#e6ebff;font-size:1.05rem">Rchat Hub</strong><p style="margin:8px 0 0;max-width:300px">Un projet indépendant, en évolution. Le point de départ de tous tes espaces.</p></div>
+<div><h4>Modules</h4><a href="chat.html">Discussions</a><a href="defis.html">Défis</a><a href="evenements.html">Évènements</a><a href="ia.html">RchatIA</a><a href="premium.html">Rchat+</a></div>
+<div><h4>Infos</h4><a href="#decouvrir">Découvrir</a><a href="#equipe">Équipe</a><a href="#regles">Règlement</a><a href="#faq">FAQ</a></div>
+</div><div class="wrap foot-bottom" style="padding:18px 0 0;width:100%"><span>© <span id="year"></span> Rchat</span><a href="#accueil">Revenir en haut ↑</a></div></div></footer>
 <button id="topButton" aria-label="Revenir en haut">↑</button>
 <dialog id="installHelp" style="max-width:420px;width:calc(100% - 32px);padding:25px;border-radius:24px;border:1px solid #91b7ff55;background:#111a38;color:#f5f7ff;box-shadow:0 25px 80px #000b">
   <div style="display:flex;align-items:center;gap:13px;margin-bottom:14px">
@@ -335,6 +388,26 @@ installButton.addEventListener('click',async()=>{
     : '<p>Pour ajouter Rchat à ton écran d’accueil, ouvre le menu de ton navigateur puis choisis <strong>Installer l’application</strong> ou <strong>Ajouter à l’écran d’accueil</strong>.</p>';
   installHelp.showModal();
 });
+
+// Menu mobile
+const menuBtn=document.getElementById('menuBtn'),navLinks=document.getElementById('navLinks');
+menuBtn.addEventListener('click',()=>{const o=navLinks.classList.toggle('open');menuBtn.setAttribute('aria-expanded',o);menuBtn.textContent=o?'✕':'☰'});
+navLinks.addEventListener('click',e=>{if(e.target.tagName==='A'){navLinks.classList.remove('open');menuBtn.textContent='☰';menuBtn.setAttribute('aria-expanded','false')}});
+// Barre de progression
+const bar=document.getElementById('progress');
+addEventListener('scroll',()=>{const h=document.documentElement;bar.style.width=(h.scrollTop/(h.scrollHeight-h.clientHeight||1)*100)+'%'},{passive:true});
+// Lien actif selon la section
+const links=[...navLinks.querySelectorAll('a[href^="#"]')];
+if('IntersectionObserver' in window){const spy=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)links.forEach(l=>l.classList.toggle('active',l.getAttribute('href')==='#'+e.target.id))}),{rootMargin:'-45% 0px -50% 0px'});
+links.forEach(l=>{const t=document.querySelector(l.getAttribute('href'));t&&spy.observe(t)})}
+// Recherche + filtres des modules
+const q=document.getElementById('q'),chips=document.querySelectorAll('.chip'),cards=document.querySelectorAll('.app-card[data-cat]');let filt='all';
+function apply(){const t=q.value.trim().toLowerCase();let n=0;
+cards.forEach(c=>{const ok=(filt==='all'||c.dataset.cat===filt)&&(!t||c.textContent.toLowerCase().includes(t));c.style.display=ok?'':'none';if(ok)n++});
+document.querySelectorAll('[data-group]').forEach(g=>g.style.display=[...g.querySelectorAll('.app-card')].some(c=>c.style.display!=='none')?'':'none');
+document.getElementById('empty').style.display=n?'none':'block'}
+q.addEventListener('input',apply);
+chips.forEach(b=>b.addEventListener('click',()=>{filt=b.dataset.f;chips.forEach(x=>x.classList.toggle('on',x===b));apply()}));
 document.getElementById('closeInstallHelp').addEventListener('click',()=>installHelp.close());
 if('serviceWorker' in navigator && location.protocol.startsWith('http')){
   window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}));
