@@ -234,6 +234,9 @@ h1,h2{letter-spacing:-.03em}
 .hint{left:50%;right:auto;transform:translateX(-50%);width:max-content;max-width:94%;padding:9px 15px;border:1px solid var(--line);border-radius:16px;background:var(--glass);color:#fff;font-size:.88rem;backdrop-filter:blur(12px);z-index:2}
 .hint:after{content:"";position:absolute;left:50%;bottom:-5px;width:8px;height:8px;background:var(--sky2);transform:rotate(45deg)}
 @media(prefers-reduced-motion:reduce){.floor i:before{animation:none}}
+.hint{top:-6px;width:min(360px,94%);min-height:76px;padding:10px 16px;text-align:left;line-height:1.45}
+.hint b{display:flex;align-items:center;gap:7px;font:800 .78rem "Exo 2",system-ui,sans-serif;color:var(--cyan);margin-bottom:2px}
+.hint b:before{content:"";width:6px;height:6px;border-radius:50%;background:currentColor;box-shadow:0 0 8px currentColor}
 </style>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Exo+2:wght@700;800;900&display=swap">
 <link rel="stylesheet" href="rchat-global.css">
@@ -490,37 +493,61 @@ let proj2=[];
 function sizeHub(){const r=hc.getBoundingClientRect(),d=Math.min(devicePixelRatio||1,2);HW=r.width;HH=r.height;hc.width=HW*d;hc.height=HH*d;hx.setTransform(d,0,0,d,0,0)}
 function P(x,y,z){const c=Math.cos(ay),s=Math.sin(ay),x1=x*c+z*s,z1=-x*s+z*c,c2=Math.cos(ax),s2=Math.sin(ax),y2=y*c2-z1*s2,z2=y*s2+z1*c2,R=Math.min(HW,HH)*.34,k=2.6/(2.6-z2);return{x:HW/2+x1*R*k,y:HH/2+y2*R*k,z:z2,k}}
 function ring(pl){let pv=null;for(let k=0;k<=72;k++){const t=k/72*6.2832,c=Math.cos(t),s=Math.sin(t),q=pl==0?P(c,s,0):pl==1?P(0,c,s):P(c,0,s);if(pv){hx.globalAlpha=.05+.2*(q.z+1)/2;hx.beginPath();hx.moveTo(pv.x,pv.y);hx.lineTo(q.x,q.y);hx.stroke()}pv=q}}
-/* Ori, la mascotte */
-let lookX=0,lookY=0,px=null,py=null,happy=0,lastAct=Date.now(),sayT=0;
+/* Ori, l'assistant du hub */
+let lookX=0,lookY=0,px=null,py=null,happy=0,lastAct=Date.now(),typer=0,saidAt=0,tipN=0;
 const bubble=$('.hint');
-function say(t){bubble.textContent=t;clearTimeout(sayT);sayT=setTimeout(()=>bubble.textContent='Touche-moi, ou fais tourner les modules',4500)}
+bubble.innerHTML='<b>Ori, assistant Rchat</b><span></span>';
+const line=bubble.querySelector('span');
+function say(t){clearInterval(typer);saidAt=Date.now();let i=calm?t.length:0;line.textContent=t.slice(0,i);
+  if(!calm)typer=setInterval(()=>{line.textContent=t.slice(0,++i);if(i>=t.length)clearInterval(typer)},18)}
+const MSG={chat:'Les discussions sont le cœur de Rchat. Entre dans le salon et partage ton idée.',
+user:'Ton profil, c’est ta première impression. Prends un instant pour le personnaliser.',
+image:'Une image ou un message à montrer ? Le partage se passe directement dans le chat.',
+trophy:'Envie de te mesurer aux autres ? Découvre les défis ou propose le tien.',
+calendar:'Les actualités et les consultations sont ici. Ton avis compte, notamment dans le QCM.',
+spark:'RchatIA est l’espace dédié à l’intelligence artificielle. Viens l’explorer.',
+star:'Rchat+ ajoute un badge, des thèmes et d’autres options de personnalisation.',
+sliders:'Ici, tu règles ton compte et tes préférences pour un espace à ton goût.',
+shield:'La modération protège la communauté. L’accès est réservé aux personnes autorisées.'};
+const TIPS=['Fais tourner la sphère pour parcourir les modules, puis touche celui qui t’intéresse.',
+'Tu cherches quelque chose de précis ? La barre de recherche trouve un module en quelques lettres.',
+'Le bouton « Fond » te permet de changer l’ambiance de ton accueil.',
+'Un échange agréable commence par le respect. Le règlement est à portée de main.'];
 ['pointerdown','pointermove','keydown','scroll'].forEach(n=>addEventListener(n,e=>{lastAct=Date.now();if(e.clientX!==undefined){px=e.clientX;py=e.clientY}},{passive:true}));
-function pet(){happy=Date.now()+1400;const L=['Hihi, ça chatouille !','Content de te voir !','On explore quoi aujourd’hui ?','Bip bip ♥'];say(L[Math.random()*L.length|0])}
+function pet(){happy=Date.now()+1100;say(TIPS[tipN++%TIPS.length])}
+setInterval(()=>{if(hubOn&&!document.hidden&&Date.now()-saidAt>14000&&Date.now()-lastAct<25000)say(TIPS[tipN++%TIPS.length])},3000);
 function oval(x,y,w,h,f){hx.fillStyle=f;hx.beginPath();hx.ellipse(x,y,w,h,0,0,6.283);hx.fill()}
+function pill(x,y,w,h,f){hx.fillStyle=f;hx.beginPath();if(hx.roundRect)hx.roundRect(x-w/2,y-h/2,w,h,Math.min(w,h)/2);else hx.ellipse(x,y,w/2,h/2,0,0,6.283);hx.fill()}
+function metal(x,y,w){const g=hx.createRadialGradient(x-w*.4,y-w*.5,w*.05,x,y,w*1.25);g.addColorStop(0,'#fff');g.addColorStop(.45,'#dbe4f7');g.addColorStop(.8,'#8592bd');g.addColorStop(1,'#3d477a');return g}
 function drawBot(cx,cy,r){
-  const t=Date.now(),joy=t<happy,sleep=!joy&&t-lastAct>25000,b=calm?0:Math.sin(t/600)*r*.09,jump=joy&&!calm?Math.abs(Math.sin(t/130))*r*.22:0,y=cy+b-jump;
-  const box=hc.getBoundingClientRect(),tx2=px===null?0:(px-box.left-cx)/300,ty2=py===null?0:(py-box.top-cy)/300;
-  lookX+=(Math.max(-1,Math.min(1,tx2))-lookX)*.1;lookY+=(Math.max(-1,Math.min(1,ty2))-lookY)*.1;
-  hx.save();hx.globalAlpha=.35;oval(cx,cy+r*1.55,r*(.8-b/r),r*.16,'#000');hx.globalAlpha=1;
-  const shade=(x,yy,w)=>{const g=hx.createRadialGradient(x-w*.35,yy-w*.45,w*.1,x,yy,w*1.15);g.addColorStop(0,'#fff');g.addColorStop(.6,'#cfdcff');g.addColorStop(1,'#6f7fc4');return g};
-  const hand=joy?-r*.7:r*.4;
-  for(const d of[-1,1]){oval(cx+d*r*1.28,y+hand-b*.6,r*.2,r*.2,shade(cx+d*r*1.28,y+hand-b*.6,r*.2));oval(cx+d*r*1.02,y,r*.2,r*.32,coreCol)}
-  hx.strokeStyle='#cfdcff';hx.lineWidth=3;hx.beginPath();hx.moveTo(cx,y-r*.85);hx.lineTo(cx+lookX*r*.12,y-r*1.28);hx.stroke();
-  hx.shadowColor=coreCol;hx.shadowBlur=18;oval(cx+lookX*r*.12,y-r*1.32,r*.13,r*.13,starCol);hx.shadowBlur=0;
-  oval(cx,y,r*1.05,r*.95,shade(cx,y,r));
-  const fx=cx+lookX*r*.14,fy=y+lookY*r*.1;
-  oval(fx,fy-r*.08,r*.78,r*.54,'#0b1230');
-  hx.strokeStyle=hx.fillStyle='#7ff5ff';hx.shadowColor='#7ff5ff';hx.shadowBlur=12;hx.lineWidth=r*.09;hx.lineCap='round';
-  for(const d of[-1,1]){const ex=fx+d*r*.32+lookX*r*.08,ey=fy-r*.12+lookY*r*.07;
-    if(joy){hx.beginPath();hx.arc(ex,ey+r*.05,r*.13,3.35,6.07);hx.stroke()}
-    else if(sleep||t%4200<130){hx.beginPath();hx.moveTo(ex-r*.12,ey);hx.lineTo(ex+r*.12,ey);hx.stroke()}
-    else oval(ex,ey,r*.11,r*.16,'#7ff5ff')}
-  hx.beginPath();hx.arc(fx,fy+r*.1,r*.12,.4,2.74);hx.stroke();hx.shadowBlur=0;
-  for(const d of[-1,1]){hx.globalAlpha=.55;oval(fx+d*r*.56,fy+r*.14,r*.11,r*.06,'#ff8fc4')}hx.globalAlpha=1;
-  hx.textAlign='center';hx.textBaseline='middle';hx.font='900 '+Math.round(r*.3)+'px "Exo 2",system-ui';hx.fillStyle=coreCol;hx.fillText('R',cx,y+r*.68);
-  hx.font='800 '+Math.round(r*.32)+'px system-ui';
-  if(joy){hx.fillStyle='#ff8fc4';for(let k=0;k<3;k++){const q=1-(happy-t)/1400;hx.globalAlpha=1-q;hx.fillText('♥',cx+(k-1)*r*.8,y-r*(.9+q+k%2*.3))}}
-  if(sleep){hx.fillStyle=starCol;hx.fillText('z z',cx+r,y-r)}
+  const t=Date.now(),joy=t<happy,sleep=!joy&&t-lastAct>25000,b=calm?0:Math.sin(t/900)*r*.07,y=cy+b-r*.18;
+  const box=hc.getBoundingClientRect(),gx=px===null?0:(px-box.left-cx)/300,gy=py===null?0:(py-box.top-cy)/300;
+  lookX+=(Math.max(-1,Math.min(1,gx))-lookX)*.08;lookY+=(Math.max(-1,Math.min(1,gy))-lookY)*.08;
+  hx.save();
+  // socle holographique
+  hx.strokeStyle=coreCol;hx.lineWidth=1.5;
+  for(let k=0;k<3;k++){hx.globalAlpha=.6-k*.18;hx.beginPath();hx.ellipse(cx,cy+r*1.5,r*(.6+k*.3),r*(.12+k*.06),0,0,6.283);hx.stroke()}
+  hx.globalAlpha=1;
+  // torse et noyau lumineux
+  const ty=y+r*1.08;
+  hx.fillStyle=metal(cx,ty,r*.65);hx.beginPath();hx.moveTo(cx-r*.62,ty-r*.22);hx.quadraticCurveTo(cx,ty-r*.42,cx+r*.62,ty-r*.22);hx.quadraticCurveTo(cx+r*.46,ty+r*.42,cx,ty+r*.46);hx.quadraticCurveTo(cx-r*.46,ty+r*.42,cx-r*.62,ty-r*.22);hx.fill();
+  hx.shadowColor=coreCol;hx.shadowBlur=20;oval(cx,ty,r*.15,r*.15,coreCol);oval(cx,ty,r*.06,r*.06,'#fff');hx.shadowBlur=0;
+  // modules latéraux
+  for(const d of[-1,1]){pill(cx+d*r*1.02,y,r*.24,r*.62,metal(cx+d*r*1.02,y,r*.3));pill(cx+d*r*1.08,y,r*.06,r*.36,coreCol)}
+  // casque
+  pill(cx,y,r*2,r*1.5,metal(cx,y,r));
+  const fx=cx+lookX*r*.1,fy=y+r*.03+lookY*r*.07,v=hx.createLinearGradient(fx,fy-r*.5,fx,fy+r*.5);
+  v.addColorStop(0,'#1b2754');v.addColorStop(1,'#050817');
+  pill(fx,fy,r*1.62,r*.98,v);hx.strokeStyle=coreCol;hx.lineWidth=1.5;hx.stroke();
+  // reflet de la visière
+  hx.globalAlpha=.13;oval(fx-r*.2,fy-r*.27,r*.48,r*.13,'#fff');hx.globalAlpha=1;
+  // regard
+  const blink=sleep||t%4600<130;
+  hx.shadowColor=hx.strokeStyle='#8ff4ff';hx.shadowBlur=14;hx.lineWidth=r*.085;hx.lineCap='round';
+  for(const d of[-1,1]){const ex=fx+d*r*.33+lookX*r*.09,ey=fy+lookY*r*.06;
+    if(joy){hx.beginPath();hx.arc(ex,ey+r*.08,r*.14,3.5,5.93);hx.stroke()}
+    else pill(ex,ey,r*.2,blink?r*.045:r*.34,'#8ff4ff')}
+  if(sleep){hx.shadowBlur=0;hx.fillStyle=starCol;hx.font='700 '+Math.round(r*.24)+'px system-ui';hx.textAlign='center';hx.fillText('en veille',cx,y-r*.92)}
   hx.restore();
 }
 function drawHub(){
@@ -546,7 +573,7 @@ function drawHub(){
   hx.globalAlpha=1;
 }
 function hit(x,y){let b=-1,bz=-9;proj2.forEach((p,i)=>{const rr=(22+7*p.z)*p.k*.9+10;if(Math.hypot(p.x-x,p.y-y)<=rr&&p.z>bz){b=i;bz=p.z}});return b}
-function select(i){sel=i;const a=APPS[i];say(a.n.replace('Rchat — ','')+' ? Bonne idée !');$('#pickIc').innerHTML=svg(a.i,26);$('#pickN').textContent=a.n;$('#pickD').textContent=a.d;const go=$('#pickGo');go.href=a.h;$('.pick').style.setProperty('--accent',a.a);
+function select(i){sel=i;const a=APPS[i];say(MSG[a.i]);$('#pickIc').innerHTML=svg(a.i,26);$('#pickN').textContent=a.n;$('#pickD').textContent=a.d;const go=$('#pickGo');go.href=a.h;$('.pick').style.setProperty('--accent',a.a);
   const p=PTS[i];let t=Math.atan2(-p.x,p.z);t+=6.2832*Math.round((ay-t)/6.2832);const z1=-p.x*Math.sin(t)+p.z*Math.cos(t);focus={ay:t,ax:Math.max(-.8,Math.min(.8,Math.atan2(p.y,z1)-.8))}}
 hc.addEventListener('pointerdown',e=>{drag=true;moved=0;lx=e.clientX;ly=e.clientY;focus=null;hc.setPointerCapture(e.pointerId);hc.style.cursor='grabbing'});
 hc.addEventListener('pointermove',e=>{
@@ -557,7 +584,7 @@ hc.addEventListener('pointermove',e=>{
 function up(e){if(!drag)return;drag=false;hc.style.cursor='grab';if(moved<8){const r=hc.getBoundingClientRect(),i=hit(e.clientX-r.left,e.clientY-r.top);const onBot=Math.hypot(e.clientX-r.left-HW/2,e.clientY-r.top-HH/2)<Math.min(HW,HH)*.13;if(onBot&&(i<0||proj2[i].z<=0)){pet();return}if(i>=0){if(i===sel){remember(APPS[i].n);location.href=APPS[i].h}else select(i)}}}
 hc.addEventListener('pointerup',up);hc.addEventListener('pointercancel',()=>{drag=false});
 new IntersectionObserver(en=>{hubOn=en[0].isIntersecting}).observe(hc);
-select(0);focus=null;say(recent[0]?'Te revoilà ! On retourne sur '+recent[0].replace('Rchat — ','')+' ?':'Salut, moi c’est Ori ! Touche-moi.');
+select(0);focus=null;const last=APPS.find(a=>a.n===recent[0]),hello=hr<5?'Bonsoir':hr<18?'Bonjour':'Bonsoir';say(last?hello+', ravi de te revoir. Tu étais dernièrement sur « '+last.n.replace('Rchat — ','')+' ». On y retourne ?':hello+', je suis Ori. Je t’accompagne pour trouver le bon espace sur Rchat.');
 
 function loop(){if(!document.hidden){drawBg();if(hubOn)drawHub()}requestAnimationFrame(loop)}
 function sizeAll(){sizeBg();sizeHub()}
