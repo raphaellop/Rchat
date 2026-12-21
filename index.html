@@ -216,13 +216,33 @@ h2{font-weight:800;letter-spacing:-.04em}
  .app-card{min-height:200px}
 }
 @media(max-width:430px){.hero-actions .btn{width:100%}.pick{gap:10px;padding:11px}.pick .ic{flex-basis:44px;height:44px}.pick .btn{padding:8px 10px;font-size:.8rem}.themes{grid-template-columns:repeat(2,1fr)}.foot{grid-template-columns:1fr}}
+
+/* Interface futuriste 3D */
+h1,h2,h3,.brand,.btn,.nav-cta,.ghost,.chip{font-family:"Exo 2",system-ui,sans-serif}
+h1,h2{letter-spacing:-.03em}
+.r2,.r3{display:none}.r1{bottom:38vh;height:30vh}
+.floor{position:absolute;left:0;right:0;bottom:0;height:40vh;perspective:300px;overflow:hidden;background:linear-gradient(var(--m2),var(--m3));border-top:2px solid var(--s3);box-shadow:0 -12px 50px color-mix(in srgb,var(--s3),transparent 60%)}
+.floor i{position:absolute;left:-90%;right:-90%;top:0;height:190%;transform-origin:top;transform:rotateX(60deg);overflow:hidden}
+.floor i:before{content:"";position:absolute;inset:-64px 0 0;background:repeating-linear-gradient(90deg,var(--s2) 0 2px,transparent 2px 64px),repeating-linear-gradient(var(--s3) 0 2px,transparent 2px 64px);opacity:.38;animation:run 2.4s linear infinite}
+@keyframes run{to{transform:translateY(64px)}}
+.app-card{border-radius:22px}
+.app-card:after{content:"";position:absolute;inset:10px;pointer-events:none;opacity:.55;transition:inset .25s,opacity .25s;--l:linear-gradient(var(--accent),var(--accent));background:var(--l) 0 0/18px 2px,var(--l) 0 0/2px 18px,var(--l) 100% 100%/18px 2px,var(--l) 100% 100%/2px 18px;background-repeat:no-repeat}
+.app-card:hover:after,.app-card:active:after{inset:6px;opacity:1}
+.app-card:active{transform:scale(.97)}
+.pick,.info-card,.cta{position:relative}
+.pick:before,.info-card:before{content:"";position:absolute;left:12%;right:12%;top:-1px;height:2px;background:linear-gradient(90deg,transparent,var(--accent,var(--cyan)),transparent)}
+.hint{left:50%;right:auto;transform:translateX(-50%);width:max-content;max-width:94%;padding:9px 15px;border:1px solid var(--line);border-radius:16px;background:var(--glass);color:#fff;font-size:.88rem;backdrop-filter:blur(12px);z-index:2}
+.hint:after{content:"";position:absolute;left:50%;bottom:-5px;width:8px;height:8px;background:var(--sky2);transform:rotate(45deg)}
+@media(prefers-reduced-motion:reduce){.floor i:before{animation:none}}
 </style>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Exo+2:wght@700;800;900&display=swap">
 <link rel="stylesheet" href="rchat-global.css">
 </head>
 <body>
 <div class="scene" aria-hidden="true">
   <div id="photo"></div>
   <div class="aurora"><i></i><i></i><i></i></div>
+  <div class="floor"><i></i></div>
   <canvas id="bg"></canvas>
   <div class="ridge r1" data-speed=".05"><svg viewBox="0 0 1440 600" preserveAspectRatio="none"><path d="M0 330 L110 250 L210 310 L340 190 L450 290 L590 210 L720 320 L860 230 L990 310 L1120 220 L1250 300 L1350 240 L1440 280 V600 H0Z"/></svg></div>
   <div class="ridge r2" data-speed=".09"><svg viewBox="0 0 1440 600" preserveAspectRatio="none"><path d="M0 300 L90 230 L200 290 L300 200 L420 300 L540 180 L660 290 L790 210 L920 300 L1050 190 L1180 290 L1300 220 L1440 300 V600 H0Z"/></svg></div>
@@ -470,6 +490,39 @@ let proj2=[];
 function sizeHub(){const r=hc.getBoundingClientRect(),d=Math.min(devicePixelRatio||1,2);HW=r.width;HH=r.height;hc.width=HW*d;hc.height=HH*d;hx.setTransform(d,0,0,d,0,0)}
 function P(x,y,z){const c=Math.cos(ay),s=Math.sin(ay),x1=x*c+z*s,z1=-x*s+z*c,c2=Math.cos(ax),s2=Math.sin(ax),y2=y*c2-z1*s2,z2=y*s2+z1*c2,R=Math.min(HW,HH)*.34,k=2.6/(2.6-z2);return{x:HW/2+x1*R*k,y:HH/2+y2*R*k,z:z2,k}}
 function ring(pl){let pv=null;for(let k=0;k<=72;k++){const t=k/72*6.2832,c=Math.cos(t),s=Math.sin(t),q=pl==0?P(c,s,0):pl==1?P(0,c,s):P(c,0,s);if(pv){hx.globalAlpha=.05+.2*(q.z+1)/2;hx.beginPath();hx.moveTo(pv.x,pv.y);hx.lineTo(q.x,q.y);hx.stroke()}pv=q}}
+/* Ori, la mascotte */
+let lookX=0,lookY=0,px=null,py=null,happy=0,lastAct=Date.now(),sayT=0;
+const bubble=$('.hint');
+function say(t){bubble.textContent=t;clearTimeout(sayT);sayT=setTimeout(()=>bubble.textContent='Touche-moi, ou fais tourner les modules',4500)}
+['pointerdown','pointermove','keydown','scroll'].forEach(n=>addEventListener(n,e=>{lastAct=Date.now();if(e.clientX!==undefined){px=e.clientX;py=e.clientY}},{passive:true}));
+function pet(){happy=Date.now()+1400;const L=['Hihi, ça chatouille !','Content de te voir !','On explore quoi aujourd’hui ?','Bip bip ♥'];say(L[Math.random()*L.length|0])}
+function oval(x,y,w,h,f){hx.fillStyle=f;hx.beginPath();hx.ellipse(x,y,w,h,0,0,6.283);hx.fill()}
+function drawBot(cx,cy,r){
+  const t=Date.now(),joy=t<happy,sleep=!joy&&t-lastAct>25000,b=calm?0:Math.sin(t/600)*r*.09,jump=joy&&!calm?Math.abs(Math.sin(t/130))*r*.22:0,y=cy+b-jump;
+  const box=hc.getBoundingClientRect(),tx2=px===null?0:(px-box.left-cx)/300,ty2=py===null?0:(py-box.top-cy)/300;
+  lookX+=(Math.max(-1,Math.min(1,tx2))-lookX)*.1;lookY+=(Math.max(-1,Math.min(1,ty2))-lookY)*.1;
+  hx.save();hx.globalAlpha=.35;oval(cx,cy+r*1.55,r*(.8-b/r),r*.16,'#000');hx.globalAlpha=1;
+  const shade=(x,yy,w)=>{const g=hx.createRadialGradient(x-w*.35,yy-w*.45,w*.1,x,yy,w*1.15);g.addColorStop(0,'#fff');g.addColorStop(.6,'#cfdcff');g.addColorStop(1,'#6f7fc4');return g};
+  const hand=joy?-r*.7:r*.4;
+  for(const d of[-1,1]){oval(cx+d*r*1.28,y+hand-b*.6,r*.2,r*.2,shade(cx+d*r*1.28,y+hand-b*.6,r*.2));oval(cx+d*r*1.02,y,r*.2,r*.32,coreCol)}
+  hx.strokeStyle='#cfdcff';hx.lineWidth=3;hx.beginPath();hx.moveTo(cx,y-r*.85);hx.lineTo(cx+lookX*r*.12,y-r*1.28);hx.stroke();
+  hx.shadowColor=coreCol;hx.shadowBlur=18;oval(cx+lookX*r*.12,y-r*1.32,r*.13,r*.13,starCol);hx.shadowBlur=0;
+  oval(cx,y,r*1.05,r*.95,shade(cx,y,r));
+  const fx=cx+lookX*r*.14,fy=y+lookY*r*.1;
+  oval(fx,fy-r*.08,r*.78,r*.54,'#0b1230');
+  hx.strokeStyle=hx.fillStyle='#7ff5ff';hx.shadowColor='#7ff5ff';hx.shadowBlur=12;hx.lineWidth=r*.09;hx.lineCap='round';
+  for(const d of[-1,1]){const ex=fx+d*r*.32+lookX*r*.08,ey=fy-r*.12+lookY*r*.07;
+    if(joy){hx.beginPath();hx.arc(ex,ey+r*.05,r*.13,3.35,6.07);hx.stroke()}
+    else if(sleep||t%4200<130){hx.beginPath();hx.moveTo(ex-r*.12,ey);hx.lineTo(ex+r*.12,ey);hx.stroke()}
+    else oval(ex,ey,r*.11,r*.16,'#7ff5ff')}
+  hx.beginPath();hx.arc(fx,fy+r*.1,r*.12,.4,2.74);hx.stroke();hx.shadowBlur=0;
+  for(const d of[-1,1]){hx.globalAlpha=.55;oval(fx+d*r*.56,fy+r*.14,r*.11,r*.06,'#ff8fc4')}hx.globalAlpha=1;
+  hx.textAlign='center';hx.textBaseline='middle';hx.font='900 '+Math.round(r*.3)+'px "Exo 2",system-ui';hx.fillStyle=coreCol;hx.fillText('R',cx,y+r*.68);
+  hx.font='800 '+Math.round(r*.32)+'px system-ui';
+  if(joy){hx.fillStyle='#ff8fc4';for(let k=0;k<3;k++){const q=1-(happy-t)/1400;hx.globalAlpha=1-q;hx.fillText('♥',cx+(k-1)*r*.8,y-r*(.9+q+k%2*.3))}}
+  if(sleep){hx.fillStyle=starCol;hx.fillText('z z',cx+r,y-r)}
+  hx.restore();
+}
 function drawHub(){
   hx.clearRect(0,0,HW,HH);
   if(focus){ay+=(focus.ay-ay)*.09;ax+=(focus.ax-ax)*.09;if(Math.abs(focus.ay-ay)<.01&&Math.abs(focus.ax-ax)<.01)focus=null}
@@ -477,32 +530,34 @@ function drawHub(){
   const cx=HW/2,cy=HH/2,R=Math.min(HW,HH)*.34;
   hx.strokeStyle=starCol;hx.lineWidth=1;ring(0);ring(1);ring(2);
   const g=hx.createRadialGradient(cx,cy,0,cx,cy,R*.55);g.addColorStop(0,coreCol);g.addColorStop(1,'rgba(0,0,0,0)');hx.globalAlpha=.4;hx.fillStyle=g;hx.beginPath();hx.arc(cx,cy,R*.55,0,6.283);hx.fill();
-  hx.globalAlpha=.9;hx.fillStyle='#fff';hx.font='900 '+Math.round(R*.28)+'px system-ui';hx.textAlign='center';hx.textBaseline='middle';hx.fillText('R',cx,cy+2);
   proj2=PTS.map(p=>P(p.x,p.y,p.z));
   hx.lineWidth=1.2;for(const[i,j]of EDGES){const a=proj2[i],b=proj2[j];hx.globalAlpha=.06+.3*((a.z+b.z)/2+1)/2;hx.strokeStyle=starCol;hx.beginPath();hx.moveTo(a.x,a.y);hx.lineTo(b.x,b.y);hx.stroke()}
   const order=proj2.map((p,i)=>i).sort((a,b)=>proj2[a].z-proj2[b].z),sm=HW<420?.85:1;
+  let botDone=false;
   for(const i of order){
-    const p=proj2[i],a=APPS[i],rr=(22+7*p.z)*p.k*.9*sm,al=.45+.55*(p.z+1)/2;
+    if(!botDone&&proj2[i].z>0){drawBot(cx,cy,R*.36);botDone=true}
+    const p=proj2[i],a=APPS[i],rr=(22+7*p.z)*p.k*.9*sm,al=(.45+.55*(p.z+1)/2)*(p.z>0&&Math.hypot(p.x-cx,p.y-cy)<R*.55?.3:1);
     hx.globalAlpha=al*.5;const gg=hx.createRadialGradient(p.x,p.y,0,p.x,p.y,rr*2);gg.addColorStop(0,a.a);gg.addColorStop(1,'rgba(0,0,0,0)');hx.fillStyle=gg;hx.beginPath();hx.arc(p.x,p.y,rr*2,0,6.283);hx.fill();
     hx.globalAlpha=al;hx.fillStyle='rgba(12,18,44,.88)';hx.strokeStyle=a.a;hx.lineWidth=i===sel?3:1.5;hx.beginPath();hx.arc(p.x,p.y,rr,0,6.283);hx.fill();hx.stroke();
     hx.save();hx.translate(p.x-rr*.52,p.y-rr*.52);hx.scale(rr*1.04/24,rr*1.04/24);hx.strokeStyle='#fff';hx.lineWidth=1.9;hx.lineCap='round';hx.lineJoin='round';hx.stroke(new Path2D(ICONS[a.i]));hx.restore();
     if(i===sel||p.z>.55){hx.globalAlpha=i===sel?1:al*.8;hx.font='700 '+Math.round(12*sm)+'px system-ui';hx.fillStyle='#fff';hx.fillText(a.n.replace('Rchat — ',''),p.x,p.y+rr+14)}
   }
+  if(!botDone)drawBot(cx,cy,R*.36);
   hx.globalAlpha=1;
 }
 function hit(x,y){let b=-1,bz=-9;proj2.forEach((p,i)=>{const rr=(22+7*p.z)*p.k*.9+10;if(Math.hypot(p.x-x,p.y-y)<=rr&&p.z>bz){b=i;bz=p.z}});return b}
-function select(i){sel=i;const a=APPS[i];$('#pickIc').innerHTML=svg(a.i,26);$('#pickN').textContent=a.n;$('#pickD').textContent=a.d;const go=$('#pickGo');go.href=a.h;$('.pick').style.setProperty('--accent',a.a);
-  const p=PTS[i];let t=Math.atan2(-p.x,p.z);t+=6.2832*Math.round((ay-t)/6.2832);const z1=-p.x*Math.sin(t)+p.z*Math.cos(t);focus={ay:t,ax:Math.max(-.8,Math.min(.8,Math.atan2(p.y,z1)))}}
+function select(i){sel=i;const a=APPS[i];say(a.n.replace('Rchat — ','')+' ? Bonne idée !');$('#pickIc').innerHTML=svg(a.i,26);$('#pickN').textContent=a.n;$('#pickD').textContent=a.d;const go=$('#pickGo');go.href=a.h;$('.pick').style.setProperty('--accent',a.a);
+  const p=PTS[i];let t=Math.atan2(-p.x,p.z);t+=6.2832*Math.round((ay-t)/6.2832);const z1=-p.x*Math.sin(t)+p.z*Math.cos(t);focus={ay:t,ax:Math.max(-.8,Math.min(.8,Math.atan2(p.y,z1)-.8))}}
 hc.addEventListener('pointerdown',e=>{drag=true;moved=0;lx=e.clientX;ly=e.clientY;focus=null;hc.setPointerCapture(e.pointerId);hc.style.cursor='grabbing'});
 hc.addEventListener('pointermove',e=>{
   const r=hc.getBoundingClientRect();
   if(drag){const dx=e.clientX-lx,dy=e.clientY-ly;moved+=Math.abs(dx)+Math.abs(dy);ay+=dx*.009;ax=Math.max(-1.2,Math.min(1.2,ax+dy*.009));vy=dx*.009;lx=e.clientX;ly=e.clientY}
   else hc.style.cursor=hit(e.clientX-r.left,e.clientY-r.top)>=0?'pointer':'grab';
 });
-function up(e){if(!drag)return;drag=false;hc.style.cursor='grab';if(moved<8){const r=hc.getBoundingClientRect(),i=hit(e.clientX-r.left,e.clientY-r.top);if(i>=0){if(i===sel){remember(APPS[i].n);location.href=APPS[i].h}else select(i)}}}
+function up(e){if(!drag)return;drag=false;hc.style.cursor='grab';if(moved<8){const r=hc.getBoundingClientRect(),i=hit(e.clientX-r.left,e.clientY-r.top);const onBot=Math.hypot(e.clientX-r.left-HW/2,e.clientY-r.top-HH/2)<Math.min(HW,HH)*.13;if(onBot&&(i<0||proj2[i].z<=0)){pet();return}if(i>=0){if(i===sel){remember(APPS[i].n);location.href=APPS[i].h}else select(i)}}}
 hc.addEventListener('pointerup',up);hc.addEventListener('pointercancel',()=>{drag=false});
 new IntersectionObserver(en=>{hubOn=en[0].isIntersecting}).observe(hc);
-select(0);focus=null;
+select(0);focus=null;say(recent[0]?'Te revoilà ! On retourne sur '+recent[0].replace('Rchat — ','')+' ?':'Salut, moi c’est Ori ! Touche-moi.');
 
 function loop(){if(!document.hidden){drawBg();if(hubOn)drawHub()}requestAnimationFrame(loop)}
 function sizeAll(){sizeBg();sizeHub()}
