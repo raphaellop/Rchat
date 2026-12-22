@@ -75,8 +75,8 @@ Le Hub et les pages déjà mises en cache peuvent s’afficher hors ligne. La co
 
 ## Contribuer
 
-Les retours et propositions sont les bienvenus. Pour signaler un problème, indique la page concernée et les étapes pour le reproduire — sans inclure de mot de passe ni de donnée personnelle.
+Les retours et propositions d’amélioration sont les bienvenus. Pour signaler un problème, indique la page concernée et les étapes pour le reproduire — sans inclure de mot de passe ni de donnée personnelle. Le dépôt étant propriétaire, demande une autorisation avant de soumettre ou redistribuer des modifications du code.
 
 ## Licence
 
-Rchat est distribué sous la [Boost Software License 1.0](LICENSE).
+Rchat est un logiciel propriétaire. Tous droits réservés à son créateur ; la publication du dépôt ne donne pas le droit de copier, modifier ou redistribuer le code. Consulte le fichier [LICENSE](LICENSE) pour les conditions complètes.
