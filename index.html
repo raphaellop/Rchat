@@ -257,7 +257,7 @@ h1,h2{letter-spacing:-.03em}
   <nav class="wrap">
     <a class="brand" href="#accueil"><span class="brand-mark">R</span><span>Rchat <span style="color:var(--t1)">Hub</span></span></a>
     <button class="ghost mobile-menu" id="menuButton" type="button" aria-expanded="false" aria-controls="mainLinks">☰ Menu</button>
-    <div class="nav-links" id="mainLinks"><a href="#applications">Applications</a><a href="evenements.html">Évènements</a><a href="#decouvrir">Découvrir</a><a href="#regles">Règlement</a><a class="menu-only" href="chat.html">Ouvrir Rchat</a><a class="menu-only" href="#" id="installLink">Installer l'application</a></div>
+    <div class="nav-links" id="mainLinks"><a href="#applications">Applications</a><a href="evenements.html">Labo des billes</a><a href="#decouvrir">Découvrir</a><a href="#regles">Règlement</a><a class="menu-only" href="chat.html">Ouvrir Rchat</a><a class="menu-only" href="#" id="installLink">Installer l'application</a></div>
     <div class="nav-right">
       <button class="ghost" id="bgButton" type="button" aria-label="Changer le fond"><span data-ic="palette"></span>Fond</button>
       <button class="ghost" id="installButton" type="button">＋ Installer</button>
@@ -272,7 +272,7 @@ h1,h2{letter-spacing:-.03em}
       <div>
         <span class="eyebrow"><i class="live-dot"></i><span id="greet">Bienvenue dans ton espace</span></span>
         <h1>Tous tes univers.<br><span class="gradient">Un seul endroit.</span></h1>
-        <p class="lead">Bienvenue sur Rchat Hub. Tous les espaces essentiels de la plateforme sont réunis ici : discussions, défis, évènements, intelligence artificielle et gestion de ton compte.</p>
+        <p class="lead">Bienvenue sur Rchat Hub. Tous les espaces essentiels de la plateforme sont réunis ici : discussions, défis, laboratoire de billes, intelligence artificielle et gestion de ton compte.</p>
         <div class="hero-stats"><span class="hero-stat"><strong id="appTotal">9</strong>modules</span><span class="hero-stat"><strong>3</strong>catégories</span><span class="hero-stat"><strong>Appli</strong>installable</span></div>
         <div class="hero-actions">
           <a class="btn primary" href="#applications">Explorer les applications ↓</a>
@@ -301,7 +301,7 @@ h1,h2{letter-spacing:-.03em}
       <p class="results-line" id="resultsLine" aria-live="polite"></p><div class="recent" id="recent" hidden><span class="recent-t">Récemment ouverts</span><div class="recent-list"></div></div>
       <div id="groups"><noscript><a class="btn primary" href="chat.html">Ouvrir Rchat</a></noscript></div>
       <div class="quick-strip">
-        <a class="quick" href="evenements.html"><span class="quick-icon" data-ic="calendar"></span><span><strong>Évènements</strong><small>Participer au QCM communautaire</small></span></a>
+        <a class="quick" href="evenements.html"><span class="quick-icon" data-ic="trophy"></span><span><strong>Labo des billes</strong><small>Construire un parcours et tester les mécanismes</small></span></a>
         <a class="quick" href="#decouvrir"><span class="quick-icon" data-ic="compass"></span><span><strong>Découvrir Rchat</strong><small>Comprendre les différents espaces</small></span></a>
         <a class="quick" href="#equipe"><span class="quick-icon" data-ic="shield"></span><span><strong>Équipe & modération</strong><small>Comprendre les rôles</small></span></a>
         <a class="quick" href="#regles"><span class="quick-icon" data-ic="book"></span><span><strong>Règlement</strong><small>Les règles de la communauté</small></span></a>
@@ -357,7 +357,7 @@ h1,h2{letter-spacing:-.03em}
 <footer>
   <div class="wrap foot">
     <div class="foot-brand"><a class="brand" href="#accueil"><span class="brand-mark">R</span><span>Rchat <span style="color:var(--t1)">Hub</span></span></a><p>Le point de départ de tous les espaces Rchat. Un projet indépendant, en évolution.</p></div>
-    <div><h4>Explorer</h4><a href="#applications">Applications</a><a href="evenements.html">Évènements</a><a href="#decouvrir">Découvrir</a></div>
+    <div><h4>Explorer</h4><a href="#applications">Applications</a><a href="evenements.html">Labo des billes</a><a href="#decouvrir">Découvrir</a></div>
     <div><h4>Communauté</h4><a href="#equipe">Équipe &amp; modération</a><a href="#regles">Règlement</a><a href="#faq">Questions fréquentes</a></div>
     <div><h4>Accès</h4><a href="chat.html">Ouvrir Rchat</a><a href="premium.html">Rchat+</a><a href="ia.html">RchatIA</a></div>
   </div>
@@ -404,7 +404,7 @@ const APPS=[
 {c:'communaute',n:'Profils',i:'user',h:'profil.html',a:'#69dfd3',o:'Accéder aux profils',d:'Personnalise ton profil et découvre les informations publiques des membres.'},
 {c:'communaute',n:'Partage',i:'image',h:'conversations.html',a:'#f18fc4',o:'Ouvrir CODE CHAT',d:'Retrouve les possibilités de partage de messages et de médias dans les conversations privées.'},
 {c:'activites',n:'Défis',i:'trophy',h:'defis.html',a:'#ffbd72',o:"Ouvrir l'application",d:'Découvre les défis, propose tes idées et participe aux challenges de la communauté.'},
-{c:'activites',n:'Évènements',i:'calendar',h:'evenements.html',a:'#65e5c2',o:'Voir les évènements',d:'Retrouve les actualités et participe aux consultations de la communauté, dont le QCM Rchat.'},
+{c:'activites',n:'Labo des billes',i:'trophy',h:'evenements.html',a:'#65e5c2',o:'Créer un parcours',d:'Construis des parcours mécaniques, teste les outils et observe les billes en mouvement.'},
 {c:'activites',n:'RchatIA',i:'spark',h:'ia.html',a:'#a88aff',f:1,o:"Ouvrir l'application",d:"Explore l'espace consacré à l'intelligence artificielle et à ses possibilités."},
 {c:'compte',n:'Rchat+',i:'star',h:'premium.html',a:'#ffd77b',f:1,o:'Découvrir Rchat+',d:'Personnalisation, badge distinctif, thèmes et options supplémentaires.'},
 {c:'compte',n:'Paramètres',i:'sliders',h:'profil.html',a:'#aab8d7',o:'Gérer mon espace',d:'Retrouve les options de compte et les préférences disponibles dans Rchat.'},
@@ -504,7 +504,7 @@ const MSG={chat:'Les discussions sont le cœur de Rchat. Entre dans le salon et 
 user:'Ton profil, c’est ta première impression. Prends un instant pour le personnaliser.',
 image:'Une image ou un message à montrer ? Le partage se passe directement dans le chat.',
 trophy:'Envie de te mesurer aux autres ? Découvre les défis ou propose le tien.',
-calendar:'Les actualités et les consultations sont ici. Ton avis compte, notamment dans le QCM.',
+trophy:'Construis un parcours, teste les mécanismes et observe les billes en mouvement.',
 spark:'RchatIA est l’espace dédié à l’intelligence artificielle. Viens l’explorer.',
 star:'Rchat+ ajoute un badge, des thèmes et d’autres options de personnalisation.',
 sliders:'Ici, tu règles ton compte et tes préférences pour un espace à ton goût.',

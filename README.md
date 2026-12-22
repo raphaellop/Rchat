@@ -25,7 +25,7 @@ Rchat est un site web communautaire écrit en HTML, CSS et JavaScript, relié à
 | Rchat IA | `ia.html` | Assistant conversationnel (offre Premium) |
 | CODE CHAT | `conversations.html` | Espaces privés : on invite ses proches avec un code |
 | Rchat+ | `premium.html` | Offre complémentaire : badge, thèmes, personnalisation |
-| Évènements | `evenements.html` | Actualités et consultations de la communauté, dont le QCM Rchat |
+| Labo des billes | `evenements.html` | Créer des parcours mécaniques, tester les outils et observer les billes |
 | Administration | `administrateur.html` | Outils réservés à l'équipe |
 | R.R — Rechercher autrement | `RR_animations_premium(1).html` | Moteur de recherche intégré au Hub |
 
@@ -86,7 +86,7 @@ Le projet est statique : il peut être hébergé sur GitHub Pages, Netlify, Clou
 ├── ia.html                         # Rchat IA
 ├── conversations.html              # CODE CHAT (espaces privés)
 ├── premium.html                    # Rchat+
-├── evenements.html                 # Évènements et QCM
+├── evenements.html                 # Laboratoire de billes
 ├── administrateur.html             # Administration
 ├── RR_animations_premium(1).html   # Moteur de recherche R.R
 ├── rchat-global.css / rchat-4.css  # Styles partagés
