@@ -1,119 +1,82 @@
+<div align="center">
+
 # Rchat
 
-**Un espace communautaire pour discuter, créer et partager.**
+### Un seul espace pour discuter, créer et se retrouver.
 
-Rchat est un site web communautaire écrit en HTML, CSS et JavaScript, relié à [Supabase](https://supabase.com) pour la connexion des membres et les messages en direct. Il rassemble plusieurs modules autour d'un même univers visuel : un chat, des défis, un assistant IA, des espaces privés et un moteur de recherche.
+**Rchat réunit une communauté et ses outils dans un Hub web immersif, personnalisable et installable sur l’écran d’accueil.**
 
-> Projet indépendant, en évolution.
+[Ouvrir Rchat](https://raphaellop.github.io/Rchat/) · [Découvrir le Hub](index.html) · [Installer Rchat](#installer-rchat)
 
----
+</div>
 
-## Aperçu
+Rchat est une plateforme communautaire indépendante, conçue pour le web et le mobile. Son accueil 3D donne accès aux discussions, aux défis, aux espaces privés par code, aux profils et à d’autres expériences communautaires — sans application à télécharger depuis un store.
 
-- **Rchat Hub** : la page d'accueil qui regroupe tous les modules, présentés sous forme de tuiles.
-- **Interface « glass »** : fond en images aléatoires (Unsplash), verre dépoli, couleurs d'accent qui s'adaptent au fond choisi.
-- **Responsive** : pensé pour le téléphone, la tablette et l'ordinateur.
-- **Installable** : le Hub peut être ajouté à l'écran d'accueil comme une application (PWA).
+![Aperçu du Hub Rchat et de sa constellation interactive 3D](assets/rchat-hub-preview.png)
 
-## Les modules
+## Pourquoi Rchat ?
 
-| Module | Page | Ce que ça fait |
-| --- | --- | --- |
-| Accueil / Hub | `index.html` | Point de départ : accès à tous les espaces, règlement, FAQ |
-| Chat | `chat.html` | Salons, membres, messages en direct, profil personnalisable |
-| Défis | `defis.html` | Propositions de créations, votes, concours (thème de Noël) |
-| Rchat IA | `ia.html` | Assistant conversationnel (offre Premium) |
-| CODE CHAT | `conversations.html` | Espaces privés : on invite ses proches avec un code |
-| Rchat+ | `premium.html` | Offre complémentaire : badge, thèmes, personnalisation |
-| Labo des billes | `evenements.html` | Créer des parcours mécaniques, tester les outils et observer les billes |
-| Administration | `administrateur.html` | Outils réservés à l'équipe |
-| R.R — Rechercher autrement | `RR_animations_premium(1).html` | Moteur de recherche intégré au Hub |
+- **Tout au même endroit** : un Hub visuel pour retrouver les modules sans chercher dans plusieurs pages.
+- **Une vraie présence communautaire** : salons et messages en direct, profils personnalisables et espaces privés accessibles par invitation.
+- **Des expériences à explorer** : défis communautaires, assistant RchatIA et laboratoire de billes interactif.
+- **À ton image** : thèmes, fonds et identité personnalisables, avec des options supplémentaires pour les comptes Rchat+.
+- **Sur ordinateur ou téléphone** : interface responsive et installation possible comme application web progressive (PWA).
 
-## Fonctionnalités du chat
+## Explorer les modules
 
-- Connexion par e-mail et mot de passe (Supabase Auth)
-- Messages en direct (Supabase Realtime), stockés dans la table `rchat_messages`
-- Filtre d'insultes et outils de modération
-- Mini mise en forme HTML simple dans les messages (par exemple du texte en gras ou en couleur)
-- Profil personnalisable et liste des membres
+| Espace | Fonction |
+| --- | --- |
+| [Rchat Hub](index.html) | Accueil interactif 3D, accès aux modules, recherche, règlement et aide |
+| [Discussions](chat.html) | Salons communautaires, membres et messages en temps réel |
+| [Profils](profil.html) | Identité, préférences et personnalisation du compte |
+| [CODE CHAT](conversations.html) | Créer ou rejoindre un espace privé avec un code d’invitation |
+| [Défis](defis.html) | Proposer une création, participer et voter |
+| [RchatIA](ia.html) | Accéder à l’assistant IA Rchat |
+| [Rchat+](premium.html) | Découvrir les options Premium et de personnalisation |
+| [Labo des billes](evenements.html) | Construire des parcours et tester des mécanismes |
+| [Administration](administrateur.html) | Outils de gestion réservés aux personnes autorisées |
+| [R.R — Rechercher autrement](RR_animations_premium%281%29.html) | Moteur de recherche visuel |
 
-## Technologies
+## Installer Rchat sur l’écran d’accueil
 
-- HTML, CSS et JavaScript, sans framework ni étape de build
-- [Supabase](https://supabase.com) : authentification, base de données PostgreSQL, temps réel
-- Polices Google Fonts (Manrope, DM Sans)
-- Photos de fond : [Unsplash](https://unsplash.com)
-- PWA : `manifest.webmanifest` et `sw.js`
+Rchat s’installe depuis son site HTTPS et s’ouvre dans sa propre fenêtre, avec son nom et son icône personnalisée.
 
-## Démarrer
+- **Android / navigateur compatible** : ouvre le Hub, appuie sur **Installer**, puis confirme l’ajout. Selon le navigateur, l’option peut aussi se trouver dans le menu **Installer l’application** ou **Ajouter à l’écran d’accueil**.
+- **iPhone ou iPad** : ouvre le Hub dans Safari, appuie sur **Partager**, puis **Sur l’écran d’accueil** et **Ajouter**.
 
-### 1. Récupérer le projet
+Sur les appareils compatibles, un appui prolongé sur l’icône Rchat donne aussi accès à des raccourcis comme **Discussions**, **CODE CHAT** et **Labo des billes**.
 
-```bash
-git clone <url-du-depot>
-cd <nom-du-depot>
-```
+## Aperçu local
 
-### 2. Configurer Supabase
-
-1. Crée un projet sur [supabase.com](https://supabase.com).
-2. Exécute le script SQL du projet dans l'éditeur SQL de Supabase (tables, règles de sécurité, etc.).
-3. Dans les pages qui utilisent Supabase, renseigne l'URL du projet et la clé **anon** (publique).
-
-> ⚠️ N'utilise jamais la clé `service_role` dans une page HTML : elle donnerait un accès total à ta base. Seule la clé `anon` doit apparaître côté navigateur, et la sécurité repose sur les règles RLS de Supabase.
-
-### 3. Lancer en local
-
-Ouvre `index.html` dans ton navigateur, ou démarre un petit serveur :
+Le projet est un site statique en HTML, CSS et JavaScript, sans framework ni étape de compilation.
 
 ```bash
+git clone https://github.com/raphaellop/Rchat.git
+cd Rchat
 python3 -m http.server 8000
 ```
 
-puis rends-toi sur <http://localhost:8000>. Un serveur est conseillé pour tester l'installation PWA et le service worker.
+Ouvre ensuite <http://localhost:8000>. Un serveur local est nécessaire pour tester le manifeste et le service worker ; l’installation sur téléphone demande un hébergement HTTPS.
 
-### 4. Publier
+Les fonctions connectées reposent sur Supabase. Leur utilisation nécessite un projet et un schéma de base de données compatibles. Les fonctions et l’assistant IA peuvent également dépendre de services externes.
 
-Le projet est statique : il peut être hébergé sur GitHub Pages, Netlify, Cloudflare Pages ou n'importe quel hébergeur de fichiers.
+## Technologies
 
-## Structure du dépôt
+- HTML, CSS et JavaScript natifs
+- Canvas 2D pour la constellation 3D interactive du Hub et le laboratoire de billes
+- Supabase Auth, PostgreSQL et Realtime pour les fonctions connectées
+- Web App Manifest et service worker pour l’installation PWA, le cache hors ligne de l’accueil et des pages visitées
 
-```
-.
-├── index.html                      # Rchat Hub (accueil)
-├── chat.html                       # Chat
-├── defis.html                      # Défis
-├── ia.html                         # Rchat IA
-├── conversations.html              # CODE CHAT (espaces privés)
-├── premium.html                    # Rchat+
-├── evenements.html                 # Laboratoire de billes
-├── administrateur.html             # Administration
-├── RR_animations_premium(1).html   # Moteur de recherche R.R
-├── rchat-global.css / rchat-4.css  # Styles partagés
-├── manifest.webmanifest            # Installation PWA
-├── sw.js                           # Service worker
-└── rchat-icon-192.png              # Icône de l'application
-```
+## Sécurité
 
-Adapte cette liste à l'état réel de ton dépôt.
+Les clés utilisées dans le navigateur doivent être des clés publiques **anon/publishable**. Ne place jamais une clé `service_role` dans du code client. Les autorisations côté serveur et les politiques RLS de Supabase doivent protéger les données.
 
-## Règles de la communauté
-
-Rchat est un espace respectueux : pas d'insultes ni de harcèlement, pas de spam, respect de la vie privée et des messages privés, pas d'usurpation d'identité, prudence avec les liens, et respect de la modération. Le règlement complet est sur la page d'accueil, dans la section « Règlement ».
+Le Hub et les pages déjà mises en cache peuvent s’afficher hors ligne. La connexion, les messages en direct et les services externes nécessitent une connexion Internet.
 
 ## Contribuer
 
-Les idées et les retours sont les bienvenus :
-
-1. Ouvre une *issue* pour proposer une amélioration ou signaler un bug (page concernée, message d'erreur, sans mot de passe ni donnée personnelle).
-2. Pour proposer du code, crée une branche, fais tes modifications, puis ouvre une *pull request*.
+Les retours et propositions sont les bienvenus. Pour signaler un problème, indique la page concernée et les étapes pour le reproduire — sans inclure de mot de passe ni de donnée personnelle.
 
 ## Licence
 
-À définir : ajoute un fichier `LICENSE` pour préciser comment le projet peut être réutilisé.
-
-## Crédits
-
-- Photos de fond : [Unsplash](https://unsplash.com)
-- Base de données et authentification : [Supabase](https://supabase.com)
-- Créé avec ❤️ par la communauté Rchat
+Rchat est distribué sous la [Boost Software License 1.0](LICENSE).

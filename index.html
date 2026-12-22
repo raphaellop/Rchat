@@ -4,9 +4,13 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#060918">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Rchat">
+<meta name="mobile-web-app-capable" content="yes">
 <link rel="manifest" href="manifest.webmanifest">
-<link rel="apple-touch-icon" href="rchat-icon-192.png">
-<meta name="description" content="Rchat Hub — retrouve tous les espaces et modules de Rchat.">
+<link rel="icon" href="rchat-icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="rchat-icon-180.png">
+<meta name="description" content="Rchat réunit discussions, espaces privés, défis et expériences communautaires dans un Hub immersif, personnalisable et installable.">
 <title>Rchat Hub — Accueil</title>
 <style>
 :root{--text:#f5f7ff;--muted:#b0bad8;--line:rgba(174,194,255,.16);--cyan:#65e5e5;--glass:rgba(14,21,50,.62);--shadow:0 24px 70px rgba(0,0,0,.4);
@@ -652,13 +656,12 @@ addEventListener('beforeinstallprompt',e=>{e.preventDefault();deferred=e});
 ib.addEventListener('click',async()=>{
   if(standalone)return;
   if(deferred){deferred.prompt();await deferred.userChoice;deferred=null;return}
-  iht.innerHTML=isIOS?'<ol style="padding-left:21px"><li>Ouvre cette page dans <strong>Safari</strong>.</li><li>Appuie sur le bouton <strong>Partager</strong> (le carré avec la flèche vers le haut).</li><li>Choisis <strong>Sur l’écran d’accueil</strong>.</li><li>Valide avec <strong>Ajouter</strong>.</li></ol>Rchat apparaîtra alors comme une application avec son logo.':'<p>Pour ajouter Rchat à ton écran d’accueil, ouvre le menu de ton navigateur puis choisis <strong>Installer l’application</strong> ou <strong>Ajouter à l’écran d’accueil</strong>.</p>';
+  iht.innerHTML=isIOS?'<ol style="padding-left:21px"><li>Ouvre cette page dans <strong>Safari</strong>.</li><li>Appuie sur le bouton <strong>Partager</strong> (le carré avec la flèche vers le haut).</li><li>Choisis <strong>Sur l’écran d’accueil</strong>.</li><li>Le nom <strong>Rchat</strong> et son icône personnalisée seront proposés. Appuie sur <strong>Ajouter</strong>.</li></ol>':'<p>Ajoute <strong>Rchat</strong> à ton écran d’accueil avec son icône personnalisée. Les raccourcis Discussions, CODE CHAT et Labo des billes sont disponibles depuis l’icône sur les appareils compatibles.</p><p>Si le navigateur ne propose pas l’installation, ouvre son menu puis choisis <strong>Installer l’application</strong> ou <strong>Ajouter à l’écran d’accueil</strong>.</p>';
   ih.showModal();
 });
 $('#installLink').addEventListener('click',e=>{e.preventDefault();ib.click()});
 $('#closeInstallHelp').addEventListener('click',()=>ih.close());
-if('serviceWorker' in navigator&&location.protocol.startsWith('http'))addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}));
+if('serviceWorker' in navigator&&location.protocol.startsWith('http'))addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(error=>console.error('Impossible d’activer la mise en cache hors ligne de Rchat.',error)));
 </script>
-<script src="rchat-global.js" defer></script>
 </body>
 </html>
