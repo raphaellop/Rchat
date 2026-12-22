@@ -2,7 +2,7 @@
 <html lang="fr">
 <head>
 <meta charset="utf-8">
-<title>Labo des billes</title>
+<title>Rchat · Évènements et laboratoire</title>
 <meta name="description" content="Laboratoire de billes : construis des parcours physiques, teste les mécanismes et observe les billes en mouvement.">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <style>
@@ -54,8 +54,10 @@ button{touch-action:manipulation;-webkit-tap-highlight-color:transparent}
 #iot{width:100%;height:38vh;border-radius:12px;border:1px solid var(--line);background:var(--btn);color:var(--ink);font:16px/1.4 ui-monospace,Menlo,monospace;padding:8px;resize:none;-webkit-user-select:text;user-select:text}
 #iom{font-size:13px}#iob{display:flex;gap:8px;flex-wrap:wrap}
 </style>
+<link rel="stylesheet" href="rchat-global.css">
 </head>
 <body>
+<a class="rchat-home-link" href="index.html" aria-label="Retourner au Hub Rchat">← Rchat Hub</a>
 <div id="board">
   <canvas id="c"></canvas>
   <div id="hint">Choisis une catégorie d’outil, puis construis ton parcours · essaie « Cascade automatique »</div>

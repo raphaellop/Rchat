@@ -1,0 +1,289 @@
+:root {
+  --rchat-bg: #070b1d;
+  --rchat-bg-2: #0e1732;
+  --rchat-surface: rgba(16, 25, 53, .82);
+  --rchat-surface-strong: rgba(20, 32, 67, .94);
+  --rchat-line: rgba(158, 185, 255, .16);
+  --rchat-text: #f4f7ff;
+  --rchat-muted: #aab6d2;
+  --rchat-blue: #78aaff;
+  --rchat-cyan: #75e8e4;
+  --rchat-violet: #aa8cff;
+  --rchat-shadow: 0 24px 70px rgba(0, 0, 0, .38);
+}
+
+html {
+  background: var(--rchat-bg);
+  scroll-behavior: smooth;
+}
+
+body {
+  background:
+    radial-gradient(ellipse 70% 46% at 12% 0%, rgba(69, 117, 201, .24), transparent 68%),
+    radial-gradient(ellipse 48% 38% at 92% 12%, rgba(150, 91, 220, .19), transparent 65%),
+    linear-gradient(145deg, #070b1d 0%, #0b1430 58%, #080d20 100%) !important;
+  color: var(--rchat-text) !important;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background-image:
+    linear-gradient(rgba(255, 255, 255, .018) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, .018) 1px, transparent 1px);
+  background-size: 56px 56px;
+  mask-image: linear-gradient(to bottom, rgba(0, 0, 0, .75), transparent 82%);
+}
+
+a {
+  text-underline-offset: 3px;
+}
+
+::selection {
+  background: var(--rchat-cyan);
+  color: #071126;
+}
+
+:focus-visible {
+  outline: 2px solid var(--rchat-cyan) !important;
+  outline-offset: 3px;
+}
+
+.top,
+.topbar,
+.site-header {
+  background: rgba(7, 12, 30, .78) !important;
+  backdrop-filter: blur(22px) saturate(140%);
+  -webkit-backdrop-filter: blur(22px) saturate(140%);
+  border-bottom: 1px solid var(--rchat-line) !important;
+}
+
+.top {
+  box-shadow: 0 12px 35px rgba(0, 0, 0, .12);
+}
+
+.brand,
+.brand-mark,
+.logo,
+.mark {
+  text-shadow: 0 2px 18px rgba(0, 0, 0, .28);
+}
+
+.nav,
+.primary-nav {
+  scrollbar-width: thin;
+  scrollbar-color: rgba(139, 170, 255, .35) transparent;
+}
+
+.nav a,
+.primary-nav a {
+  transition: color .18s ease, background .18s ease, border-color .18s ease, transform .18s ease;
+}
+
+.nav a:hover,
+.primary-nav a:hover {
+  color: #fff !important;
+  background: rgba(255, 255, 255, .07);
+  transform: translateY(-1px);
+}
+
+.nav a.active,
+.primary-nav a.active,
+.primary-nav a[data-page].active {
+  background: linear-gradient(110deg, rgba(112, 157, 255, .22), rgba(109, 212, 226, .12)) !important;
+  border: 1px solid rgba(143, 177, 255, .24) !important;
+  color: #fff !important;
+}
+
+.panel,
+.card,
+.info-card,
+.tool-card,
+.room,
+.chatinfo,
+.chatmain,
+.sidebar,
+.stat,
+.detail,
+.admin-row,
+.preview-card,
+.preview,
+.empty,
+.codebox,
+.modalbox {
+  border-color: var(--rchat-line) !important;
+  box-shadow: var(--rchat-shadow), inset 0 1px rgba(255, 255, 255, .035) !important;
+  backdrop-filter: blur(20px) saturate(130%);
+  -webkit-backdrop-filter: blur(20px) saturate(130%);
+}
+
+.panel,
+.card,
+.info-card,
+.tool-card,
+.room,
+.chatinfo,
+.chatmain,
+.sidebar,
+.stat,
+.detail,
+.admin-row,
+.preview-card,
+.preview,
+.codebox {
+  background:
+    linear-gradient(145deg, rgba(34, 51, 94, .34), rgba(12, 20, 44, .64)),
+    var(--rchat-surface) !important;
+}
+
+.hero,
+.welcome {
+  box-shadow: var(--rchat-shadow), inset 0 1px rgba(255, 255, 255, .06) !important;
+}
+
+.btn,
+.button,
+.nav-cta,
+.btn.primary,
+.authbuttons button,
+.formrow .btn,
+.composer button,
+.authrow button {
+  border-radius: 13px !important;
+  font-weight: 850 !important;
+  transition: transform .18s ease, filter .18s ease, box-shadow .18s ease, background .18s ease !important;
+}
+
+.btn:not(.secondary):not(.danger):not(.good),
+.button,
+.btn.primary,
+.nav-cta,
+.authrow button:first-child,
+.authbuttons button:first-child,
+.formrow .btn:not(.secondary),
+.composer button[type="submit"] {
+  background: linear-gradient(110deg, #5f96f7, #7d69e8) !important;
+  border: 0 !important;
+  box-shadow: 0 12px 30px rgba(93, 116, 219, .28), inset 0 1px rgba(255, 255, 255, .24) !important;
+  color: #fff !important;
+}
+
+.btn:hover,
+.button:hover,
+.nav-cta:hover,
+.authrow button:hover,
+.authbuttons button:hover,
+.formrow .btn:hover,
+.composer button:hover {
+  transform: translateY(-2px);
+  filter: brightness(1.08);
+}
+
+.btn.secondary,
+.tiny,
+.ghost,
+.icon-btn,
+.logout,
+.back {
+  border: 1px solid var(--rchat-line) !important;
+  background: rgba(255, 255, 255, .065) !important;
+  color: #dfe7fb !important;
+  box-shadow: none !important;
+}
+
+input:not([type="range"]):not([type="file"]):not([type="checkbox"]):not([type="radio"]),
+textarea,
+select,
+.field,
+.search {
+  border: 1px solid var(--rchat-line);
+  background: rgba(5, 11, 28, .58);
+  color: var(--rchat-text);
+  box-shadow: inset 0 1px rgba(255, 255, 255, .025);
+  outline: none;
+}
+
+input::placeholder,
+textarea::placeholder {
+  color: #7f8dab !important;
+}
+
+input:not([type="range"]):focus,
+textarea:focus,
+select:focus,
+.field:focus,
+.search:focus {
+  border-color: rgba(117, 232, 228, .62) !important;
+  box-shadow: 0 0 0 4px rgba(117, 232, 228, .09) !important;
+}
+
+.rchat-home-link {
+  position: fixed;
+  z-index: 30;
+  left: 14px;
+  top: 14px;
+  display: inline-flex;
+  align-items: center;
+  min-height: 38px;
+  padding: 8px 12px;
+  border: 1px solid var(--rchat-line);
+  border-radius: 12px;
+  background: rgba(7, 12, 30, .82);
+  backdrop-filter: blur(16px);
+  color: #eaf1ff;
+  font-size: 12px;
+  font-weight: 800;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, .24);
+  opacity: .82;
+}
+
+.rchat-home-link:hover {
+  opacity: 1;
+  transform: translateY(-1px);
+}
+
+@media (max-width: 760px) {
+  .top,
+  .topbar,
+  .site-header {
+    padding-left: 14px !important;
+    padding-right: 14px !important;
+  }
+
+  .nav,
+  .primary-nav {
+    max-width: 62vw;
+    overflow-x: auto;
+  }
+
+  .panel,
+  .card,
+  .room,
+  .chatinfo,
+  .chatmain,
+  .hero,
+  .welcome {
+    border-radius: 20px !important;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .nav a,
+  .primary-nav a,
+  .btn,
+  .button,
+  .panel,
+  .card,
+  .room {
+    transition: none !important;
+  }
+}
