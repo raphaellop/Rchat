@@ -76,6 +76,23 @@ a {
   text-shadow: 0 2px 18px rgba(0, 0, 0, .28);
 }
 
+.brand img.brand-icon {
+  display: block;
+  flex: 0 0 auto;
+  object-fit: cover;
+  border: 0 !important;
+  padding: 0 !important;
+  background: none !important;
+  box-shadow: 0 8px 25px rgba(80, 126, 255, .24) !important;
+  transform: none !important;
+  transition: filter .2s ease, transform .2s ease;
+}
+
+.brand:hover img.brand-icon {
+  filter: brightness(1.08);
+  transform: translateY(-1px) scale(1.03) !important;
+}
+
 .nav,
 .primary-nav {
   scrollbar-width: thin;
