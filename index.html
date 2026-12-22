@@ -10,7 +10,7 @@
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="rchat-icon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="rchat-icon-180.png">
-<meta name="description" content="Rchat réunit discussions, espaces privés, défis et expériences communautaires dans un Hub immersif, personnalisable et installable.">
+<meta name="description" content="Rchat réunit discussions, espaces privés, défis et expériences communautaires dans un Hub immersif et installable, avec HTTPS et authentification Supabase.">
 <title>Rchat Hub — Accueil</title>
 <style>
 :root{--text:#f5f7ff;--muted:#b0bad8;--line:rgba(174,194,255,.16);--cyan:#65e5e5;--glass:rgba(14,21,50,.62);--shadow:0 24px 70px rgba(0,0,0,.4);
@@ -101,6 +101,7 @@ h2{font-size:clamp(1.8rem,4vw,2.7rem);line-height:1.1;letter-spacing:-.045em;mar
 .quick strong{display:block;font-size:.9rem}.quick small{color:var(--muted);font-size:.78rem}
 .info-grid,.rules{display:grid;grid-template-columns:1fr 1fr;gap:16px}.rules{gap:10px}
 .info-card{border:1px solid var(--line);border-radius:24px;padding:26px;background:var(--glass);backdrop-filter:blur(14px);box-shadow:0 18px 40px #0003}
+.info-card.security-card{grid-column:1/-1}
 .info-card h3{margin:0 0 8px}.info-card p{color:var(--muted);font-size:.93rem;margin:0}
 .rule{display:flex;gap:12px;padding:14px;border:1px solid var(--line);border-radius:16px;background:var(--glass);backdrop-filter:blur(10px)}
 .rule-num{flex:0 0 28px;height:28px;border-radius:9px;display:grid;place-items:center;background:#6b9fff2a;color:#c3d6ff;font-size:.78rem;font-weight:900}
@@ -323,6 +324,7 @@ h1,h2{letter-spacing:-.03em}
       <div class="info-grid">
         <article class="info-card reveal"><h3><span class="ci" data-ic="chat"></span>Une communauté</h3><p>Échange avec les autres membres, fais connaissance et participe aux discussions publiques ou privées disponibles sur la plateforme.</p></article>
         <article class="info-card reveal"><h3><span class="ci" data-ic="spark"></span>Des outils complémentaires</h3><p>RchatIA, Rchat+ et les autres modules enrichissent l'expérience avec des fonctions et des possibilités différentes.</p></article>
+        <article class="info-card security-card reveal"><h3><span class="ci" data-ic="shield"></span>Sécurité et confidentialité</h3><p>Sur le site officiel, la connexion est chiffrée par HTTPS et l'authentification est gérée par Supabase. L'accès aux données dépend aussi des règles de sécurité configurées pour la base : garde ton mot de passe et tes codes d'accès privés.</p></article>
       </div>
     </div>
   </section>

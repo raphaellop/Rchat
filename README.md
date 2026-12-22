@@ -69,7 +69,7 @@ Les fonctions connectées reposent sur Supabase. Leur utilisation nécessite un 
 
 ## Sécurité
 
-Les clés utilisées dans le navigateur doivent être des clés publiques **anon/publishable**. Ne place jamais une clé `service_role` dans du code client. Les autorisations côté serveur et les politiques RLS de Supabase doivent protéger les données.
+Le site officiel utilise HTTPS et l'authentification Supabase. Les clés utilisées dans le navigateur doivent être des clés publiques **anon/publishable** : ne place jamais une clé `service_role` dans du code client. La protection des données dépend aussi des autorisations et politiques RLS configurées dans Supabase. Garde ton mot de passe et tes codes d'accès privés ; aucune plateforme ne peut promettre un risque nul.
 
 Le Hub et les pages déjà mises en cache peuvent s’afficher hors ligne. La connexion, les messages en direct et les services externes nécessitent une connexion Internet.
 

@@ -1,8 +1,9 @@
-const CACHE_NAME = "rchat-static-v2";
+const CACHE_NAME = "rchat-static-v3";
 const APP_SHELL = [
   "./index.html",
   "./manifest.webmanifest",
   "./rchat-global.css",
+  "./rchat-loading.js",
   "./rchat-icon.svg",
   "./rchat-icon-180.png",
   "./rchat-icon-192.png",
