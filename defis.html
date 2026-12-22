@@ -245,6 +245,41 @@ body.defis .hidden{display:none!important}
 </style>
 <link rel="stylesheet" href="rchat-4.css">
   <link rel="stylesheet" href="rchat-global.css">
+<style id="defis-3d">
+body.defis .defis-main .hero{min-height:400px;display:flex;flex-direction:column;justify-content:center;padding-right:clamp(28px,34%,400px);border-radius:36px;border:1px solid rgba(140,235,255,.35);background:radial-gradient(circle at 82% 45%,rgba(122,92,255,.42),transparent 42%),radial-gradient(circle at 0 0,rgba(255,82,132,.24),transparent 45%),linear-gradient(140deg,#111d48,#0a1230 65%,#10153a);box-shadow:0 2px 0 rgba(140,235,255,.25),0 18px 0 -8px rgba(102,138,255,.22),0 50px 90px rgba(0,0,0,.5),inset 0 1px rgba(255,255,255,.2)}
+body.defis .defis-main .hero:before{inset:auto -30% 0;height:48%;background:linear-gradient(rgba(118,237,255,.35) 1px,transparent 1px) 0 0/100% 26px,linear-gradient(90deg,rgba(118,237,255,.35) 1px,transparent 1px) 0 0/46px 100%;transform:perspective(260px) rotateX(58deg);transform-origin:bottom;-webkit-mask-image:linear-gradient(transparent,#000);mask-image:linear-gradient(transparent,#000);opacity:.6}
+body.defis .defis-main .hero:after{display:none}
+body.defis .defis-main .hero h1{font-size:clamp(40px,6vw,72px);margin-top:0}
+body.defis .defis-main .hero p{font-size:15px}
+.gift-stage{position:absolute;right:clamp(20px,5vw,70px);top:50%;width:260px;height:290px;margin-top:-145px;perspective:800px;border:0!important;background:none!important;box-shadow:none!important;padding:0!important;cursor:pointer;z-index:2}
+.gift-stage:before{content:"";position:absolute;left:5px;right:5px;bottom:10px;height:70px;border-radius:50%;border:2px solid rgba(118,237,255,.7);box-shadow:0 0 30px rgba(118,237,255,.6),inset 0 0 35px rgba(170,140,255,.65)}
+.gift{position:absolute;left:65px;top:100px;width:130px;height:130px;transform-style:preserve-3d;transform:rotateX(-18deg) rotateY(-28deg);animation:sway 7s ease-in-out infinite}
+.gift i{position:absolute;inset:0;border:1px solid rgba(255,255,255,.3);border-radius:8px;background:linear-gradient(90deg,transparent 42%,#ffd88b 42% 58%,transparent 58%),linear-gradient(145deg,#ff6f9b,#a63bd0)}
+.gift i:nth-child(1){transform:translateZ(65px)}.gift i:nth-child(2){transform:rotateY(90deg) translateZ(65px);filter:brightness(.72)}.gift i:nth-child(3){transform:rotateY(-90deg) translateZ(65px);filter:brightness(.72)}.gift i:nth-child(4){transform:rotateY(180deg) translateZ(65px)}
+.gift b{position:absolute;left:-7px;top:-7px;width:144px;height:144px;border-radius:10px;background:linear-gradient(90deg,transparent 42%,#ffe3a6 42% 58%,transparent 58%),linear-gradient(#ff92b4,#d457c9);transform:translateY(-72px) rotateX(90deg);box-shadow:0 0 30px rgba(255,130,180,.5)}
+.gift u,.gift s{position:absolute;top:-44px;width:44px;height:32px;border:9px solid #ffd88b;border-radius:50% 50% 8px 50%;transform:translateZ(5px) rotate(18deg);left:13px;text-decoration:none}
+.gift s{left:73px;transform:translateZ(5px) scaleX(-1) rotate(18deg)}
+.gift em{position:absolute;left:0;top:44px;width:130px;height:55px;transform:translateZ(67px)}
+.gift em:before{content:"";position:absolute;left:25px;top:4px;width:15px;height:19px;border-radius:50%;background:#17102f;box-shadow:65px 0 #17102f;animation:blink 4s infinite}
+.gift em:after{content:"";position:absolute;left:52px;top:25px;width:26px;height:13px;border-radius:0 0 26px 26px;background:#17102f}
+.gift-stage:active .gift{scale:.92}
+@keyframes sway{0%,100%{transform:rotateX(-18deg) rotateY(-34deg) translateY(0)}50%{transform:rotateX(-14deg) rotateY(24deg) translateY(-16px)}}
+@keyframes blink{0%,93%,100%{transform:scaleY(1)}96%{transform:scaleY(.1)}}
+body.defis .xmas-count{margin-top:26px;padding:14px 22px;font:800 18px var(--display);border-radius:18px;background:linear-gradient(#2b2858,#191c43);box-shadow:0 6px 0 #0a0d25,0 0 30px rgba(255,216,139,.2),inset 0 1px rgba(255,255,255,.2)}
+body.defis .tabs button,body.defis #createBtn{min-height:44px}
+body.defis #createBtn,body.defis .challenge-actions button:not(.danger),body.defis .vote-button,body.defis .submit{box-shadow:0 5px 0 #273a91,0 12px 24px rgba(70,110,255,.35)!important}
+body.defis #createBtn:active,body.defis .challenge-actions button:active,body.defis .vote-button:active,body.defis .submit:active{transform:translateY(4px);box-shadow:0 1px 0 #273a91!important}
+body.defis #gate{padding:44px 22px;margin-top:34px;border:1px solid rgba(140,235,255,.3);border-radius:28px;background:linear-gradient(160deg,#17234f,#0a1129);box-shadow:0 14px 0 -7px rgba(102,138,255,.25),0 30px 60px rgba(0,0,0,.4);font-size:14px}
+body.defis #gate a{display:inline-block;margin-top:8px;padding:13px 24px;border-radius:15px;background:linear-gradient(120deg,#7394ff,#39b9d5);color:#fff;box-shadow:0 5px 0 #273a91}
+body.defis .challenge{border-radius:30px;border-color:rgba(150,190,255,.3);background:linear-gradient(155deg,rgba(29,43,92,.93),rgba(8,14,36,.95) 55%);box-shadow:0 14px 0 -7px rgba(102,138,255,.25),0 30px 70px rgba(0,0,0,.4),inset 0 1px rgba(255,255,255,.18)}
+body.defis .options{perspective:1000px;gap:18px}
+body.defis .option{border-radius:22px;background:linear-gradient(#17244a,#0a1128);transform:rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg));box-shadow:0 8px 0 -2px #060a1b,0 20px 35px rgba(0,0,0,.35)}
+body.defis .option:hover{transform:rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg)) translateY(-6px)}
+body.defis .option.top0{border:2px solid #ffd36f;box-shadow:0 8px 0 -2px #8a6420,0 0 38px rgba(255,204,92,.4)}
+body.defis .option.top1{border-color:#cfe0ff}body.defis .option.top2{border-color:#e2a071}
+body.defis .progress{height:10px}
+@media(max-width:820px){body.defis .defis-main .hero{padding-right:24px;text-align:center;align-items:center}.gift-stage{position:relative;right:auto;top:auto;margin:-20px auto 4px;flex:none}}
+</style>
 </head>
 <body class="defis" data-rchat-page="defis">
 <header class="site-header">
@@ -257,7 +292,7 @@ body.defis .hidden{display:none!important}
  </div>
 </header>
 <main class="defis-main">
-<section class="hero"><div class="eyebrow">RCHAT COMMUNITY · SPÉCIAL NOËL</div><h1>Les défis de Noël 🎄</h1><p>Des idées, des créations et des votes sous le sapin. Propose ta création, vote pour tes préférées et fais grimper tes favorites sur le podium des fêtes !</p></section>
+<section class="hero"><button type="button" class="gift-stage" aria-label="Secouer le cadeau"><span class="gift" aria-hidden="true"><i></i><i></i><i></i><i></i><b></b><u></u><s></s><em></em></span></button><div class="eyebrow">RCHAT COMMUNITY · SPÉCIAL NOËL</div><h1>Les défis de Noël</h1><p>Des idées, des créations et des votes sous le sapin. Propose ta création, vote pour tes préférées et fais grimper tes favorites sur le podium des fêtes !</p></section>
 <section id="gate" class="empty"><strong>Connexion nécessaire</strong>Connecte-toi sur Rchat pour découvrir les défis et participer.<p><a href="chat.html">Rejoindre le chat →</a></p></section>
 <section id="content" class="hidden"><div class="toolbar"><div class="tabs"><button id="openTab" class="active">En cours</button><button id="closedTab">Terminés</button></div><button id="createBtn" class="hidden">＋ Nouveau défi</button></div><div id="challengeList"><div class="empty">Chargement…</div></div></section>
 </main>
@@ -311,7 +346,7 @@ async function renderChallenge(c,creatorMap){
   const mine=await db.from("rchat3_challenge_votes").select("option_id").eq("challenge_id",c.id).eq("user_id",state.user.id).maybeSingle(),myVote=mine.data?.option_id||null;
   const grid=node("div","","options");if(!opts.length)grid.append(node("div","Pas encore de proposition.","empty"));
   for(const [rank,o] of opts.entries()){
-   const count=countMap.get(o.id)||0,item=node("article","","option");
+   const count=countMap.get(o.id)||0,item=node("article","","option"+(count&&rank<3?" top"+rank:""));
    if(o.image_path){const {data}=await db.storage.from("rchat3-media").createSignedUrl(o.image_path,3600);if(data?.signedUrl){const img=document.createElement("img");img.src=data.signedUrl;img.alt=o.title;item.append(img)}else item.append(node("div","🎁","no-image"))}else item.append(node("div","🎄","no-image"));
    const body=node("div","","option-body");body.append(node("h3",(count&&rank<3?["🥇 ","🥈 ","🥉 "][rank]:"")+o.title));body.append(node("div","Par "+(names.get(o.author_id)||"un membre"),"option-author"));
    const line=node("div","","vote-info");line.append(node("small",count+" vote"+(count>1?"s":"")));
@@ -384,4 +419,12 @@ new MutationObserver(()=>{if(om.classList.contains("hidden")&&!inp.files.length)
 </script>
 <footer><span>Rchat 3.0 <span aria-hidden="true">·</span> Une communauté créative.</span><span>Un espace pour discuter, créer et partager.</span></footer>
   <script src="rchat-global.js" defer></script>
+<script>
+document.querySelector(".gift-stage").addEventListener("click",()=>window.burst&&burst());
+if(!matchMedia("(prefers-reduced-motion:reduce)").matches){
+ let last=null;const reset=()=>{if(last){last.style.removeProperty("--rx");last.style.removeProperty("--ry");last=null}};
+ document.addEventListener("pointermove",e=>{const c=e.target.closest&&e.target.closest(".option");if(c!==last)reset();if(!c)return;last=c;const r=c.getBoundingClientRect();c.style.setProperty("--ry",((e.clientX-r.left)/r.width-.5)*14+"deg");c.style.setProperty("--rx",(.5-(e.clientY-r.top)/r.height)*14+"deg")});
+ document.addEventListener("pointerup",reset);document.addEventListener("pointercancel",reset);
+}
+</script>
 </body></html>
