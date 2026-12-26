@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#080d1c"><title>Communauté — Rchat</title>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#070d1c;--panel:rgba(13,24,49,.78);--line:rgba(196,218,255,.16);--muted:#9eafce;--text:#f4f7ff;--cyan:#76edff;--blue:#7394ff;--violet:#aa8cff;--green:#69e8bd;--red:#ff839c;--shadow:0 26px 75px #0006}
+*{box-sizing:border-box}html{min-height:100%;background:#050a17}body{margin:0;min-height:100vh;color:var(--text);font:15px/1.6 'DM Sans',sans-serif;background:radial-gradient(ellipse at 12% 5%,#26366d77,transparent 38%),radial-gradient(ellipse at 90% 16%,#12617a44,transparent 35%),linear-gradient(145deg,#070c1b,#0b1530 55%,#080d1c)}
+a{color:inherit;text-decoration:none}button,input,textarea{font:inherit}button{cursor:pointer}.top{position:sticky;top:0;z-index:20;display:flex;align-items:center;justify-content:space-between;gap:18px;padding:12px max(18px,calc((100% - 1180px)/2));border-bottom:1px solid var(--line);background:#060d20d9;backdrop-filter:blur(24px)}.brand{display:flex;align-items:center;gap:11px;font:800 20px Manrope,sans-serif;letter-spacing:-.7px}.mark{width:40px;height:40px;display:grid;place-items:center;border-radius:14px;background:linear-gradient(145deg,#8ba7ff,#5b75ef 55%,#55d9ed);box-shadow:0 8px 25px #507eff55,inset 0 1px #ffffff88}.nav{display:flex;align-items:center;gap:5px;flex-wrap:wrap}.nav a{padding:9px 11px;border:1px solid transparent;border-radius:12px;color:#b8c7e2;font-size:12px;font-weight:800}.nav a:hover,.nav a.active{color:#fff;background:#819cff20;border-color:#9dbaff25}.wrap{width:min(980px,calc(100% - 30px));margin:30px auto 70px}.hero{padding:clamp(23px,4vw,38px);border:1px solid #b5d4ff30;border-radius:26px;background:linear-gradient(125deg,#273e77b8,#151c43c9 58%,#0e3447a8);box-shadow:var(--shadow)}.eyebrow{color:var(--cyan);font-size:10px;font-weight:900;letter-spacing:2px;text-transform:uppercase}.hero h1{font:800 clamp(29px,5vw,43px)/1.1 Manrope,sans-serif;letter-spacing:-1.6px;margin:9px 0}.hero p{max-width:680px;color:#c0cde5;margin:0}.layout{display:grid;grid-template-columns:minmax(0,1fr) 265px;gap:17px;margin-top:17px;align-items:start}.panel,.post{padding:20px;border:1px solid var(--line);border-radius:20px;background:linear-gradient(145deg,#17294bc9,#09152dcf);box-shadow:0 18px 55px #0003,inset 0 1px #ffffff0c}.panel h2{font:800 18px Manrope;margin:0 0 6px}.sub{color:var(--muted);font-size:12px;margin:0 0 14px}.composer{display:grid;gap:10px}.composer textarea{width:100%;min-height:115px;resize:vertical;padding:13px;border:1px solid #a9c4ef30;border-radius:13px;background:#050e21b8;color:#f4f7ff;outline:0}.composer textarea:focus,.composer input:focus{border-color:#76edff99;box-shadow:0 0 0 3px #76edff16}.composer-actions{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}.file-label{display:inline-flex;align-items:center;gap:7px;padding:9px 12px;border:1px solid var(--line);border-radius:11px;background:#ffffff0b;color:#dce8fa;font-size:11px;font-weight:800;cursor:pointer}.file-label input{display:none}.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:10px 15px;border:1px solid #b6d4ff35;border-radius:12px;background:linear-gradient(110deg,#7394ff,#39b9d5);color:white;font-weight:900;font-size:12px;box-shadow:0 9px 25px #4779ec35}.btn.secondary{background:#ffffff0b;border-color:var(--line);box-shadow:none;color:#e5edff}.btn.danger{background:#9c3e5b2a;border-color:#ff839c55;color:#ffc0cc;box-shadow:none}.btn:disabled{opacity:.45;cursor:not-allowed}.notice{padding:10px 12px;border:1px solid #84baff2a;border-radius:12px;background:#75a8ff0c;color:#b8cbea;font-size:11px;margin-top:10px}.notice.error{border-color:#ff839c55;color:#ffc1ce;background:#ff839c10}.feed{display:grid;gap:13px;margin-top:15px}.post{padding:17px}.post-head{display:flex;align-items:center;gap:10px;margin-bottom:12px}.avatar{width:39px;height:39px;flex:none;display:grid;place-items:center;overflow:hidden;border-radius:13px;background:linear-gradient(145deg,#7295ff,#45bed2);font-weight:900}.avatar img{width:100%;height:100%;object-fit:cover}.post-author{min-width:0;flex:1}.post-author a{display:block;font-weight:900;font-size:13px}.post-author small{display:block;color:#90a4c7;font-size:10px}.post-content{white-space:pre-wrap;overflow-wrap:anywhere;font-size:13px;line-height:1.6}.post-media{display:block;max-width:100%;max-height:430px;object-fit:contain;margin-top:12px;border:1px solid #ffffff20;border-radius:13px;background:#050b19}.post-actions{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-top:13px;padding-top:11px;border-top:1px solid #ffffff13}.post-actions button{padding:7px 10px;border:1px solid #a9c4ef25;border-radius:10px;background:#ffffff08;color:#dce8fa;font-size:11px;font-weight:800}.post-actions button.active{border-color:#76edff85;color:#9cf4ff;background:#76edff12}.comments{display:grid;gap:8px;margin-top:12px}.comment{padding:9px 11px;border-radius:11px;background:#ffffff07;border:1px solid #ffffff10}.comment strong{font-size:10px;color:#bcd3fa}.comment p{margin:3px 0 0;font-size:11px;white-space:pre-wrap;overflow-wrap:anywhere}.comment-form{display:flex;gap:7px;margin-top:10px}.comment-form input{flex:1;min-width:0;padding:9px 11px;border:1px solid #a9c4ef30;border-radius:10px;background:#050e21;color:#f4f7ff;font-size:11px}.comment-form button{padding:8px 11px;border:1px solid #b6d4ff35;border-radius:10px;background:#7394ff;color:#061128;font-size:11px;font-weight:900}.empty{padding:22px;border:1px dashed #91aee54a;border-radius:14px;color:#9fb0cc;text-align:center;font-size:12px}.side-grid{display:grid;gap:12px}.side-link{display:flex;align-items:center;gap:10px;padding:11px;border:1px solid #ffffff14;border-radius:13px;background:#ffffff07;color:#dce8fa;font-size:12px;font-weight:800}.side-link span{color:var(--cyan)}.side-link:hover{background:#ffffff11}.toast{position:fixed;z-index:50;bottom:20px;left:50%;transform:translateX(-50%);display:none;max-width:calc(100% - 30px);padding:12px 16px;border:1px solid var(--line);border-radius:13px;background:#122343;color:white;box-shadow:0 12px 35px #0008;font-size:12px}footer{margin:0 auto 28px;color:#8092b2;font-size:10px;text-align:center}
+@media(max-width:820px){.layout{grid-template-columns:1fr}.top{align-items:flex-start;flex-direction:column}.nav a{padding:7px 8px}}@media(max-width:560px){.wrap{margin-top:18px}.panel{padding:15px}.post{padding:13px}.comment-form{flex-direction:column}.comment-form button{align-self:flex-end}}
+</style>
+<link rel="stylesheet" href="rchat-global.css">
+</head>
+<body>
+<header class="top"><a class="brand" href="index.html"><span class="mark">R</span><span>Rchat</span></a><nav class="nav"><a href="index.html">Accueil</a><a href="chat.html">Chat</a><a class="active" href="communaute.html">Communauté</a><a href="evenements-communautaires.html">Évènements</a><a href="conversations.html">CODE CHAT</a><a href="profil.html">Mon profil</a><a href="premium.html">Rchat+</a></nav></header>
+<main class="wrap" id="app" hidden>
+ <section class="hero"><div class="eyebrow">RCHAT · ESPACE COMMUNAUTAIRE</div><h1>Les idées circulent ici.</h1><p>Partage une création, lance une discussion ou découvre ce que les autres membres ont envie de raconter. Les publications et commentaires sont visibles par les membres autorisés de Rchat.</p></section>
+ <div class="layout">
+  <div>
+   <section class="panel"><h2>Publier dans la communauté</h2><p class="sub">Un texte, une annonce personnelle ou une image à partager. Reste respectueux et protège les informations privées.</p>
+    <form class="composer" id="postForm"><textarea id="postContent" maxlength="1800" placeholder="Qu'as-tu envie de partager aujourd'hui ?" required></textarea><div class="composer-actions"><label class="file-label">＋ Ajouter une image<input id="postImage" type="file" accept="image/png,image/jpeg,image/webp,image/gif"></label><span id="postFileName" class="sub" style="margin:0">Image facultative · 5 Mo maximum</span><button class="btn" id="publishPost" type="submit">Publier ↗</button></div><div class="notice" id="postNotice">Les publications apparaissent dans le fil communautaire.</div></form>
+   </section>
+   <section class="feed" id="feed" aria-live="polite"><div class="empty">Chargement du fil communautaire…</div></section>
+  </div>
+  <aside class="side-grid">
+   <section class="panel"><h2>Les espaces Rchat</h2><p class="sub">Retrouve les autres façons de participer.</p><a class="side-link" href="chat.html"><span>▣</span> Salons et sondages</a><a class="side-link" href="conversations.html"><span>✦</span> Groupes privés CODE CHAT</a><a class="side-link" href="evenements-communautaires.html"><span>⌖</span> Événements et inscriptions</a><a class="side-link" href="profil.html"><span>◉</span> Mon profil et mes distinctions</a></section>
+   <section class="panel"><h2>Petit rappel</h2><p class="sub" style="margin-bottom:0">Ne publie pas d'adresse, de numéro personnel, de mot de passe ou d'image d'une autre personne sans son accord. En cas de problème, utilise les outils de signalement du chat ou contacte l'équipe.</p></section>
+  </aside>
+ </div>
+</main>
+<section class="wrap panel" id="gate"><h2>Accès à la communauté</h2><p class="sub" id="gateText">Vérification de ta connexion Rchat…</p><a class="btn" href="chat.html">Ouvrir Rchat</a></section>
+<footer>Rchat · Communauté · Un espace pour partager et échanger.</footer><div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script>
+const SUPABASE_URL="https://iqqllfcwdisomsyypeuu.supabase.co";
+const SUPABASE_KEY="sb_publishable_XE9etqdqqg7BmLronBNgTw_1tkHblfk";
+const db=window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY);
+const $=id=>document.getElementById(id);
+let user=null,staffRole=null,live=null,profileCache={};
+function toast(s){$("toast").textContent=s;$("toast").style.display="block";clearTimeout(toast.timer);toast.timer=setTimeout(()=>$("toast").style.display="none",3200)}
+function el(tag,text,cls){const node=document.createElement(tag);if(text!==undefined)node.textContent=text;if(cls)node.className=cls;return node}
+function safeName(name){return String(name||"image").replace(/[^a-zA-Z0-9._-]/g,"_").slice(-90)}
+function dateText(value){const d=new Date(value);return Number.isNaN(d.getTime())?"Date inconnue":d.toLocaleString("fr-FR",{dateStyle:"medium",timeStyle:"short"})}
+async function verifyAccess(uid){
+ const {data:access,error}=await db.from("rchat3_access").select("status").eq("user_id",uid).maybeSingle();
+ if(error)return {ok:false,message:"Impossible de vérifier l'autorisation de ton compte. Réessaie dans un instant."};
+ if(access?.status!=="approved")return {ok:false,message:"Ton inscription Rchat doit être approuvée pour participer à la communauté."};
+ const {data:ban,error:banError}=await db.from("rchat3_bans").select("expires_at").eq("user_id",uid).gt("expires_at",new Date().toISOString()).maybeSingle();
+ if(banError)return {ok:false,message:"Impossible de vérifier l'état de ton compte."};
+ if(ban)return {ok:false,message:"L'accès communautaire est indisponible pendant ta suspension."};
+ return {ok:true};
+}
+async function signMedia(path){if(!path)return null;const {data,error}=await db.storage.from("rchat3-media").createSignedUrl(path,3600);return error?null:data?.signedUrl||null}
+async function loadProfileCache(ids){
+ const missing=[...new Set(ids)].filter(id=>id&&!profileCache[id]);if(!missing.length)return;
+ const {data,error}=await db.from("rchat3_profiles").select("id,username,avatar_url,avatar_path,name_color").in("id",missing);
+ if(error)throw error;
+ for(const p of data||[]){if(p.avatar_path&&!p.avatar_url)p.avatar_url=await signMedia(p.avatar_path);profileCache[p.id]=p;}
+}
+function makePostCard(post,comments,reactions){
+ const author=profileCache[post.author_id]||{};const card=el("article",undefined,"post");
+ const head=el("div",undefined,"post-head"),avatar=el("div",(author.username||"M").slice(0,1).toUpperCase(),"avatar");
+ if(author.avatar_url){const img=el("img");img.src=author.avatar_url;img.alt="Photo de profil";avatar.replaceChildren(img);}
+ const authorWrap=el("div",undefined,"post-author"),authorLink=el("a",author.username||"Membre");authorLink.href="profil.html?id="+encodeURIComponent(post.author_id);if(author.name_color)authorLink.style.color=author.name_color;
+ authorWrap.append(authorLink,el("small",dateText(post.created_at)+(post.edited_at?" · modifié":"")));head.append(avatar,authorWrap);
+ if(post.author_id===user.id||staffRole){const del=el("button","Supprimer","btn danger");del.type="button";del.style.padding="7px 9px";del.addEventListener("click",()=>deletePost(post));head.append(del);}
+ card.append(head,el("div",post.content,"post-content"));
+ if(post.media_path){const image=el("img");image.className="post-media";image.alt="Image partagée par "+(author.username||"un membre");image.loading="lazy";image.src="";signMedia(post.media_path).then(url=>{if(url)image.src=url;else image.alt="Image temporairement indisponible"});card.append(image);}
+ const ownReaction=reactions.find(r=>r.post_id===post.id&&r.user_id===user.id);
+ const actions=el("div",undefined,"post-actions"),like=el("button",(ownReaction?"♥ J'aime":"♡ J'aime")+" · "+reactions.length);like.type="button";if(ownReaction)like.classList.add("active");like.addEventListener("click",()=>toggleReaction(post.id,ownReaction));actions.append(like,el("span",comments.length+" commentaire"+(comments.length>1?"s":""),"sub"));card.append(actions);
+ const commentBox=el("div",undefined,"comments");
+ for(const comment of comments.slice(-4)){
+  const c=el("div",undefined,"comment"),p=profileCache[comment.author_id]||{};c.append(el("strong",p.username||"Membre"),el("p",comment.content));commentBox.append(c);
+ }
+ const form=el("form",undefined,"comment-form"),input=el("input");input.type="text";input.maxLength=700;input.placeholder="Écrire un commentaire…";input.required=true;const send=el("button","Répondre");send.type="submit";form.append(input,send);form.addEventListener("submit",async e=>{e.preventDefault();const content=input.value.trim();if(!content)return;send.disabled=true;const {error}=await db.from("rchat3_post_comments").insert({post_id:post.id,author_id:user.id,content});send.disabled=false;if(error){toast("Commentaire impossible : "+error.message);return;}input.value="";await loadFeed();});commentBox.append(form);card.append(commentBox);return card;
+}
+async function loadFeed(){
+ const box=$("feed");box.replaceChildren(el("div","Actualisation du fil…","empty"));
+ try{
+  const {data:posts,error}=await db.from("rchat3_posts").select("id,author_id,content,media_path,media_type,created_at,edited_at,deleted_at").is("deleted_at",null).order("created_at",{ascending:false}).limit(30);
+  if(error)throw error;
+  if(!posts?.length){box.replaceChildren(el("div","Aucune publication pour le moment. Lance la première discussion !","empty"));return;}
+  const postIds=posts.map(p=>p.id),authorIds=posts.map(p=>p.author_id);
+  const [{data:comments,error:commentError},{data:reactions,error:reactionError}]=await Promise.all([
+   db.from("rchat3_post_comments").select("id,post_id,author_id,content,created_at,deleted_at").in("post_id",postIds).is("deleted_at",null).order("created_at",{ascending:true}),
+   db.from("rchat3_post_reactions").select("post_id,user_id,reaction").in("post_id",postIds)
+  ]);
+  if(commentError)throw commentError;if(reactionError)throw reactionError;
+  await loadProfileCache([...authorIds,...(comments||[]).map(c=>c.author_id)]);
+  const byPostComments=new Map(),byPostReactions=new Map();
+  (comments||[]).forEach(c=>{if(!byPostComments.has(c.post_id))byPostComments.set(c.post_id,[]);byPostComments.get(c.post_id).push(c)});
+  (reactions||[]).forEach(r=>{if(!byPostReactions.has(r.post_id))byPostReactions.set(r.post_id,[]);byPostReactions.get(r.post_id).push(r)});
+  box.replaceChildren();for(const post of posts)box.append(makePostCard(post,byPostComments.get(post.id)||[],byPostReactions.get(post.id)||[]));
+ }catch(error){box.replaceChildren(el("div","Impossible de charger le fil : "+(error?.message||"erreur inconnue"),"empty"));}
+}
+async function toggleReaction(postId,current){
+ if(current){const {error}=await db.from("rchat3_post_reactions").delete().eq("post_id",postId).eq("user_id",user.id);if(error){toast(error.message);return;}}
+ else{const {error}=await db.from("rchat3_post_reactions").upsert({post_id:postId,user_id:user.id,reaction:"like"},{onConflict:"post_id,user_id"});if(error){toast(error.message);return;}}
+ await loadFeed();
+}
+async function deletePost(post){if(!confirm("Supprimer cette publication ?"))return;const {error}=await db.from("rchat3_posts").update({deleted_at:new Date().toISOString()}).eq("id",post.id);if(error){toast("Suppression impossible : "+error.message);return;}toast("Publication supprimée.");await loadFeed();}
+$("postImage").addEventListener("change",()=>{$("postFileName").textContent=$("postImage").files?.[0]?.name||"Image facultative · 5 Mo maximum"});
+$("postForm").addEventListener("submit",async e=>{
+ e.preventDefault();const content=$("postContent").value.trim(),file=$("postImage").files?.[0]||null;if(content.length<2&&!file){toast("Ajoute un texte ou une image.");return;}
+ if(file&&(!["image/png","image/jpeg","image/webp","image/gif"].includes(file.type)||file.size>5*1024*1024)){toast("Choisis une image PNG, JPG, WEBP ou GIF de 5 Mo maximum.");return;}
+ const btn=$("publishPost");btn.disabled=true;btn.textContent="Publication…";let mediaPath=null;
+ try{
+  if(file){mediaPath=`${user.id}/posts/${crypto.randomUUID()}-${safeName(file.name)}`;const {error:uploadError}=await db.storage.from("rchat3-media").upload(mediaPath,file,{contentType:file.type,upsert:false});if(uploadError)throw uploadError;}
+  const payload={author_id:user.id,content:content||"Image partagée par un membre.",media_path:mediaPath,media_type:file?.type||null};
+  const {error}=await db.from("rchat3_posts").insert(payload);
+  if(error){if(mediaPath)await db.storage.from("rchat3-media").remove([mediaPath]);throw error;}
+  $("postContent").value="";$("postImage").value="";$("postFileName").textContent="Image facultative · 5 Mo maximum";$("postNotice").textContent="Publication partagée avec la communauté.";toast("Publication envoyée.");await loadFeed();
+ }catch(error){$("postNotice").className="notice error";$("postNotice").textContent="Publication impossible : "+(error?.message||"erreur inconnue");}
+ finally{btn.disabled=false;btn.textContent="Publier ↗";}
+});
+async function start(){
+ const {data:{session},error}=await db.auth.getSession();if(error){$("gateText").textContent="Impossible de vérifier la session.";return;}
+ if(!session){$("gateText").textContent="Connecte-toi depuis Rchat pour accéder à la communauté.";return;}
+ const access=await verifyAccess(session.user.id);if(!access.ok){$("gateText").textContent=access.message;return;}
+ user=session.user;const {data:staff}=await db.from("rchat3_staff").select("role").eq("user_id",user.id).maybeSingle();staffRole=["admin","moderator","moderateur"].includes(String(staff?.role||"").toLowerCase());
+ $("gate").hidden=true;$("app").hidden=false;await loadFeed();
+ if(live)await db.removeChannel(live);live=db.channel("rchat4-community-feed").on("postgres_changes",{event:"*",schema:"public",table:"rchat3_posts"},loadFeed).on("postgres_changes",{event:"*",schema:"public",table:"rchat3_post_comments"},loadFeed).on("postgres_changes",{event:"*",schema:"public",table:"rchat3_post_reactions"},loadFeed).subscribe();
+}
+db.auth.onAuthStateChange((event)=>{if(event==="SIGNED_OUT"){if(live)db.removeChannel(live);location.href="chat.html"}});
+start();
+</script>
+<script src="rchat-global.js" defer></script>
+</body></html>

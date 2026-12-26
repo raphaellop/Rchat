@@ -261,7 +261,7 @@ h1,h2{letter-spacing:-.03em}
   <nav class="wrap">
     <a class="brand" href="#accueil"><span class="brand-mark">R</span><span>Rchat <span style="color:var(--t1)">Hub</span></span></a>
     <button class="ghost mobile-menu" id="menuButton" type="button" aria-expanded="false" aria-controls="mainLinks">☰ Menu</button>
-    <div class="nav-links" id="mainLinks"><a href="#applications">Applications</a><a href="evenements.html">Évènements</a><a href="#decouvrir">Découvrir</a><a href="#regles">Règlement</a><a class="menu-only" href="chat.html">Ouvrir Rchat</a><a class="menu-only" href="#" id="installLink">Installer l'application</a></div>
+    <div class="nav-links" id="mainLinks"><a href="#applications">Applications</a><a href="evenements-communautaires.html">Évènements</a><a href="#decouvrir">Découvrir</a><a href="#regles">Règlement</a><a class="menu-only" href="chat.html">Ouvrir Rchat</a><a class="menu-only" href="#" id="installLink">Installer l'application</a></div>
     <div class="nav-right">
       <button class="ghost" id="bgButton" type="button" aria-label="Changer le fond"><span data-ic="palette"></span>Fond</button>
       <button class="ghost" id="installButton" type="button">＋ Installer</button>
@@ -406,10 +406,12 @@ $$('[data-ic]').forEach(e=>{e.innerHTML=svg(e.dataset.ic,e.classList.contains('q
 const CATS={communaute:['Communauté','Échanger, partager, se présenter'],activites:['Activités','Jouer, participer, explorer'],compte:['Compte & gestion','Options, abonnement, modération']};
 const APPS=[
 {c:'communaute',n:'Rchat — Discussions',i:'chat',h:'chat.html',a:'#65b5ff',f:1,o:"Ouvrir l'application",d:'Retrouve les membres, participe aux conversations et partage tes idées dans le salon.'},
-{c:'communaute',n:'Profils',i:'user',h:'chat.html#profil',a:'#69dfd3',o:'Accéder aux profils',d:'Personnalise ton profil et découvre les informations publiques des membres.'},
+{c:'communaute',n:'Profils',i:'user',h:'profil.html',a:'#69dfd3',o:'Accéder aux profils',d:'Personnalise ton profil et découvre les informations publiques des membres.'},
 {c:'communaute',n:'Partage',i:'image',h:'chat.html',a:'#f18fc4',o:'Ouvrir le chat',d:'Retrouve les possibilités de partage de messages et de médias dans le chat.'},
+{c:'communaute',n:'Publications communautaires',i:'image',h:'communaute.html',a:'#e99acb',o:'Découvrir la communauté',d:'Publie des actualités, réagis aux publications et échange avec les membres de Rchat.'},
 {c:'activites',n:'Défis',i:'trophy',h:'defis.html',a:'#ffbd72',o:"Ouvrir l'application",d:'Découvre les défis, propose tes idées et participe aux challenges de la communauté.'},
-{c:'activites',n:'Évènements',i:'calendar',h:'evenements.html',a:'#65e5c2',o:'Voir les évènements',d:'Retrouve les actualités et participe aux consultations de la communauté, dont le QCM Rchat.'},
+{c:'activites',n:'Labo des billes',i:'calendar',h:'evenements.html',a:'#65e5c2',o:'Explorer le labo',d:'Construis des parcours et teste des mécanismes dans le laboratoire interactif.'},
+{c:'activites',n:'Événements communautaires',i:'calendar',h:'evenements-communautaires.html',a:'#65d8c8',o:'Voir les événements',d:'Découvre les rencontres Rchat, consulte les détails et inscris-toi aux événements.'},
 {c:'activites',n:'RchatIA',i:'spark',h:'ia.html',a:'#a88aff',f:1,o:"Ouvrir l'application",d:"Explore l'espace consacré à l'intelligence artificielle et à ses possibilités."},
 {c:'compte',n:'Rchat+',i:'star',h:'premium.html',a:'#ffd77b',f:1,o:'Découvrir Rchat+',d:'Personnalisation, badge distinctif, thèmes et options supplémentaires.'},
 {c:'compte',n:'Paramètres',i:'sliders',h:'chat.html',a:'#aab8d7',o:'Gérer mon espace',d:'Retrouve les options de compte et les préférences disponibles dans Rchat.'},

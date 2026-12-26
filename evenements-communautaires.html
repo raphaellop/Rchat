@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#080d1c"><title>Événements — Rchat</title>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--line:rgba(196,218,255,.16);--muted:#9eafce;--text:#f4f7ff;--cyan:#76edff;--blue:#7394ff;--shadow:0 26px 75px #0006}
+*{box-sizing:border-box}html{min-height:100%;background:#050a17}body{margin:0;min-height:100vh;color:var(--text);font:15px/1.6 'DM Sans',sans-serif;background:radial-gradient(ellipse at 12% 5%,#26366d77,transparent 38%),radial-gradient(ellipse at 90% 16%,#12617a44,transparent 35%),linear-gradient(145deg,#070c1b,#0b1530 55%,#080d1c)}a{color:inherit;text-decoration:none}button,input,textarea{font:inherit}button{cursor:pointer}.top{position:sticky;top:0;z-index:20;display:flex;align-items:center;justify-content:space-between;gap:18px;padding:12px max(18px,calc((100% - 1180px)/2));border-bottom:1px solid var(--line);background:#060d20d9;backdrop-filter:blur(24px)}.brand{display:flex;align-items:center;gap:11px;font:800 20px Manrope,sans-serif}.mark{width:40px;height:40px;display:grid;place-items:center;border-radius:14px;background:linear-gradient(145deg,#8ba7ff,#5b75ef 55%,#55d9ed);box-shadow:0 8px 25px #507eff55,inset 0 1px #ffffff88}.nav{display:flex;align-items:center;gap:5px;flex-wrap:wrap}.nav a{padding:9px 11px;border:1px solid transparent;border-radius:12px;color:#b8c7e2;font-size:12px;font-weight:800}.nav a:hover,.nav a.active{color:#fff;background:#819cff20;border-color:#9dbaff25}.wrap{width:min(1000px,calc(100% - 30px));margin:30px auto 70px}.hero{padding:clamp(23px,4vw,38px);border:1px solid #b5d4ff30;border-radius:26px;background:linear-gradient(125deg,#273e77b8,#151c43c9 58%,#0e3447a8);box-shadow:var(--shadow)}.eyebrow{color:var(--cyan);font-size:10px;font-weight:900;letter-spacing:2px;text-transform:uppercase}.hero h1{font:800 clamp(29px,5vw,43px)/1.1 Manrope,sans-serif;letter-spacing:-1.6px;margin:9px 0}.hero p{max-width:680px;color:#c0cde5;margin:0}.section{margin-top:17px}.section h2{font:800 18px Manrope;margin:0 0 5px}.sub{color:var(--muted);font-size:12px;margin:0 0 14px}.events{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px;margin-top:15px}.event{min-width:0;padding:19px;border:1px solid var(--line);border-radius:20px;background:linear-gradient(145deg,#17294bc9,#09152dcf);box-shadow:0 18px 55px #0003}.event h3{margin:0 0 8px;font:800 17px Manrope}.event p{margin:0 0 12px;color:#c4d2ec;font-size:12px;white-space:pre-wrap;overflow-wrap:anywhere}.event-meta{display:grid;gap:6px;padding:11px;border:1px solid #ffffff12;border-radius:12px;background:#ffffff06;color:#aabedc;font-size:11px}.event-footer{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-top:13px}.capacity{color:#93a9cb;font-size:10px}.btn{display:inline-flex;align-items:center;justify-content:center;padding:10px 14px;border:1px solid #b6d4ff35;border-radius:12px;background:linear-gradient(110deg,#7394ff,#39b9d5);color:white;font-size:12px;font-weight:900;box-shadow:0 9px 25px #4779ec35}.btn.secondary{background:#ffffff0b;border-color:var(--line);box-shadow:none;color:#e5edff}.btn.danger{background:#9c3e5b2a;border-color:#ff839c55;color:#ffc0cc;box-shadow:none}.btn:disabled{opacity:.45;cursor:not-allowed}.panel{padding:20px;border:1px solid var(--line);border-radius:20px;background:linear-gradient(145deg,#17294bc9,#09152dcf);box-shadow:0 18px 55px #0003}.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:11px}.field.full{grid-column:1/-1}.field label{display:block;margin:0 0 6px;color:#c6d4ed;font-size:11px;font-weight:800}.field input,.field textarea{width:100%;padding:11px 12px;border:1px solid #a9c4ef30;border-radius:11px;background:#050e21b8;color:#f4f7ff;outline:none}.field textarea{min-height:100px;resize:vertical}.field input:focus,.field textarea:focus{border-color:#76edff99;box-shadow:0 0 0 3px #76edff16}.notice{padding:10px 12px;border:1px solid #84baff2a;border-radius:12px;background:#75a8ff0c;color:#b8cbea;font-size:11px;margin-top:10px}.notice.error{border-color:#ff839c55;color:#ffc1ce;background:#ff839c10}.empty{padding:22px;border:1px dashed #91aee54a;border-radius:14px;color:#9fb0cc;text-align:center;font-size:12px;grid-column:1/-1}.toast{position:fixed;z-index:50;bottom:20px;left:50%;transform:translateX(-50%);display:none;max-width:calc(100% - 30px);padding:12px 16px;border:1px solid var(--line);border-radius:13px;background:#122343;color:white;box-shadow:0 12px 35px #0008;font-size:12px}footer{margin:0 auto 28px;color:#8092b2;font-size:10px;text-align:center}
+@media(max-width:760px){.top{align-items:flex-start;flex-direction:column}.events{grid-template-columns:1fr}.nav a{padding:7px 8px}}@media(max-width:560px){.form-grid{grid-template-columns:1fr}.field.full{grid-column:auto}.panel{padding:15px}}
+</style>
+<link rel="stylesheet" href="rchat-global.css">
+</head>
+<body>
+<header class="top"><a class="brand" href="index.html"><span class="mark">R</span><span>Rchat</span></a><nav class="nav"><a href="index.html">Accueil</a><a href="chat.html">Chat</a><a href="communaute.html">Communauté</a><a class="active" href="evenements-communautaires.html">Évènements</a><a href="conversations.html">CODE CHAT</a><a href="profil.html">Mon profil</a><a href="premium.html">Rchat+</a></nav></header>
+<main class="wrap" id="app" hidden>
+ <section class="hero"><div class="eyebrow">RCHAT · AGENDA COMMUNAUTAIRE</div><h1>Retrouvons-nous autour d'idées.</h1><p>Découvre les prochains rendez-vous, consulte les informations pratiques et inscris-toi directement. Les inscriptions sont contrôlées par Rchat et respectent les places disponibles.</p></section>
+ <section class="section panel" id="staffPanel" hidden><h2>Créer un événement</h2><p class="sub">Cet espace est réservé aux membres de l'équipe de modération et d'administration.</p>
+  <form id="eventForm" class="form-grid">
+   <div class="field full"><label for="eventTitle">Titre</label><input id="eventTitle" maxlength="120" required placeholder="Ex. : Rencontre de la communauté"></div>
+   <div class="field full"><label for="eventDescription">Description</label><textarea id="eventDescription" maxlength="2400" required placeholder="Présente le programme et les informations utiles…"></textarea></div>
+   <div class="field"><label for="eventStart">Date et heure</label><input id="eventStart" type="datetime-local" required></div>
+   <div class="field"><label for="eventEnd">Fin (facultatif)</label><input id="eventEnd" type="datetime-local"></div>
+   <div class="field"><label for="eventLocation">Lieu ou lien de rendez-vous</label><input id="eventLocation" maxlength="180" placeholder="À préciser"></div>
+   <div class="field"><label for="eventCapacity">Nombre de places (facultatif)</label><input id="eventCapacity" type="number" min="1" max="5000" placeholder="Illimité si vide"></div>
+   <div class="field full"><button class="btn" id="createEvent" type="submit">Publier l'événement</button></div>
+  </form><div class="notice" id="eventNotice">Un événement publié apparaît dans la liste ci-dessous.</div>
+ </section>
+ <section class="section"><h2>À venir</h2><p class="sub">Les événements sont affichés par date. Une inscription peut être annulée tant que l'événement n'a pas commencé.</p><div class="events" id="events"><div class="empty">Chargement des événements…</div></div></section>
+</main>
+<section class="wrap panel" id="gate"><h2>Accès aux événements</h2><p class="sub" id="gateText">Vérification de ta connexion Rchat…</p><a class="btn" href="chat.html">Ouvrir Rchat</a></section>
+<footer>Rchat · Événements · Participe à la vie de la communauté.</footer><div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script>
+const SUPABASE_URL="https://iqqllfcwdisomsyypeuu.supabase.co",SUPABASE_KEY="sb_publishable_XE9etqdqqg7BmLronBNgTw_1tkHblfk";
+const db=window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY),$=id=>document.getElementById(id);
+let user=null,isStaff=false,live=null,eventRows=[];
+function toast(s){$("toast").textContent=s;$("toast").style.display="block";clearTimeout(toast.timer);toast.timer=setTimeout(()=>$("toast").style.display="none",3200)}
+function el(tag,text,cls){const n=document.createElement(tag);if(text!==undefined)n.textContent=text;if(cls)n.className=cls;return n}
+function dateText(v){const d=new Date(v);return Number.isNaN(d.getTime())?"Date inconnue":d.toLocaleString("fr-FR",{dateStyle:"full",timeStyle:"short"})}
+async function verifyAccess(uid){const {data:a,error}=await db.from("rchat3_access").select("status").eq("user_id",uid).maybeSingle();if(error||a?.status!=="approved")return {ok:false,message:"Ton compte doit être approuvé pour accéder aux événements."};const {data:b,error:be}=await db.from("rchat3_bans").select("expires_at").eq("user_id",uid).gt("expires_at",new Date().toISOString()).maybeSingle();if(be||b)return {ok:false,message:"L'accès aux événements est indisponible pendant une suspension active."};return {ok:true}}
+async function loadEvents(){
+ const box=$("events");box.replaceChildren(el("div","Actualisation…","empty"));
+ const q=db.from("rchat3_events").select("id,title,description,starts_at,ends_at,location,capacity,status,created_by").neq("status","cancelled").order("starts_at",{ascending:true});
+ const {data,error}=await q;if(error){box.replaceChildren(el("div","Impossible de charger les événements : "+error.message,"empty"));return;}
+ eventRows=data||[];if(!eventRows.length){box.replaceChildren(el("div","Aucun événement n'est encore programmé. Repasse bientôt !","empty"));return;}
+ const [{data:counts,error:countError},{data:mine,error:mineError}]=await Promise.all([
+  db.rpc("rchat3_event_counts"),
+  db.from("rchat3_event_registrations").select("event_id,status").eq("user_id",user.id)
+ ]);
+ if(countError){box.replaceChildren(el("div","Impossible de charger les inscriptions : "+countError.message,"empty"));return;}
+ if(mineError){box.replaceChildren(el("div","Impossible de vérifier tes inscriptions : "+mineError.message,"empty"));return;}
+ const countMap=new Map((counts||[]).map(x=>[x.event_id,Number(x.registered_count)])),mineMap=new Map((mine||[]).map(x=>[x.event_id,x.status]));box.replaceChildren();
+ for(const ev of eventRows){
+  const count=countMap.get(ev.id)||0,registered=mineMap.get(ev.id)==="registered",started=new Date(ev.starts_at).getTime()<=Date.now(),full=ev.capacity!==null&&count>=ev.capacity&&!registered;
+  const card=el("article",undefined,"event"),status=ev.status==="draft"?"Brouillon":"Publié";card.append(el("div",status,"eyebrow"),el("h3",ev.title),el("p",ev.description));
+  const meta=el("div",undefined,"event-meta");meta.append(el("div","◷ "+dateText(ev.starts_at)));if(ev.ends_at)meta.append(el("div","Fin : "+dateText(ev.ends_at)));if(ev.location)meta.append(el("div","⌖ "+ev.location));card.append(meta);
+  const footer=el("div",undefined,"event-footer"),capacity=ev.capacity===null?count+" inscrit"+(count>1?"s":""):count+" / "+ev.capacity+" places";footer.append(el("span",capacity,"capacity"));
+  if(registered){const cancel=el("button","Annuler mon inscription","btn secondary");cancel.type="button";cancel.addEventListener("click",async()=>{cancel.disabled=true;const {error}=await db.rpc("rchat3_event_cancel",{p_event_id:ev.id});if(error){toast(error.message);cancel.disabled=false;return;}toast("Inscription annulée.");await loadEvents();});footer.append(cancel);}
+  else{const join=el("button",started?"Inscriptions terminées":full?"Complet":"S'inscrire","btn");join.type="button";join.disabled=started||full||ev.status!=="published";join.addEventListener("click",async()=>{join.disabled=true;const {data,error}=await db.rpc("rchat3_event_register",{p_event_id:ev.id});if(error){toast(error.message);join.disabled=false;return;}toast(data?.already_registered?"Tu es déjà inscrit.":"Inscription confirmée.");await loadEvents();});footer.append(join);}
+  if(isStaff){const cancelEvent=el("button","Annuler l'événement","btn danger");cancelEvent.type="button";cancelEvent.addEventListener("click",async()=>{if(!confirm("Annuler cet événement pour tous les membres ?"))return;cancelEvent.disabled=true;const {error}=await db.from("rchat3_events").update({status:"cancelled",updated_at:new Date().toISOString()}).eq("id",ev.id);if(error){toast(error.message);cancelEvent.disabled=false;return;}toast("Événement annulé.");await loadEvents();});footer.append(cancelEvent);}
+  card.append(footer);box.append(card);
+ }
+}
+$("eventForm").addEventListener("submit",async e=>{
+ e.preventDefault();if(!isStaff)return;
+ const title=$("eventTitle").value.trim(),description=$("eventDescription").value.trim(),starts=new Date($("eventStart").value),ends=$("eventEnd").value?new Date($("eventEnd").value):null,capacityRaw=$("eventCapacity").value.trim(),capacity=capacityRaw?Number(capacityRaw):null;
+ if(title.length<3||description.length<5||Number.isNaN(starts.getTime())||starts.getTime()<=Date.now()){ $("eventNotice").className="notice error";$("eventNotice").textContent="Vérifie le titre, la description et une date future.";return;}
+ if(ends&&(!Number.isFinite(ends.getTime())||ends<=starts)){ $("eventNotice").className="notice error";$("eventNotice").textContent="La date de fin doit être postérieure au début.";return;}
+ if(capacity!==null&&(!Number.isInteger(capacity)||capacity<1||capacity>5000)){ $("eventNotice").className="notice error";$("eventNotice").textContent="La capacité doit être comprise entre 1 et 5 000 places.";return;}
+ const button=$("createEvent");button.disabled=true;const {error}=await db.from("rchat3_events").insert({title,description,starts_at:starts.toISOString(),ends_at:ends?.toISOString()||null,location:$("eventLocation").value.trim()||null,capacity,status:"published",created_by:user.id});button.disabled=false;
+ if(error){$("eventNotice").className="notice error";$("eventNotice").textContent="Publication impossible : "+error.message;return;}
+ e.target.reset();$("eventNotice").className="notice";$("eventNotice").textContent="Événement publié. Les membres peuvent maintenant s'inscrire.";toast("Événement publié.");await loadEvents();
+});
+async function start(){const {data:{session},error}=await db.auth.getSession();if(error){$("gateText").textContent="Impossible de vérifier ta session.";return;}if(!session){$("gateText").textContent="Connecte-toi depuis Rchat pour consulter les événements.";return;}const access=await verifyAccess(session.user.id);if(!access.ok){$("gateText").textContent=access.message;return;}user=session.user;const {data:staff}=await db.from("rchat3_staff").select("role").eq("user_id",user.id).maybeSingle();isStaff=["admin","moderator","moderateur"].includes(String(staff?.role||"").toLowerCase());$("gate").hidden=true;$("app").hidden=false;$("staffPanel").hidden=!isStaff;await loadEvents();if(live)await db.removeChannel(live);live=db.channel("rchat4-events-live").on("postgres_changes",{event:"*",schema:"public",table:"rchat3_events"},loadEvents).on("postgres_changes",{event:"*",schema:"public",table:"rchat3_event_registrations"},loadEvents).subscribe();}
+db.auth.onAuthStateChange((event)=>{if(event==="SIGNED_OUT"){if(live)db.removeChannel(live);location.href="chat.html"}});start();
+</script><script src="rchat-global.js" defer></script>
+</body></html>

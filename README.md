@@ -29,6 +29,8 @@ Rchat est une plateforme communautaire indépendante, conçue pour le web et le 
 | [Rchat Hub](index.html) | Accueil interactif 3D, accès aux modules, recherche, règlement et aide |
 | [Discussions](chat.html) | Salons communautaires, membres et messages en temps réel |
 | [Profils](profil.html) | Identité, préférences et personnalisation du compte |
+| [Communauté](communaute.html) | Publications, commentaires et réactions communautaires |
+| [Événements communautaires](evenements-communautaires.html) | Agenda et inscriptions aux événements |
 | [CODE CHAT](conversations.html) | Créer ou rejoindre un espace privé avec un code d’invitation |
 | [Défis](defis.html) | Proposer une création, participer et voter |
 | [RchatIA](ia.html) | Accéder à l’assistant IA Rchat |

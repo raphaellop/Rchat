@@ -53,6 +53,28 @@ main{transform-style:preserve-3d}
 @media(max-width:480px){.hero-copy{max-width:100%;padding-right:75px}.hero-visual{right:5px;width:100px;opacity:.55}.hero p{font-size:12px}}
 @media(prefers-reduced-motion:reduce){.hero-visual img{animation:none}*,*:before,*:after{scroll-behavior:auto!important;transition:none!important}}
 
+
+.group-polls{padding:12px 16px;border-bottom:1px solid var(--line);background:#0b1730aa;max-height:250px;overflow:auto}
+.group-poll-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:9px}
+.group-poll-head strong{font:700 12px "Space Grotesk"}
+.group-poll-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+.group-poll-card{padding:12px;border:1px solid #9bbcff22;border-radius:13px;background:#ffffff06;min-width:0}
+.group-poll-question{font-size:12px;font-weight:800;margin-bottom:7px;overflow-wrap:anywhere}
+.group-poll-meta{font-size:9px;color:var(--muted);margin-bottom:8px}
+.group-poll-choice{display:flex;align-items:center;justify-content:space-between;gap:7px;width:100%;margin-top:5px;padding:8px 10px;border:1px solid #9bbcff25;border-radius:9px;background:#ffffff07;color:#e8f1ff;text-align:left;font-size:10px}
+.group-poll-choice:disabled{opacity:.7}
+.group-poll-choice.mine{border-color:#65dce8aa;background:#65dce812}
+.group-poll-choice small{color:#a8bfdc;white-space:nowrap}
+.group-poll-empty{padding:9px 10px;border:1px dashed #9bbcff28;border-radius:10px;color:var(--muted);font-size:10px}
+.group-poll-dialog{width:min(480px,calc(100% - 28px));padding:21px;border:1px solid #8db5ff55;border-radius:20px;background:#0e1b35;color:var(--text);box-shadow:0 25px 90px #000b}
+.group-poll-dialog::backdrop{background:#020611bb;backdrop-filter:blur(8px)}
+.group-poll-dialog h2{font:700 20px "Space Grotesk";margin:0 0 6px}
+.group-poll-dialog p{margin:0 0 14px;color:var(--muted);font-size:11px}
+.group-poll-dialog label{display:block;color:#b8c9e6;font-size:11px;margin:12px 0 6px}
+.group-poll-dialog input{width:100%;padding:11px;border:1px solid #9ab8e43c;border-radius:10px;background:#050e21;color:#f4f7ff}
+.group-poll-options{display:grid;gap:7px}
+.group-poll-actions{display:flex;justify-content:flex-end;gap:8px;margin-top:16px}
+.group-poll-error{color:#ff9eaf;font-size:11px;min-height:17px;margin-top:6px}
 </style>
 <link rel="stylesheet" href="rchat-4.css">
   <link rel="stylesheet" href="rchat-global.css">
@@ -156,16 +178,17 @@ body:before{opacity:.7;background-image:radial-gradient(1.5px 1.5px at 20% 30%,#
 <main id="chatView">
  <div class="chatwrap">
   <aside class="chatinfo"><button class="back" id="back">← Mes conversations</button><div class="eyebrow">Espace privé</div><h2 id="roomTitle">Conversation</h2><div class="codebox"><small>CODE D'INVITATION</small><strong id="roomCode">••••••••</strong><button class="btn secondary" id="shareCode" style="display:none;width:100%;padding:9px;margin-top:7px">Partager le code</button><button class="btn secondary" id="rotateCode" style="width:100%;padding:9px;margin-top:7px">Générer un code d’invitation</button></div><div class="members" id="roomMeta">Chargement des informations…</div><button class="btn secondary" id="leaveRoom" style="margin-top:auto;display:none">Quitter cette conversation</button></aside>
-  <section class="chatmain"><div class="chathead">✦ Discussion en direct</div><div class="messages" id="messages"><div class="empty">Chargement des messages…</div></div><button class="btn jump" id="jump" type="button">Nouveaux messages ↓</button><div class="emojis" id="emojis"></div><form class="composer" id="sendForm"><textarea class="field" id="messageInput" rows="1" maxlength="2000" placeholder="Écris ton message…" aria-label="Message"></textarea><button class="btn" type="submit">Envoyer ↗</button></form></section>
+  <section class="chatmain"><div class="chathead" style="display:flex;align-items:center;justify-content:space-between;gap:10px">✦ Discussion en direct <button class="btn secondary" id="openGroupPoll" type="button" style="padding:8px 11px;font-size:10px">＋ Sondage</button></div><section class="group-polls"><div class="group-poll-head"><strong>Sondages du groupe</strong><button class="btn secondary" id="refreshGroupPolls" type="button" style="padding:6px 9px;font-size:9px">Actualiser</button></div><div class="group-poll-list" id="groupPollList"><div class="group-poll-empty">Chargement des sondages…</div></div></section><div class="messages" id="messages"><div class="empty">Chargement des messages…</div></div><button class="btn jump" id="jump" type="button">Nouveaux messages ↓</button><div class="emojis" id="emojis"></div><form class="composer" id="sendForm"><textarea class="field" id="messageInput" rows="1" maxlength="2000" placeholder="Écris ton message…" aria-label="Message"></textarea><button class="btn" type="submit">Envoyer ↗</button></form></section>
  </div>
 </main>
 <div class="modal" id="codeModal"><div class="modalbox"><div class="eyebrow">Code d'invitation</div><h2 style="font:700 24px 'Space Grotesk'">Voici ton nouveau code !</h2><p>Partage ce code avec les personnes que tu souhaites inviter. Il ne sera plus affiché intégralement ensuite.</p><div class="bigcode" id="createdCode">--------</div><button class="btn" id="copyCreated" style="width:100%">Copier le code</button><button class="btn secondary" id="closeModal" style="width:100%;margin-top:9px">Continuer</button></div></div>
+<dialog class="group-poll-dialog" id="groupPollDialog"><form id="groupPollForm"><h2>Créer un sondage de groupe</h2><p>Les réponses et résultats sont visibles uniquement par les membres de ce groupe.</p><label for="groupPollQuestion">Question</label><input id="groupPollQuestion" maxlength="220" required placeholder="Quelle activité préférez-vous ?"><label>Réponses possibles (2 à 6)</label><div class="group-poll-options" id="groupPollOptions"><input maxlength="100" required placeholder="Réponse 1"><input maxlength="100" required placeholder="Réponse 2"></div><button class="btn secondary" id="addGroupPollOption" type="button" style="padding:7px 10px;margin-top:8px;font-size:10px">＋ Ajouter une réponse</button><label for="groupPollClosesAt">Clôture (facultative)</label><input id="groupPollClosesAt" type="datetime-local"><div class="group-poll-error" id="groupPollError" role="status"></div><div class="group-poll-actions"><button class="btn secondary" id="cancelGroupPoll" type="button">Annuler</button><button class="btn" id="submitGroupPoll" type="submit">Publier</button></div></form></dialog>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 <script>
 const SUPABASE_URL="https://iqqllfcwdisomsyypeuu.supabase.co",SUPABASE_KEY="sb_publishable_XE9etqdqqg7BmLronBNgTw_1tkHblfk";
 const db=window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY);
 const $=id=>document.getElementById(id);
-let user=null,profile=null,currentRoom=null,live=null,lastCreatedCode="";
+let user=null,profile=null,currentRoom=null,live=null,lastCreatedCode="",groupPollLoading=false,groupPollLoadToken=0;
 function toast(t){$("toast").textContent=t;$("toast").style.display="block";clearTimeout(toast.timer);toast.timer=setTimeout(()=>$("toast").style.display="none",3200)}
 function safe(s){return String(s??"")}
 function setView(view){$("auth").style.display=view==="auth"?"block":"none";$("home").style.display=view==="home"?"block":"none";$("chatView").style.display=view==="chat"?"block":"none";$("logout").style.display=user?"block":"none"}
@@ -233,8 +256,8 @@ async function openRoom(room,role){
  if(live){await db.removeChannel(live);live=null}
  currentRoom=room;setView("chat");$("rotateCode").style.display=role==="owner"?"block":"none";$("leaveRoom").style.display=role==="owner"?"none":"block";$("roomTitle").textContent=room.title;$("roomCode").textContent="••••••••";$("roomMeta").textContent=role==="owner"?"Tu es le créateur de cet espace.":"Tu participes à cet espace.";
  $("shareCode").style.display="none";$("jump").style.display="none";$("messages").replaceChildren();$("messageInput").value=store("cc-draft-"+room.id)||"";grow();
- await loadMessages();if(currentRoom!==room)return;
- live=db.channel("cc-"+room.id).on("postgres_changes",{event:"INSERT",schema:"public",table:"rchat3_conversation_messages",filter:"conversation_id=eq."+room.id},async payload=>{const m=payload.new;await fetchNames([m.user_id]);if(currentRoom===room)appendMessage(m)}).subscribe();
+ await loadMessages();await loadGroupPolls();if(currentRoom!==room)return;
+ live=db.channel("cc-"+room.id).on("postgres_changes",{event:"INSERT",schema:"public",table:"rchat3_conversation_messages",filter:"conversation_id=eq."+room.id},async payload=>{const m=payload.new;await fetchNames([m.user_id]);if(currentRoom===room)appendMessage(m)}).on("postgres_changes",{event:"*",schema:"public",table:"rchat3_polls",filter:"conversation_id=eq."+room.id},()=>loadGroupPolls()).subscribe();
 }
 const names=new Map();
 const COLORS=["#8fd6ff","#c3a9ff","#8ff0c0","#ffd08a","#ff9fc0"];
@@ -274,6 +297,60 @@ async function loadMessages(){
  if(!data.length){box.append(node("div","empty","La conversation commence ici. Envoie le premier message !"));return}
  data.forEach(appendMessage);if(stick)toBottom();else box.scrollTop=pos;
 }
+// Sondages privés CODE CHAT : le serveur vérifie l'appartenance au groupe.
+function groupPollDate(v){if(!v)return "Sans clôture";const d=new Date(v);return Number.isNaN(d.getTime())?"Date inconnue":"Clôture : "+d.toLocaleString("fr-FR",{dateStyle:"short",timeStyle:"short"})}
+function addGroupPollOption(value=""){
+ const box=$("groupPollOptions"),count=box.querySelectorAll("input").length;if(count>=6)return;
+ const input=document.createElement("input");input.maxLength=100;input.required=true;input.placeholder=`Réponse ${count+1}`;input.value=value;box.append(input);$("addGroupPollOption").hidden=box.querySelectorAll("input").length>=6;
+}
+function openGroupPollCreator(){if(!currentRoom){toast("Ouvre d'abord un groupe.");return;}$ ("groupPollError").textContent="";$("groupPollQuestion").value="";$("groupPollClosesAt").value="";$("groupPollOptions").replaceChildren();addGroupPollOption();addGroupPollOption();$("addGroupPollOption").hidden=false;$("groupPollDialog").showModal();}
+async function submitGroupPoll(e){
+ e.preventDefault();if(!currentRoom)return;
+ const question=$("groupPollQuestion").value.trim(),options=[...$("groupPollOptions").querySelectorAll("input")].map(x=>x.value.trim()).filter(Boolean),raw=$("groupPollClosesAt").value;
+ if(question.length<5||question.length>220){$("groupPollError").textContent="La question doit contenir entre 5 et 220 caractères.";return;}
+ if(options.length<2||options.length>6){$("groupPollError").textContent="Ajoute entre 2 et 6 réponses.";return;}
+ if(new Set(options.map(x=>x.toLocaleLowerCase("fr-FR"))).size!==options.length){$("groupPollError").textContent="Les réponses doivent être différentes.";return;}
+ let closes=null;if(raw){const d=new Date(raw);if(Number.isNaN(d.getTime())||d.getTime()<=Date.now()){$("groupPollError").textContent="La clôture doit être placée dans le futur.";return;}closes=d.toISOString();}
+ const button=$("submitGroupPoll");button.disabled=true;button.textContent="Publication…";
+ const {data,error}=await db.rpc("rchat3_create_group_poll",{p_conversation_id:currentRoom.id,p_question:question,p_options:options,p_closes_at:closes});
+ button.disabled=false;button.textContent="Publier";
+ if(error){$("groupPollError").textContent=error.message||"Impossible de publier le sondage.";return;}
+ $("groupPollDialog").close();await loadGroupPolls();toast("Sondage publié dans le groupe.");
+}
+async function voteGroupPoll(pollId,optionId,button){button.disabled=true;const {error}=await db.rpc("rchat3_vote_poll",{p_poll_id:pollId,p_option_id:optionId});if(error){toast(error.message);button.disabled=false;return;}await loadGroupPolls();toast("Vote enregistré.");}
+async function loadGroupPolls(){
+ if(!currentRoom)return;const roomId=currentRoom.id,loadToken=++groupPollLoadToken;groupPollLoading=true;const box=$("groupPollList");box.replaceChildren();box.append(document.createElement("div"));box.firstChild.className="group-poll-empty";box.firstChild.textContent="Chargement…";
+ try{
+  const {data:polls,error}=await db.from("rchat3_polls").select("id,question,closes_at,created_at,created_by").eq("conversation_id",roomId).order("created_at",{ascending:false}).limit(8);if(error)throw error;
+  if(loadToken!==groupPollLoadToken||currentRoom?.id!==roomId)return;
+  if(!polls?.length){box.replaceChildren();const empty=document.createElement("div");empty.className="group-poll-empty";empty.textContent="Aucun sondage pour ce groupe. Vous pouvez en créer un.";box.append(empty);return;}
+  const ids=polls.map(p=>p.id),[{data:opts,error:oe},{data:mine,error:me}]=await Promise.all([
+   db.from("rchat3_poll_options").select("id,poll_id,label,position").in("poll_id",ids).order("position"),
+   db.from("rchat3_poll_votes").select("poll_id,option_id").eq("user_id",user.id).in("poll_id",ids)
+  ]);if(oe)throw oe;if(me)throw me;
+  if(loadToken!==groupPollLoadToken||currentRoom?.id!==roomId)return;
+  const byPoll=new Map();(opts||[]).forEach(o=>{if(!byPoll.has(o.poll_id))byPoll.set(o.poll_id,[]);byPoll.get(o.poll_id).push(o)});
+  const myVotes=new Map((mine||[]).map(v=>[v.poll_id,v.option_id]));
+  const results=await Promise.all(polls.map(async p=>{const r=await db.rpc("rchat3_poll_results",{p_poll_id:p.id});return [p.id,r.data||[],r.error]}));
+  if(loadToken!==groupPollLoadToken||currentRoom?.id!==roomId)return;
+  box.replaceChildren();
+  for(const poll of polls){
+   const card=document.createElement("article");card.className="group-poll-card";const question=document.createElement("div");question.className="group-poll-question";question.textContent=poll.question;const meta=document.createElement("div");meta.className="group-poll-meta";meta.textContent=groupPollDate(poll.closes_at);card.append(question,meta);
+   const optsForPoll=byPoll.get(poll.id)||[],result=results.find(x=>x[0]===poll.id),rows=result?.[1]||[],counts=new Map(rows.map(x=>[x.option_id,Number(x.vote_count||0)])),total=Number(rows[0]?.total_votes||0),mineId=myVotes.get(poll.id)||null,closed=!!poll.closes_at&&new Date(poll.closes_at).getTime()<=Date.now();
+   if(result?.[2]){const e=document.createElement("small");e.textContent="Résultats indisponibles.";card.append(e);box.append(card);continue;}
+   for(const opt of optsForPoll){const count=counts.get(opt.id)||0,percent=total?Math.round(count/total*100):0;const b=document.createElement("button");b.type="button";b.className="group-poll-choice"+(mineId===opt.id?" mine":"");b.disabled=closed;const label=document.createElement("span");label.textContent=opt.label;const value=document.createElement("small");value.textContent=`${count} · ${percent}%`;b.append(label,value);b.addEventListener("click",()=>voteGroupPoll(poll.id,opt.id,b));card.append(b);}
+   const totalLabel=document.createElement("small");totalLabel.className="group-poll-meta";totalLabel.textContent=`${total} vote${total>1?"s":""}${mineId?" · Ton choix est enregistré":""}${closed?" · Sondage clos":""}`;card.append(totalLabel);box.append(card);
+  }
+ }catch(error){if(loadToken===groupPollLoadToken&&currentRoom?.id===roomId){box.replaceChildren();const e=document.createElement("div");e.className="group-poll-empty";e.textContent="Impossible de charger les sondages : "+(error?.message||"erreur inconnue");box.append(e);}}
+ finally{if(loadToken===groupPollLoadToken)groupPollLoading=false;}
+}
+$("openGroupPoll").addEventListener("click",openGroupPollCreator);
+$("cancelGroupPoll").addEventListener("click",()=>$("groupPollDialog").close());
+$("addGroupPollOption").addEventListener("click",()=>addGroupPollOption());
+$("groupPollForm").addEventListener("submit",submitGroupPoll);
+$("refreshGroupPolls").addEventListener("click",loadGroupPolls);
+
+
 function grow(){const t=$("messageInput");t.style.height="auto";t.style.height=t.scrollHeight+2+"px"}
 let sending=false;
 $("messageInput").oninput=()=>{grow();if(currentRoom)store("cc-draft-"+currentRoom.id,$("messageInput").value)};

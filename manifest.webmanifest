@@ -59,6 +59,20 @@
       ]
     },
     {
+      "name": "Ouvrir la communauté Rchat",
+      "short_name": "Communauté",
+      "description": "Consulter les publications et participer à la vie communautaire.",
+      "url": "./communaute.html",
+      "icons": [{"src":"./rchat-icon-192.png","sizes":"192x192","type":"image/png"}]
+    },
+    {
+      "name": "Voir les événements Rchat",
+      "short_name": "Événements",
+      "description": "Consulter les événements et gérer les inscriptions.",
+      "url": "./evenements-communautaires.html",
+      "icons": [{"src":"./rchat-icon-192.png","sizes":"192x192","type":"image/png"}]
+    },
+    {
       "name": "Ouvrir le Labo des billes",
       "short_name": "Labo des billes",
       "description": "Créer un parcours et tester les mécanismes.",
