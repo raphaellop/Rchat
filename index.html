@@ -241,6 +241,71 @@ h1,h2{letter-spacing:-.03em}
 .account-note{margin:14px 0 0;color:var(--muted);font-size:.86rem;line-height:1.5}
 .account-note a{color:#c8dcff;font-weight:800;text-decoration:underline;text-decoration-color:#8fb4ff66;text-underline-offset:3px}
 .account-note a:hover{color:#fff}
+
+/* RCHAT HUB — correctif ciblé des débordements sur l'accueil */
+html,body{width:100%;max-width:100%;overflow-x:hidden}
+body{min-width:0}
+.wrap{width:min(1160px,calc(100% - 32px));min-width:0}
+nav,.hero-inner,.hero-inner>div,.pick,.hero-stats,.toolbar,.foot,.quick-strip{min-width:0;max-width:100%}
+.hero-inner>*{min-width:0}
+.pick>div:nth-child(2){min-width:0;flex:1 1 auto;overflow-wrap:anywhere}
+.pick .btn{flex:0 0 auto}
+.hero-stats{width:max-content;max-width:100%}
+.hero-stat{min-width:0}
+.stage{width:100%;min-width:0;max-width:100%}
+#hub{display:block;max-width:100%}
+.app-grid{grid-template-columns:repeat(4,minmax(0,1fr))}
+.app-card{min-width:0;overflow:hidden}
+.app-card.featured{grid-column:span 2}
+.quick{min-width:0}
+.quick>span:last-child{min-width:0;overflow-wrap:anywhere}
+.info-grid,.rules{min-width:0}
+.info-card,.rule{min-width:0;overflow-wrap:anywhere}
+@media(max-width:980px){
+  header,header nav{width:100%;max-width:100%}
+  header nav{gap:10px}
+  .brand{flex:0 0 auto}
+  .mobile-menu{flex:0 0 auto}
+  .nav-right{flex:0 0 auto;margin-left:auto}
+  .nav-right #installButton,.nav-right .nav-cta{display:none!important}
+  .nav-links{max-width:calc(100vw - 28px);max-height:calc(100dvh - 100px);overflow-y:auto}
+  .hero-inner{grid-template-columns:minmax(0,1fr);gap:18px}
+  .app-grid,.quick-strip{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(max-width:600px){
+  .wrap{width:calc(100% - 24px)}
+  header nav{gap:7px}
+  .brand{gap:7px;font-size:1rem}
+  .brand-mark{width:36px;height:36px;flex:0 0 36px}
+  .nav-right .ghost{padding:8px 9px;font-size:.78rem}
+  .hero{padding-top:30px}
+  h1{font-size:clamp(2.15rem,10vw,3.2rem);overflow-wrap:normal}
+  .lead{font-size:1rem}
+  .hero-stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));width:100%}
+  .hero-stat{padding:10px 7px;font-size:.72rem;text-align:center;overflow-wrap:anywhere}
+  .hero-stat strong{font-size:1.05rem}
+  .stage{height:clamp(250px,78vw,350px)}
+  .pick{gap:8px;padding:10px}
+  .pick .ic{flex:0 0 40px;height:40px}
+  .pick .btn{padding:8px 9px;font-size:.76rem}
+  .app-grid,.quick-strip{grid-template-columns:minmax(0,1fr)}
+  .app-card.featured{grid-column:auto}
+  .toolbar{width:100%;min-width:0}
+  .filters{max-width:100%;width:100%}
+  .search-wrap{min-width:0}
+  .rchat-release-grid{grid-template-columns:minmax(0,1fr)}
+  .foot{grid-template-columns:minmax(0,1fr)}
+  .tabs{width:100%;max-width:100%}
+  .tab{flex:0 0 auto;padding:9px 12px}
+  .cta{padding:26px 16px}
+}
+@media(max-width:360px){
+  .brand{font-size:.9rem}
+  .brand-mark{width:32px;height:32px;flex-basis:32px}
+  .nav-right .ghost{padding:7px;font-size:.72rem}
+  .hero-actions .btn{padding:10px 12px;font-size:.9rem}
+}
+
 </style>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Exo+2:wght@700;800;900&display=swap">
 <link rel="stylesheet" href="rchat-global.css?v=4.0.2">
