@@ -2,7 +2,7 @@
 
 # Rchat
 
-### Un seul espace pour discuter, créer et se retrouver.
+### Rchat 4.0 — Un seul espace pour discuter, créer et se retrouver.
 
 **Rchat réunit une communauté et ses outils dans un Hub web immersif, personnalisable et installable sur l’écran d’accueil.**
 
@@ -21,6 +21,14 @@ Rchat est une plateforme communautaire indépendante, conçue pour le web et le 
 - **Des expériences à explorer** : défis communautaires, assistant RchatIA et laboratoire de billes interactif.
 - **À ton image** : thèmes, fonds et identité personnalisables, avec des options supplémentaires pour les comptes Rchat+.
 - **Sur ordinateur ou téléphone** : interface responsive et installation possible comme application web progressive (PWA).
+
+## Rchat 4.0 : les espaces
+
+- **Vie communautaire** : chat public, publications, groupes privés CODE CHAT et événements.
+- **Découvrir & participer** : défis, Labo des billes et RchatIA.
+- **Mon espace** : profil personnalisable et Rchat+.
+- **Navigation unifiée** : les mêmes rubriques sur les pages principales, avec une annonce des nouveautés.
+- **Ambiance visuelle** : paysages photographiques sélectionnés aléatoirement parmi une galerie d’images Unsplash, avec possibilité d’en changer.
 
 ## Explorer les modules
 

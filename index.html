@@ -243,7 +243,7 @@ h1,h2{letter-spacing:-.03em}
 .account-note a:hover{color:#fff}
 </style>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Exo+2:wght@700;800;900&display=swap">
-<link rel="stylesheet" href="rchat-global.css">
+<link rel="stylesheet" href="rchat-global.css?v=4.0.1">
 </head>
 <body>
 <div class="scene" aria-hidden="true">
@@ -261,7 +261,7 @@ h1,h2{letter-spacing:-.03em}
   <nav class="wrap">
     <a class="brand" href="#accueil"><span class="brand-mark">R</span><span>Rchat <span style="color:var(--t1)">Hub</span></span></a>
     <button class="ghost mobile-menu" id="menuButton" type="button" aria-expanded="false" aria-controls="mainLinks">☰ Menu</button>
-    <div class="nav-links" id="mainLinks"><a href="#applications">Applications</a><a href="evenements-communautaires.html">Évènements</a><a href="#decouvrir">Découvrir</a><a href="#regles">Règlement</a><a class="menu-only" href="chat.html">Ouvrir Rchat</a><a class="menu-only" href="#" id="installLink">Installer l'application</a></div>
+    <div class="nav-links" id="mainLinks"><a href="#applications">Applications</a><a href="#rchat40">Nouveautés 4.0</a><a href="communaute.html">Communauté</a><a href="evenements-communautaires.html">Événements</a><a href="conversations.html">CODE CHAT</a><a href="defis.html">Défis</a><a href="profil.html">Mon profil</a><a href="ia.html">RchatIA</a><a href="premium.html">Rchat+</a><a href="#regles">Règlement</a><a class="menu-only" href="#" id="installLink">Installer l'application</a></div>
     <div class="nav-right">
       <button class="ghost" id="bgButton" type="button" aria-label="Changer le fond"><span data-ic="palette"></span>Fond</button>
       <button class="ghost" id="installButton" type="button">＋ Installer</button>
@@ -276,8 +276,8 @@ h1,h2{letter-spacing:-.03em}
       <div>
         <span class="eyebrow"><i class="live-dot"></i><span id="greet">Bienvenue dans ton espace</span></span>
         <h1>Tous tes univers.<br><span class="gradient">Un seul endroit.</span></h1>
-        <p class="lead">Bienvenue sur Rchat Hub. Tous les espaces essentiels de la plateforme sont réunis ici : discussions, défis, évènements, intelligence artificielle et gestion de ton compte.</p>
-        <div class="hero-stats"><span class="hero-stat"><strong id="appTotal">9</strong>modules</span><span class="hero-stat"><strong>3</strong>catégories</span><span class="hero-stat"><strong>Appli</strong>installable</span></div>
+        <p class="lead">Bienvenue sur Rchat Hub. Tous les espaces Rchat sont réunis ici : discussions, publications, groupes privés, événements, défis et personnalisation de ton profil.</p>
+        <div class="hero-stats"><span class="hero-stat"><strong id="appTotal">10</strong>modules</span><span class="hero-stat"><strong>3</strong>catégories</span><span class="hero-stat"><strong>Appli</strong>installable</span></div>
         <div class="hero-actions">
           <a class="btn primary" href="#applications">Explorer les applications ↓</a>
           <a class="btn secondary" href="#regles">Lire le règlement</a>
@@ -291,6 +291,24 @@ h1,h2{letter-spacing:-.03em}
     </div>
   </section>
 
+  <section class="section rchat-release-section" id="rchat40">
+    <div class="wrap"><div class="rchat-release-panel">
+      <span class="kicker">NOUVEAU · RCHAT 4.0</span>
+      <h2>La communauté prend une nouvelle dimension.</h2>
+      <p>Rchat évolue pour que chacun trouve plus facilement sa place. Les espaces ont été réorganisés et de nouvelles façons de participer arrivent dans ton quotidien.</p>
+      <div class="rchat-release-grid">
+        <a href="chat.html"><strong>Discuter</strong><span>Le chat public et ses sondages.</span></a>
+        <a href="conversations.html"><strong>Se retrouver en groupe</strong><span>CODE CHAT pour les conversations privées.</span></a>
+        <a href="communaute.html"><strong>Partager</strong><span>Publications, commentaires et réactions.</span></a>
+        <a href="evenements-communautaires.html"><strong>Participer</strong><span>Agenda communautaire et inscriptions.</span></a>
+        <a href="profil.html"><strong>Se présenter</strong><span>Avatar, couverture, bio, statut, couleurs et badges.</span></a>
+        <a href="defis.html"><strong>Explorer</strong><span>Défis, créations et laboratoire de billes.</span></a>
+      </div>
+      <p class="rchat-release-note">Repère-toi facilement : le chat sert aux échanges rapides, CODE CHAT aux groupes privés, Communauté aux publications, et Événements aux rendez-vous.</p>
+      <a class="btn primary" href="communaute.html">Découvrir la communauté ↗</a>
+    </div></div>
+  </section>
+
   <section class="section" id="applications">
     <div class="wrap">
       <div class="section-head"><span class="kicker">Ton espace de lancement</span><h2>Choisis ton application.</h2><p>Les modules sont rangés par usage. Filtre par catégorie ou cherche par nom.</p></div>
@@ -298,8 +316,8 @@ h1,h2{letter-spacing:-.03em}
         <div class="filters" role="group" aria-label="Catégories">
           <button class="chip" type="button" data-f="all" aria-pressed="true">Tout</button>
           <button class="chip" type="button" data-f="communaute" aria-pressed="false">Communauté</button>
-          <button class="chip" type="button" data-f="activites" aria-pressed="false">Activités</button>
-          <button class="chip" type="button" data-f="compte" aria-pressed="false">Compte & gestion</button>
+          <button class="chip" type="button" data-f="decouvrir" aria-pressed="false">Découvrir & participer</button>
+          <button class="chip" type="button" data-f="espace" aria-pressed="false">Mon espace</button>
         </div>
         <div class="search-wrap"><input id="q" type="search" placeholder="Rechercher une application…" aria-label="Rechercher une application" autocomplete="off"><button class="search-clear" id="clearSearch" type="button" aria-label="Effacer la recherche" hidden>×</button></div>
       </div>
@@ -362,7 +380,7 @@ h1,h2{letter-spacing:-.03em}
 <footer>
   <div class="wrap foot">
     <div class="foot-brand"><a class="brand" href="#accueil"><span class="brand-mark">R</span><span>Rchat <span style="color:var(--t1)">Hub</span></span></a><p>Le point de départ de tous les espaces Rchat. Un projet indépendant, en évolution.</p></div>
-    <div><h4>Explorer</h4><a href="#applications">Applications</a><a href="evenements.html">Évènements</a><a href="#decouvrir">Découvrir</a></div>
+    <div><h4>Explorer</h4><a href="#applications">Applications</a><a href="evenements-communautaires.html">Événements</a><a href="evenements.html">Labo des billes</a><a href="#decouvrir">Découvrir</a></div>
     <div><h4>Communauté</h4><a href="#equipe">Équipe &amp; modération</a><a href="#regles">Règlement</a><a href="#faq">Questions fréquentes</a></div>
     <div><h4>Accès</h4><a href="chat.html">Ouvrir Rchat</a><a href="premium.html">Rchat+</a><a href="ia.html">RchatIA</a></div>
   </div>
@@ -403,19 +421,19 @@ const ICONS={chat:'M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z
 const svg=(n,s=24)=>`<svg viewBox="0 0 24 24" width="${s}" height="${s}" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${ICONS[n]}"/></svg>`;
 $$('[data-ic]').forEach(e=>{e.innerHTML=svg(e.dataset.ic,e.classList.contains('quick-icon')?20:18)});
 
-const CATS={communaute:['Communauté','Échanger, partager, se présenter'],activites:['Activités','Jouer, participer, explorer'],compte:['Compte & gestion','Options, abonnement, modération']};
+const CATS={communaute:['Vie communautaire','Discuter, publier et se retrouver'],decouvrir:['Découvrir & participer','Explorer, jouer et créer'],espace:['Mon espace','Profil, avantages et gestion']};
 const APPS=[
-{c:'communaute',n:'Rchat — Discussions',i:'chat',h:'chat.html',a:'#65b5ff',f:1,o:"Ouvrir l'application",d:'Retrouve les membres, participe aux conversations et partage tes idées dans le salon.'},
-{c:'communaute',n:'Profils',i:'user',h:'profil.html',a:'#69dfd3',o:'Accéder aux profils',d:'Personnalise ton profil et découvre les informations publiques des membres.'},
-{c:'communaute',n:'Partage',i:'image',h:'chat.html',a:'#f18fc4',o:'Ouvrir le chat',d:'Retrouve les possibilités de partage de messages et de médias dans le chat.'},
-{c:'communaute',n:'Publications communautaires',i:'image',h:'communaute.html',a:'#e99acb',o:'Découvrir la communauté',d:'Publie des actualités, réagis aux publications et échange avec les membres de Rchat.'},
-{c:'activites',n:'Défis',i:'trophy',h:'defis.html',a:'#ffbd72',o:"Ouvrir l'application",d:'Découvre les défis, propose tes idées et participe aux challenges de la communauté.'},
-{c:'activites',n:'Labo des billes',i:'calendar',h:'evenements.html',a:'#65e5c2',o:'Explorer le labo',d:'Construis des parcours et teste des mécanismes dans le laboratoire interactif.'},
-{c:'activites',n:'Événements communautaires',i:'calendar',h:'evenements-communautaires.html',a:'#65d8c8',o:'Voir les événements',d:'Découvre les rencontres Rchat, consulte les détails et inscris-toi aux événements.'},
-{c:'activites',n:'RchatIA',i:'spark',h:'ia.html',a:'#a88aff',f:1,o:"Ouvrir l'application",d:"Explore l'espace consacré à l'intelligence artificielle et à ses possibilités."},
-{c:'compte',n:'Rchat+',i:'star',h:'premium.html',a:'#ffd77b',f:1,o:'Découvrir Rchat+',d:'Personnalisation, badge distinctif, thèmes et options supplémentaires.'},
-{c:'compte',n:'Paramètres',i:'sliders',h:'chat.html',a:'#aab8d7',o:'Gérer mon espace',d:'Retrouve les options de compte et les préférences disponibles dans Rchat.'},
-{c:'compte',n:'Modération',i:'shield',h:'chat.html#moderation',a:'#86a8ff',o:'Voir les outils',d:'Un espace réservé aux personnes disposant des autorisations nécessaires.'}];
+{c:'communaute',n:'Chat public',i:'chat',h:'chat.html',a:'#65b5ff',f:1,o:'Rejoindre les discussions',d:'Le salon pour discuter rapidement, rencontrer les membres et lancer des sondages.'},
+{c:'communaute',n:'Publications',i:'image',h:'communaute.html',a:'#e99acb',o:'Voir le fil communautaire',d:'Partage tes nouvelles, commente les publications et réagis aux messages.'},
+{c:'communaute',n:'CODE CHAT · Groupes privés',i:'chat',h:'conversations.html',a:'#a88aff',o:'Retrouver mes groupes',d:'Crée ou rejoins des conversations privées et organise des sondages de groupe.'},
+{c:'communaute',n:'Événements',i:'calendar',h:'evenements-communautaires.html',a:'#65d8c8',o:'Voir les rendez-vous',d:'Découvre les événements de la communauté et inscris-toi.'},
+{c:'decouvrir',n:'Défis',i:'trophy',h:'defis.html',a:'#ffbd72',o:'Participer aux défis',d:'Découvre les défis et les activités proposées par la communauté.'},
+{c:'decouvrir',n:'Labo des billes',i:'calendar',h:'evenements.html',a:'#65e5c2',o:'Explorer le laboratoire',d:'Construis des parcours et teste des mécanismes dans un espace libre.'},
+{c:'decouvrir',n:'RchatIA',i:'spark',h:'ia.html',a:'#a88aff',o:'Ouvrir RchatIA',d:'Accède à l’assistant intelligent de Rchat.'},
+{c:'espace',n:'Mon profil',i:'user',h:'profil.html',a:'#69dfd3',o:'Personnaliser mon profil',d:'Gère ta photo, ta présentation, tes couleurs et tes distinctions.'},
+{c:'espace',n:'Rchat+',i:'star',h:'premium.html',a:'#ffd77b',o:'Découvrir Rchat+',d:'Retrouve les options et avantages supplémentaires de ton compte.'},
+{c:'espace',n:'Administration',i:'shield',h:'administrateur.html',a:'#86a8ff',o:'Accéder à l’administration',d:'Espace réservé aux membres disposant des autorisations nécessaires.'}
+];
 const RULES=[['Respecte les autres','Tu peux ne pas être d\'accord, mais reste correct.'],['Pas d\'insultes ni de harcèlement','Les attaques répétées et provocations ciblées n\'ont pas leur place ici.'],['Évite le spam','Ne flood pas les salons et ne répète pas inutilement les mêmes messages.'],['Garde des contenus appropriés','Ne publie pas de contenu inapproprié, dangereux ou destiné à nuire.'],['Respecte la vie privée','Ne diffuse pas les informations personnelles ou les images d\'une personne sans son accord.'],['Pas d\'usurpation d\'identité','Ne te fais pas passer pour quelqu\'un d\'autre.'],['Respecte les messages privés','N\'utilise pas les messages privés pour importuner ou harceler un membre.'],['Sois prudent avec les liens','Ne partage pas de lien suspect ou de fichier potentiellement nuisible.'],['Respecte la modération','En cas de problème, signale-le calmement à l\'équipe.'],['Ne contourne pas les sanctions','Ne cherche pas à éviter une mesure de modération ou à perturber volontairement le service.']];
 $('#rules').innerHTML=RULES.map((r,i)=>`<div class="rule"><span class="rule-num">${String(i+1).padStart(2,'0')}</span><span><strong>${r[0]}</strong><span>${r[1]}</span></span></div>`).join('');
 $('#year').textContent=new Date().getFullYear();
@@ -635,5 +653,6 @@ $('#closeInstallHelp').addEventListener('click',()=>ih.close());
 if('serviceWorker' in navigator&&location.protocol.startsWith('http'))addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}));
 </script>
 <script src="rchat-global.js" defer></script>
+<script src="rchat-community.js?v=4.0.1"></script>
 </body>
 </html>

@@ -2,7 +2,7 @@
 <html lang="fr">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#0b0a24"><title>CODE CHAT — Rchat 3.0</title>
+<meta name="theme-color" content="#0b0a24"><title>CODE CHAT — Rchat 4.0</title>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
@@ -77,7 +77,6 @@ main{transform-style:preserve-3d}
 .group-poll-error{color:#ff9eaf;font-size:11px;min-height:17px;margin-top:6px}
 </style>
 <link rel="stylesheet" href="rchat-4.css">
-  <link rel="stylesheet" href="rchat-global.css">
   <script src="rchat-loading.js"></script>
 <style>
 .nav{overflow-x:auto;scrollbar-width:none;min-width:0}.nav a{white-space:nowrap}.top{gap:10px}.brand{flex:none}
@@ -149,12 +148,13 @@ body:before{opacity:.7;background-image:radial-gradient(1.5px 1.5px at 20% 30%,#
 .err{min-height:20px;margin-top:13px;color:#ff9eaf;font-size:12px;line-height:1.5}
 @media(max-width:480px){#auth{margin:20px auto;padding:25px 20px;border-radius:23px}}
 </style>
+<link rel="stylesheet" href="rchat-global.css?v=4.0.1">
 </head>
 <body>
 <header class="top"><a class="brand" href="index.html"><img class="mark brand-icon" src="rchat-icon.svg" alt=""><span>Rchat<small>COMMUNITY SPACE</small></span></a><nav class="nav"><a href="index.html">Accueil</a><a href="chat.html">Chat</a><a href="defis.html">Défis</a><a href="ia.html">IA</a><a class="active" href="conversations.html">CODE CHAT</a><a href="profil.html">Mon profil</a><a href="premium.html">Rchat+</a></nav><button id="logout" class="logout" style="display:none">Déconnexion</button></header>
 <section id="auth">
- <div class="code-auth-brand"><span class="code-auth-mark">R</span><span><strong>Rchat</strong><small>ESPACE MEMBRE</small></span></div>
- <div class="eyebrow">CONNEXION SÉCURISÉE · RCHAT 3.0</div><h1>Entre dans CODE CHAT.</h1><p>Retrouve tes espaces privés et tes conversations avec ton compte Rchat.</p>
+ <div class="code-auth-brand"><span class="code-auth-mark">R</span><span><strong>Rchat</strong><small>ESPACE MEMBRE · 4.0</small></span></div>
+ <div class="eyebrow">CONNEXION SÉCURISÉE · RCHAT 4.0</div><h1>Entre dans CODE CHAT.</h1><p>Retrouve tes espaces privés et tes conversations avec ton compte Rchat.</p>
  <div class="code-auth-fields">
   <label for="email">Adresse e-mail</label><input class="field" id="email" type="email" placeholder="nom@exemple.fr" autocomplete="username">
   <label for="password">Mot de passe</label><input class="field" id="password" type="password" placeholder="Ton mot de passe" autocomplete="current-password">
@@ -376,4 +376,5 @@ db.auth.onAuthStateChange((event,session)=>{if(event==="SIGNED_OUT"){user=null;c
 db.auth.getSession().then(async({data})=>{if(data.session){const access=await checkRchatApproval(data.session.user.id);if(access.ok)start(data.session.user);else{await db.auth.signOut();setView("auth");$("authError").textContent=access.message;}}else setView("auth")});
 </script>
   <script src="rchat-global.js" defer></script>
+<script src="rchat-community.js?v=4.0.1"></script>
 </body></html>

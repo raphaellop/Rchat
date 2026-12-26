@@ -22,13 +22,13 @@ main{min-width:0}.welcome{position:relative;overflow:hidden;padding:27px 29px;bo
 @media(max-width:620px){.app{width:calc(100% - 20px);padding-top:12px}.topbar{align-items:flex-start}.top-actions .status{display:none}.welcome{padding:21px}.panel{padding:15px}.stats{gap:8px}.stat{padding:13px}.stat strong{font-size:24px}.two,.tool-grid{grid-template-columns:1fr}.nav{grid-template-columns:repeat(4,1fr)}.nav button{font-size:10px}.panel-head{flex-direction:column}}
 </style>
 <link rel="stylesheet" href="rchat-4.css">
-  <link rel="stylesheet" href="rchat-global.css">
-<script src="rchat-loading.js"></script>
+  <script src="rchat-loading.js"></script>
+<link rel="stylesheet" href="rchat-global.css?v=4.0.1">
 </head>
 <body>
 <div class="app">
 <header class="topbar">
-  <a class="brand" href="index.html"><img class="logo brand-icon" src="rchat-icon.svg" alt=""><span><strong>Rchat</strong><small>ADMIN CONTROL CENTER · 3.0</small></span></a>
+  <a class="brand" href="index.html"><img class="logo brand-icon" src="rchat-icon.svg" alt=""><span><strong>Rchat</strong><small>ADMINISTRATION · RCHAT 4.0</small></span></a>
   <div class="top-actions"><span class="status"><i class="dot" id="connectionDot"></i><span id="connectionText">Initialisation…</span></span><button class="btn" id="refreshTop">↻ Actualiser</button><a class="btn" href="index.html">← Accueil</a><a class="btn" href="profil.html">Mon profil</a><a class="btn" href="premium.html">✦ Rchat+</a></div>
 </header>
 
@@ -216,5 +216,6 @@ async function grantPlus(){
 
 </script>
   <script src="rchat-global.js" defer></script>
+<script src="rchat-community.js?v=4.0.1"></script>
 </body>
 </html>

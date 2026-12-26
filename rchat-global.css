@@ -19,9 +19,9 @@ html {
 
 body {
   background:
-    radial-gradient(ellipse 70% 46% at 12% 0%, rgba(69, 117, 201, .24), transparent 68%),
-    radial-gradient(ellipse 48% 38% at 92% 12%, rgba(150, 91, 220, .19), transparent 65%),
-    linear-gradient(145deg, #070b1d 0%, #0b1430 58%, #080d20 100%) !important;
+    linear-gradient(180deg, rgba(5, 9, 24, .76), rgba(5, 9, 24, .88)),
+    var(--rchat-wallpaper, linear-gradient(145deg, #070b1d 0%, #0b1430 58%, #080d20 100%)) center / cover fixed !important;
+  background-color: #070b1d !important;
   color: var(--rchat-text) !important;
   -webkit-font-smoothing: antialiased;
   text-rendering: optimizeLegibility;
@@ -306,3 +306,41 @@ select:focus,
     transition: none !important;
   }
 }
+
+
+/* RCHAT 4.0 — identité commune, paysages et navigation */
+.rchat-global-announcement{position:relative;z-index:3000;display:flex;align-items:center;gap:12px;padding:10px clamp(14px,3vw,34px);color:#f5f8ff;background:linear-gradient(105deg,rgba(42,75,143,.96),rgba(83,58,150,.96));border-bottom:1px solid rgba(198,218,255,.25);box-shadow:0 10px 32px rgba(0,0,0,.2);font:500 13px/1.45 system-ui,sans-serif}
+.rchat-global-announcement .rchat-ann-dot{width:9px;height:9px;flex:0 0 9px;border-radius:50%;background:#79f0d1;box-shadow:0 0 14px #79f0d1}
+.rchat-global-announcement .rchat-ann-copy{flex:1;min-width:0}
+.rchat-global-announcement strong{font-weight:900;margin-right:6px}
+.rchat-global-announcement a{color:#fff;font-weight:900;text-decoration:underline;text-underline-offset:3px;white-space:nowrap}
+.rchat-global-announcement button{border:1px solid rgba(255,255,255,.25);background:rgba(255,255,255,.1);color:#fff;border-radius:9px;width:30px;height:30px;font-size:18px;cursor:pointer}
+.rchat-global-nav{display:flex!important;align-items:center!important;gap:6px!important;flex-wrap:nowrap!important;overflow:visible!important;height:auto!important;min-height:44px;padding:5px 0}
+.rchat-global-nav>a,.rchat-global-nav>details>summary{display:inline-flex;align-items:center;gap:6px;padding:9px 11px;border:1px solid transparent;border-radius:11px;color:#dce7ff!important;font-size:12px;font-weight:850;white-space:nowrap;cursor:pointer;list-style:none}
+.rchat-global-nav>details>summary::-webkit-details-marker{display:none}
+.rchat-global-nav>details>summary:after{content:"⌄";opacity:.7;font-size:13px}
+.rchat-global-nav>a:hover,.rchat-global-nav>details>summary:hover,.rchat-global-nav>details[open]>summary{background:rgba(255,255,255,.08);border-color:rgba(172,199,255,.16);color:#fff!important}
+.rchat-global-nav>a.active,.rchat-global-nav .rchat-nav-menu a.active{background:linear-gradient(110deg,rgba(112,157,255,.22),rgba(109,212,226,.12));border-color:rgba(143,177,255,.24);color:#fff!important}
+.rchat-global-nav details{position:relative;flex:0 0 auto}
+.rchat-global-nav details>div{position:absolute;top:calc(100% + 7px);left:0;z-index:5000;display:grid;gap:3px;min-width:205px;padding:8px;border:1px solid rgba(158,185,255,.22);border-radius:15px;background:rgba(7,12,30,.97);box-shadow:0 20px 55px rgba(0,0,0,.42);backdrop-filter:blur(20px)}
+.rchat-global-nav .rchat-nav-menu a{padding:10px 11px;border-radius:9px;color:#dce7ff!important;font-size:12px;font-weight:750}
+.rchat-global-nav .rchat-nav-menu a:hover{background:rgba(255,255,255,.08);color:#fff!important}
+.rchat-global-nav .rchat-wallpaper-button{flex:0 0 auto;border:1px solid rgba(158,185,255,.2);border-radius:11px;padding:9px 11px;color:#e7efff;background:rgba(255,255,255,.07);font-size:12px;font-weight:850;cursor:pointer;white-space:nowrap}
+.rchat-global-shell{position:relative;z-index:1200;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:8px clamp(12px,3vw,30px);background:rgba(7,12,30,.82);border-bottom:1px solid rgba(158,185,255,.16);backdrop-filter:blur(20px)}
+.rchat-global-shell .rchat-shell-brand{display:flex;align-items:center;gap:9px;color:#fff;font-weight:950;white-space:nowrap}
+.rchat-global-shell .rchat-shell-mark{display:grid;place-items:center;width:34px;height:34px;border-radius:11px;background:linear-gradient(135deg,#438fff,#8b70ff);box-shadow:0 8px 24px #527ee755}
+.rchat-global-shell .rchat-global-nav{margin-left:auto}
+.rchat-release-section{scroll-margin-top:30px}
+.rchat-release-panel{padding:clamp(22px,4vw,42px);border:1px solid rgba(166,194,255,.2);border-radius:26px;background:linear-gradient(140deg,rgba(26,43,82,.84),rgba(13,20,45,.88));box-shadow:0 24px 70px rgba(0,0,0,.3);backdrop-filter:blur(18px)}
+.rchat-release-panel h2{max-width:760px;margin:9px 0 10px;color:#fff;font-size:clamp(1.8rem,4vw,3rem);line-height:1.12}
+.rchat-release-panel>p{max-width:850px;color:#c5d2ed;line-height:1.65}
+.rchat-release-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:11px;margin:22px 0}
+.rchat-release-grid a{display:grid;gap:5px;padding:16px;border:1px solid rgba(173,198,255,.16);border-radius:16px;background:rgba(255,255,255,.055);transition:transform .18s ease,background .18s ease}
+.rchat-release-grid a:hover{transform:translateY(-2px);background:rgba(255,255,255,.09)}
+.rchat-release-grid strong{color:#fff;font-size:14px}
+.rchat-release-grid span,.rchat-release-note{color:#b9c8e5;font-size:13px;line-height:1.5}
+.rchat-release-panel .rchat-release-note{margin:8px 0 18px;padding-left:13px;border-left:3px solid #79e7dc}
+body[data-rchat-page="labo"]{color:var(--ink)!important;background-image:linear-gradient(180deg,rgba(6,10,26,.22),rgba(6,10,26,.48)),var(--rchat-wallpaper)!important;background-position:center,center!important;background-size:cover,cover!important;background-attachment:fixed,fixed!important}
+body[data-rchat-page="ia"]{display:block!important}
+@media(max-width:900px){.rchat-global-nav{overflow-x:auto!important;max-width:100%;scrollbar-width:thin}.rchat-global-shell{align-items:flex-start;flex-direction:column}.rchat-global-shell .rchat-global-nav{margin:0;width:100%}.rchat-release-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:560px){.rchat-global-announcement{align-items:flex-start;gap:8px;font-size:11px}.rchat-global-announcement a{display:none}.rchat-global-nav>a,.rchat-global-nav>details>summary{padding:8px 9px;font-size:11px}.rchat-release-grid{grid-template-columns:1fr}.rchat-release-panel{border-radius:20px}}
