@@ -344,3 +344,57 @@ body[data-rchat-page="labo"]{color:var(--ink)!important;background-image:linear-
 body[data-rchat-page="ia"]{display:block!important}
 @media(max-width:900px){.rchat-global-nav{overflow-x:auto!important;max-width:100%;scrollbar-width:thin}.rchat-global-shell{align-items:flex-start;flex-direction:column}.rchat-global-shell .rchat-global-nav{margin:0;width:100%}.rchat-release-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:560px){.rchat-global-announcement{align-items:flex-start;gap:8px;font-size:11px}.rchat-global-announcement a{display:none}.rchat-global-nav>a,.rchat-global-nav>details>summary{padding:8px 9px;font-size:11px}.rchat-release-grid{grid-template-columns:1fr}.rchat-release-panel{border-radius:20px}}
+
+
+/* RCHAT 4.0.2 — mise en page réellement adaptative */
+*,*::before,*::after{box-sizing:border-box}
+html,body{width:100%;max-width:100%;min-width:0}
+body{overflow-x:clip}
+img,svg,video,canvas,iframe{max-width:100%}
+img,video,canvas{height:auto}
+button,input,select,textarea{max-width:100%;font:inherit}
+input,select,textarea{min-width:0}
+pre,code{max-width:100%;overflow-x:auto;overflow-wrap:anywhere}
+h1,h2,h3,h4,p,a,button,label,span{overflow-wrap:anywhere}
+main,header,footer,section,article,aside,nav,form{min-width:0}
+table{max-width:100%;border-collapse:collapse}
+.table-wrap,.table-container{max-width:100%;overflow-x:auto}
+dialog,.modal,.modalbox,.popup,.popover{max-width:min(100vw - 24px, 760px)}
+.rchat-global-shell,.rchat-global-announcement{width:100%;max-width:100%;min-width:0}
+.rchat-global-nav{min-width:0;max-width:100%}
+.rchat-global-nav details>div{max-width:min(88vw,280px);max-height:min(70vh,520px);overflow-y:auto}
+.rchat-release-grid>*{min-width:0}
+@media(max-width:900px){
+  html,body{overflow-x:clip}
+  .rchat-global-shell{width:100%;padding-left:max(12px,env(safe-area-inset-left));padding-right:max(12px,env(safe-area-inset-right))}
+  .rchat-global-shell .rchat-global-nav{display:flex!important;flex-wrap:nowrap!important;width:100%;max-width:100%;overflow-x:auto!important;overflow-y:hidden!important;overscroll-behavior-x:contain;-webkit-overflow-scrolling:touch;padding:6px 2px 10px}
+  .rchat-global-nav>a,.rchat-global-nav>details>summary,.rchat-global-nav .rchat-wallpaper-button{flex:0 0 auto}
+  .rchat-global-announcement{flex-wrap:wrap}
+  .rchat-release-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .app,main,.container,.wrap,.page,.content,.shell,.layout,.dashboard,.main-content{width:100%;max-width:100%;min-width:0}
+}
+@media(max-width:600px){
+  body{font-size:15px}
+  .rchat-global-announcement{padding:9px 12px;font-size:11px;line-height:1.45}
+  .rchat-global-announcement .rchat-ann-copy{flex:1 1 calc(100% - 24px)}
+  .rchat-global-announcement a{display:inline-block;white-space:normal}
+  .rchat-global-shell{gap:7px;padding-top:8px;padding-bottom:7px}
+  .rchat-global-shell .rchat-shell-brand{font-size:14px}
+  .rchat-global-nav{gap:4px!important}
+  .rchat-global-nav>a,.rchat-global-nav>details>summary,.rchat-global-nav .rchat-wallpaper-button{padding:8px 9px;font-size:11px}
+  .rchat-global-nav details>div{position:fixed;left:12px;right:12px;top:auto;width:auto;max-width:none;z-index:6000}
+  .rchat-global-nav details:last-of-type>div{left:auto;right:12px;width:min(88vw,280px)}
+  .rchat-release-grid{grid-template-columns:minmax(0,1fr)}
+  .rchat-release-panel{padding:20px 16px}
+  .rchat-home-link{left:max(10px,env(safe-area-inset-left));top:max(10px,env(safe-area-inset-top))}
+  .panel,.card,.room,.chatinfo,.chatmain,.hero,.welcome{max-width:100%}
+  button,.btn,.button{white-space:normal;overflow-wrap:anywhere}
+  input:not([type=checkbox]):not([type=radio]):not([type=range]),select,textarea{width:100%;max-width:100%}
+  table{display:block;width:100%;overflow-x:auto}
+  pre{white-space:pre;overflow-x:auto}
+}
+@media(max-width:380px){
+  .rchat-global-shell .rchat-shell-brand{font-size:12px}
+  .rchat-global-nav>a,.rchat-global-nav>details>summary,.rchat-global-nav .rchat-wallpaper-button{padding:7px 8px;font-size:10px}
+  .rchat-global-announcement strong{display:block;margin:0 0 2px}
+}
