@@ -1,0 +1,339 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#070b1b">
+<meta name="description" content="Rchat Échecs : trouve un adversaire et joue en direct avec la communauté Rchat.">
+<title>Rchat Échecs — Rchat</title>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script type="module">
+import { Chess } from "https://esm.sh/chess.js@1.4.0";
+window.RchatChessEngine = Chess;
+window.dispatchEvent(new Event("rchat-chess-engine-ready"));
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700;800&family=Unbounded:wght@600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#060a18;--panel:rgba(15,25,55,.72);--panel2:rgba(23,39,80,.72);--line:rgba(198,220,255,.15);--text:#f4f7ff;--muted:#a8b8d8;--blue:#8ba8ff;--cyan:#7beaff;--violet:#a88bff;--mint:#68e8c8;--display:'Unbounded',system-ui,sans-serif;--body:'Figtree',system-ui,sans-serif}
+*{box-sizing:border-box}html{min-height:100%;background:var(--bg)}body{margin:0;min-height:100vh;color:var(--text);font:15px/1.55 var(--body);background:radial-gradient(ellipse at 12% 8%,#263d8738,transparent 36%),radial-gradient(ellipse at 90% 78%,#16a6b433,transparent 32%),linear-gradient(145deg,#080d21,#050816 65%,#0b1028);overflow-x:hidden}
+body:before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background-image:linear-gradient(rgba(255,255,255,.018) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.018) 1px,transparent 1px);background-size:46px 46px;mask-image:linear-gradient(to bottom,black,transparent 90%)}
+a{color:inherit;text-decoration:none}button,input{font:inherit}button{cursor:pointer}button:focus-visible,a:focus-visible,input:focus-visible{outline:2px solid var(--cyan);outline-offset:3px}
+.topbar{height:72px;padding:0 clamp(16px,4vw,48px);display:flex;align-items:center;gap:22px;border-bottom:1px solid var(--line);background:#070c1fc7;backdrop-filter:blur(20px);position:sticky;top:0;z-index:10}
+.brand{display:flex;align-items:center;gap:11px;font:800 17px var(--display);letter-spacing:-.04em}.brand-mark{width:38px;height:38px;display:grid;place-items:center;border-radius:12px;color:#071126;background:linear-gradient(140deg,#b9ccff,#7799ff 60%,#80eaff);box-shadow:0 6px 22px #7898ff55,inset 0 1px #fff9}
+.nav{display:flex;gap:7px;margin-left:auto;align-items:center}.nav a{padding:9px 13px;border-radius:12px;color:var(--muted);font-size:13px;font-weight:700}.nav a:hover,.nav a.active{background:#ffffff10;color:#fff}
+.shell{width:min(1360px,calc(100% - 36px));margin:0 auto;padding:34px 0 60px}
+.hero{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(290px,.85fr);gap:22px;align-items:stretch;margin-bottom:22px}
+.hero-copy,.queue-card,.game-card,.auth-card,.info-card{border:1px solid var(--line);border-radius:26px;background:linear-gradient(145deg,rgba(24,40,82,.75),rgba(8,15,37,.78));box-shadow:0 22px 65px #0004,inset 0 1px #ffffff12;backdrop-filter:blur(18px)}
+.hero-copy{padding:clamp(24px,4vw,42px);position:relative;overflow:hidden}.hero-copy:after{content:"♞";position:absolute;right:3%;bottom:-38%;font:400 clamp(180px,27vw,330px)/1 Georgia;color:#8daaff0b;transform:rotate(-12deg);pointer-events:none}
+.kicker{display:inline-flex;align-items:center;gap:8px;color:var(--cyan);font-size:10px;font-weight:900;letter-spacing:.18em}.kicker:before{content:"";width:7px;height:7px;border-radius:50%;background:var(--mint);box-shadow:0 0 14px var(--mint)}
+h1{margin:17px 0 13px;font:800 clamp(30px,5vw,58px)/1.08 var(--display);letter-spacing:-.06em;max-width:13ch}h1 span{background:linear-gradient(100deg,#b6caff,#7beaff 55%,#c2aaff);background-clip:text;-webkit-background-clip:text;color:transparent}
+.hero-copy p{max-width:58ch;color:var(--muted);font-size:16px;margin:0}.hero-tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:24px}.tag{padding:7px 11px;border:1px solid var(--line);border-radius:99px;background:#ffffff08;color:#c7d7f3;font-size:11px;font-weight:700}
+.queue-card{padding:25px;display:flex;flex-direction:column;justify-content:center;min-height:230px}.queue-kicker{color:#a9c2ff;font-size:10px;font-weight:900;letter-spacing:.16em}.queue-card h2{margin:8px 0 6px;font:800 21px var(--display)}.queue-card p{margin:0;color:var(--muted);font-size:13px}
+.primary,.secondary{border:1px solid #ffffff25;border-radius:14px;padding:13px 17px;font-weight:900;transition:transform .18s,filter .18s,box-shadow .18s}.primary{margin-top:19px;color:#071126;background:linear-gradient(110deg,#b6c9ff,#819eff 58%,#83eaf3);box-shadow:0 10px 24px #789bff38,inset 0 1px #fff9}.secondary{color:#eaf1ff;background:#ffffff0b}.primary:hover,.secondary:hover{transform:translateY(-2px);filter:brightness(1.08)}button:disabled{opacity:.55;cursor:not-allowed;transform:none!important}
+.queue-status{min-height:20px;margin-top:12px;color:#9eb4dc;font-size:12px}.queue-count{display:flex;align-items:center;gap:8px;margin-top:13px;color:#aabbd9;font-size:11px}.queue-count strong{color:var(--cyan);font:800 16px var(--display)}
+#authGate{display:none;max-width:520px;margin:34px auto}.auth-card{padding:28px}.auth-card h2{font:800 23px var(--display);margin:0 0 8px}.auth-card p{color:var(--muted);font-size:13px}.auth-card label{display:block;margin:14px 0 6px;font-size:12px;font-weight:800;color:#dce7ff}.auth-card input{width:100%;padding:13px;border:1px solid var(--line);border-radius:12px;background:#030919aa;color:#fff}.auth-error{min-height:22px;color:#ff9daf;font-size:12px}
+#gameArea{display:none;grid-template-columns:minmax(0,1fr) 310px;gap:18px;align-items:start}.game-card{padding:clamp(14px,2.4vw,26px);min-width:0}.game-head{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:18px}.game-title{font:800 17px var(--display)}.game-sub{color:var(--muted);font-size:11px;margin-top:4px}.live-pill{display:inline-flex;align-items:center;gap:7px;padding:7px 11px;border-radius:99px;border:1px solid #65e8c344;background:#65e8c311;color:#a7f5df;font-size:10px;font-weight:900}.live-pill:before{content:"";width:6px;height:6px;border-radius:50%;background:#65e8c3;box-shadow:0 0 10px #65e8c3}
+.board-wrap{width:min(100%,760px);margin:0 auto;perspective:1200px}.board-frame{padding:clamp(8px,1.5vw,14px);border:1px solid #b5caff35;border-radius:19px;background:linear-gradient(145deg,#283d70,#101c3d 58%,#090f25);box-shadow:0 22px 50px #0008,0 0 38px #789bff13,inset 0 2px 0 #ffffff28;transform:rotateX(2deg);transform-origin:center 75%}
+.board{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));aspect-ratio:1;border:1px solid #c7d9ff44;border-radius:8px;overflow:hidden;box-shadow:0 12px 28px #0008}
+.square{position:relative;display:grid;place-items:center;min-width:0;min-height:0;border:0;border-radius:0;padding:0;box-shadow:none!important;transition:filter .15s,background .15s;isolation:isolate}.square.light{background:linear-gradient(145deg,#d9e3f5,#a8bddb)}.square.dark{background:linear-gradient(145deg,#405a8d,#24375e)}.square:hover{filter:brightness(1.12);transform:none}
+.square.selected{background:#86dfff!important;box-shadow:inset 0 0 0 4px #f4fdff!important}.square.last:before{content:"";position:absolute;inset:0;background:#b7e7ff55;pointer-events:none}.square.legal:after{content:"";position:absolute;width:24%;height:24%;border-radius:50%;background:#06244c65;box-shadow:0 0 0 2px #e8f7ff45;z-index:1}.square.capture:after{content:"";position:absolute;inset:5%;border:4px solid #9deaffaa;border-radius:50%;z-index:1}.square.check{background:#f06a8c!important;box-shadow:inset 0 0 25px #9d143c!important}
+.piece{position:relative;z-index:2;display:grid;place-items:center;width:88%;height:88%;font:400 clamp(27px,5.1vw,64px)/1 Georgia,'Times New Roman',serif;user-select:none;transition:transform .2s,filter .2s;filter:drop-shadow(0 5px 2px #06102499);animation:piece-arrive .25s cubic-bezier(.2,1.3,.5,1) both}.piece.white{color:#fffdf1;text-shadow:0 1px 0 #fff,0 3px 0 #a9bad4,0 6px 7px #182b4f,0 0 13px #dceaff66}.piece.black{color:#15213c;text-shadow:0 1px 0 #9bb2df,0 3px 0 #0b1429,0 6px 8px #000b,0 0 12px #9bb7ff33}.square:hover .piece{transform:translateY(-3px) scale(1.06);filter:drop-shadow(0 8px 4px #061024bb)}
+@keyframes piece-arrive{from{opacity:.3;transform:translateY(-12px) scale(.72)}to{opacity:1;transform:translateY(0) scale(1)}}
+.coord{position:absolute;z-index:3;left:4px;top:2px;font:800 9px var(--body);opacity:.62;pointer-events:none}.light .coord{color:#334a72}.dark .coord{color:#d8e6ff}
+.board-foot{display:flex;justify-content:space-between;gap:10px;margin-top:12px;color:#90a7cc;font-size:10px}
+.side-stack{display:flex;flex-direction:column;gap:14px}.player-card{display:flex;align-items:center;gap:12px;padding:14px;border:1px solid var(--line);border-radius:17px;background:#ffffff08}.avatar{width:40px;height:40px;flex:none;display:grid;place-items:center;border-radius:13px;background:linear-gradient(140deg,#9ab6ff,#7beaff);color:#061229;font:800 15px var(--display);overflow:hidden}.player-card.active{border-color:#7beaff88;background:linear-gradient(120deg,#7beaff16,#8daaff0c);box-shadow:0 0 25px #7beaff0d}.player-info{min-width:0;flex:1}.player-name{font-weight:900;overflow-wrap:anywhere}.player-label{color:var(--muted);font-size:10px}.turn-card{padding:16px;border:1px solid #7beaff35;border-radius:17px;background:linear-gradient(140deg,#163d5a77,#171c4d77)}.turn-label{color:#8deaff;font-size:9px;font-weight:900;letter-spacing:.14em}.turn-text{font:800 17px var(--display);margin-top:5px}.turn-detail{color:var(--muted);font-size:11px;margin-top:5px}.move-list{max-height:210px;overflow:auto;padding:12px;border:1px solid var(--line);border-radius:16px;background:#03091955}.move-list h3{margin:0 0 9px;font:800 11px var(--display);color:#b9cbf3}.moves{display:grid;grid-template-columns:32px 1fr 1fr;gap:5px 8px;font-size:11px}.moves span:nth-child(3n+1){color:#8198c3}.moves span:nth-child(3n+2),.moves span:nth-child(3n){color:#e3ecff}.empty-moves{color:#8499bb;font-size:11px}
+.side-actions{display:grid;grid-template-columns:1fr 1fr;gap:8px}.side-actions button{width:100%;font-size:11px;padding:10px 8px}
+.info-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:13px;margin-top:22px}.info-card{padding:17px;border-radius:18px}.info-card strong{display:block;font:800 11px var(--display);margin-bottom:5px;color:#c7d7ff}.info-card span{color:var(--muted);font-size:11px}
+#toast{position:fixed;left:50%;bottom:22px;z-index:50;transform:translate(-50%,20px);opacity:0;pointer-events:none;padding:12px 17px;border:1px solid var(--line);border-radius:14px;background:#101d3c;color:#f5f8ff;box-shadow:0 14px 35px #0008;font-size:12px;font-weight:800;transition:opacity .2s,transform .2s;max-width:calc(100% - 28px);text-align:center}#toast.show{opacity:1;transform:translate(-50%,0)}
+dialog{width:min(360px,calc(100% - 28px));padding:20px;border:1px solid #a9c6ff55;border-radius:20px;background:#101d3b;color:#f5f8ff;box-shadow:0 30px 90px #000b}dialog::backdrop{background:#020612c9;backdrop-filter:blur(8px)}.promo-title{font:800 15px var(--display);margin-bottom:13px}.promo-options{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}.promo-options button{font:400 35px Georgia;padding:9px;border-radius:12px;background:#ffffff10;color:white;border:1px solid var(--line)}.promo-options button:hover{background:#8daaff30}
+.hidden{display:none!important}
+@media(max-width:980px){#gameArea{grid-template-columns:minmax(0,1fr)}.side-stack{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}.move-list{grid-column:span 2}.side-actions{grid-column:span 2}}
+@media(max-width:680px){.topbar{height:62px;gap:10px}.nav{gap:0}.nav a{padding:8px;font-size:11px}.shell{width:calc(100% - 22px);padding-top:18px}.hero{grid-template-columns:1fr}.hero-copy{padding:23px}.queue-card{min-height:0;padding:20px}.hero-copy p{font-size:14px}.info-grid{grid-template-columns:1fr}.side-stack{grid-template-columns:1fr 1fr}.player-card{padding:10px;gap:8px}.avatar{width:32px;height:32px}.player-name{font-size:12px}.move-list,.side-actions{grid-column:span 2}.piece{font-size:clamp(25px,8vw,48px)}.coord{font-size:8px}.board-frame{padding:7px}.game-card{padding:11px}.game-title{font-size:14px}}
+@media(max-width:390px){.brand{font-size:14px}.brand-mark{width:33px;height:33px}.nav a{font-size:10px;padding:7px}.side-stack{grid-template-columns:1fr}.move-list,.side-actions{grid-column:auto}.side-actions{grid-template-columns:1fr 1fr}.board-foot{font-size:9px}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+</style>
+<link rel="stylesheet" href="rchat-global.css?v=4.0.2">
+</head>
+<body>
+<header class="topbar">
+ <a class="brand" href="index.html"><span class="brand-mark">R</span><span>Rchat <span style="color:#8beaff">Échecs</span></span></a>
+ <nav class="nav" aria-label="Navigation"><a href="index.html">Accueil</a><a href="chat.html">Discussions</a><a class="active" href="chess.html">Échecs</a></nav>
+</header>
+<main class="shell">
+ <section class="hero">
+  <div class="hero-copy">
+   <span class="kicker">NOUVEAU · DUEL EN DIRECT</span>
+   <h1>La stratégie prend <span>vie.</span></h1>
+   <p>Affronte un membre de Rchat sur un échiquier lumineux. Les parties se lancent automatiquement dès que deux joueurs se retrouvent dans la file d’attente.</p>
+   <div class="hero-tags"><span class="tag">♔ Pièces stylisées</span><span class="tag">✦ Coups animés</span><span class="tag">↔ Multijoueur en direct</span></div>
+  </div>
+  <div class="queue-card" id="queueCard">
+   <span class="queue-kicker">MATCHMAKING RCHAT</span>
+   <h2 id="queueTitle">Trouve ton adversaire.</h2>
+   <p id="queueDescription">Rejoins la file. Dès qu’un deuxième joueur arrive, votre partie démarre automatiquement.</p>
+   <button class="primary" id="queueButton" type="button" disabled>Chargement…</button>
+   <div class="queue-status" id="queueStatus" role="status" aria-live="polite">Connexion à Rchat…</div>
+   <div class="queue-count"><strong id="waitingCount">0</strong><span>joueur(s) en attente</span></div>
+  </div>
+ </section>
+
+ <section id="authGate">
+  <div class="auth-card">
+   <span class="kicker">ESPACE MEMBRE</span>
+   <h2>Connecte-toi pour jouer.</h2>
+   <p>Utilise ton compte Rchat habituel. Les comptes doivent être validés pour accéder au jeu.</p>
+   <label for="email">Adresse e-mail</label><input id="email" type="email" autocomplete="email" placeholder="nom@exemple.fr">
+   <label for="password">Mot de passe</label><input id="password" type="password" autocomplete="current-password" placeholder="Ton mot de passe">
+   <button class="primary" id="loginButton" type="button" style="width:100%">Se connecter</button>
+   <div class="auth-error" id="authError" role="status"></div>
+   <a href="chat.html" style="color:#a9c4ff;font-size:12px;text-decoration:underline">Créer un compte ou gérer mon accès depuis Rchat</a>
+  </div>
+ </section>
+
+ <section id="gameArea">
+  <div class="game-card">
+   <div class="game-head">
+    <div><div class="game-title">L’arène Rchat</div><div class="game-sub" id="gameSub">Partie en direct</div></div>
+    <span class="live-pill" id="livePill">EN DIRECT</span>
+   </div>
+   <div class="board-wrap"><div class="board-frame"><div class="board" id="board" role="grid" aria-label="Échiquier"></div></div><div class="board-foot"><span id="boardOrientation">Tu joues avec les blancs</span><span>Rchat · Échecs</span></div></div>
+  </div>
+  <aside class="side-stack">
+   <div class="player-card" id="opponentCard"><div class="avatar" id="opponentAvatar">?</div><div class="player-info"><div class="player-name" id="opponentName">Adversaire</div><div class="player-label" id="opponentLabel">En attente</div></div></div>
+   <div class="turn-card"><div class="turn-label">ÉTAT DE LA PARTIE</div><div class="turn-text" id="turnText">Chargement…</div><div class="turn-detail" id="turnDetail">Les coups sont synchronisés en direct.</div></div>
+   <div class="player-card" id="selfCard"><div class="avatar" id="selfAvatar">R</div><div class="player-info"><div class="player-name" id="selfName">Toi</div><div class="player-label" id="selfLabel">Ton camp</div></div></div>
+   <div class="move-list"><h3>HISTORIQUE DES COUPS</h3><div class="moves" id="movesList"><div class="empty-moves">La partie va bientôt commencer.</div></div></div>
+   <div class="side-actions"><button class="secondary" id="copyGame" type="button">Copier l’ID</button><button class="secondary" id="newGame" type="button" hidden>Nouvelle partie</button></div>
+  </aside>
+ </section>
+
+ <section class="info-grid" id="infoGrid">
+  <article class="info-card"><strong>01 · AUTOMATIQUE</strong><span>Pas besoin d’inviter quelqu’un : le système associe les deux premiers joueurs disponibles.</span></article>
+  <article class="info-card"><strong>02 · RÈGLES OFFICIELLES</strong><span>Déplacements, roque, prise en passant, promotion et fin de partie sont vérifiés.</span></article>
+  <article class="info-card"><strong>03 · SYNCHRONISÉ</strong><span>Les coups sont contrôlés côté serveur puis transmis à l’adversaire en direct.</span></article>
+ </section>
+</main>
+<dialog id="promotionDialog"><div class="promo-title">Choisis la promotion du pion</div><div class="promo-options"><button type="button" data-promotion="q" aria-label="Dame">♕</button><button type="button" data-promotion="r" aria-label="Tour">♖</button><button type="button" data-promotion="b" aria-label="Fou">♗</button><button type="button" data-promotion="n" aria-label="Cavalier">♘</button></div></dialog>
+<div id="toast" role="status" aria-live="polite"></div>
+
+<script type="module">
+const SUPABASE_URL="https://iqqllfcwdisomsyypeuu.supabase.co";
+const SUPABASE_KEY="sb_publishable_XE9etqdqqg7BmLronBNgTw_1tkHblfk";
+const db=window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY);
+const $=id=>document.getElementById(id);
+let Chess=null,user=null,profile=null,gameId=null,game=null,gameRow=null,myColor=null,opponent=null,gameChannel=null,queueTimer=null,queueBusy=false,moveBusy=false,selected=null,legal=[],lastToast=0;
+const symbols={wk:"♔",wq:"♕",wr:"♖",wb:"♗",wn:"♘",wp:"♙",bk:"♚",bq:"♛",br:"♜",bb:"♝",bn:"♞",bp:"♟"};
+function toast(message){$("toast").textContent=message;$("toast").classList.add("show");clearTimeout(lastToast);lastToast=setTimeout(()=>$("toast").classList.remove("show"),3000)}
+function setStatus(message){$("queueStatus").textContent=message}
+function setQueueCount(n){$("waitingCount").textContent=String(n??0)}
+function friendlyError(error){const m=String(error?.message||error||"");if(/invalid login/i.test(m))return "Adresse e-mail ou mot de passe incorrect.";if(/not confirmed/i.test(m))return "Confirme d’abord ton adresse e-mail.";if(/authentication_required/i.test(m))return "Reconnecte-toi pour continuer.";return m||"Une erreur est survenue."}
+async function checkApproval(uid){
+ const {data,error}=await db.from("rchat3_access").select("status").eq("user_id",uid).maybeSingle();
+ if(error)throw new Error("Vérification du compte impossible : "+error.message);
+ if(!data||data.status!=="approved")throw new Error(data?.status==="rejected"?"L’accès à Rchat n’a pas été accepté.":"Ton compte est encore en attente de validation.");
+ const {data:ban,error:banError}=await db.from("rchat3_bans").select("reason,expires_at").eq("user_id",uid).gt("expires_at",new Date().toISOString()).maybeSingle();
+ if(banError)throw new Error("Impossible de vérifier l’état du compte.");
+ if(ban)throw new Error("Ton compte est temporairement suspendu.");
+}
+async function enter(u){
+ user=u;
+ await checkApproval(user.id);
+ const {data,error}=await db.from("rchat3_profiles").select("id,username,avatar_url").eq("id",user.id).maybeSingle();
+ if(error)throw error;
+ profile=data||{username:user.user_metadata?.username||"Membre"};
+ $("authGate").style.display="none";
+ $("queueButton").disabled=false;$("queueButton").textContent="♞ Rejoindre la file d’attente";
+ $("queueTitle").textContent="Trouve ton adversaire.";
+ $("queueDescription").textContent="Rejoins la file. Dès qu’un deuxième joueur arrive, votre partie démarre automatiquement.";
+ $("queueCard").style.display="flex";
+ $("selfName").textContent=profile.username||"Toi";$("selfAvatar").textContent=(profile.username||"R").slice(0,1).toUpperCase();
+ const active=await findActiveGame();
+ if(active){await openGame(active.id);return}
+ await refreshQueueStatus();
+}
+async function findActiveGame(){
+ const {data,error}=await db.from("rchat_chess_games").select("id").eq("status","active").or("white_player.eq."+user.id+",black_player.eq."+user.id).order("created_at",{ascending:false}).limit(1).maybeSingle();
+ if(error){console.warn(error);return null}return data;
+}
+async function login(){
+ $("authError").textContent="";
+ const email=$("email").value.trim(),password=$("password").value;
+ if(!email||!password){$("authError").textContent="Renseigne ton adresse e-mail et ton mot de passe.";return}
+ $("loginButton").disabled=true;
+ try{const {data,error}=await db.auth.signInWithPassword({email,password});if(error)throw error;await enter(data.user)}
+ catch(e){await db.auth.signOut();$("authError").textContent=friendlyError(e)}
+ finally{$("loginButton").disabled=false}
+}
+$("loginButton").addEventListener("click",login);
+$("password").addEventListener("keydown",e=>{if(e.key==="Enter")login()});
+
+async function refreshQueueStatus(){
+ if(!user||gameId||queueBusy)return;
+ const {data,error}=await db.rpc("rchat_chess_queue_status");
+ if(error){setStatus("File d’attente indisponible : "+friendlyError(error));return}
+ setQueueCount(data?.waiting_count||0);
+ if(data?.matched&&data.game_id){
+  await db.rpc("rchat_chess_leave_queue");
+  stopQueuePolling();
+  await openGame(data.game_id);
+ }else if(data?.queued){
+  $("queueButton").textContent="Annuler la recherche";
+  $("queueTitle").textContent="Recherche d’un adversaire…";
+  $("queueDescription").textContent="Tu es dans la file. La partie démarrera automatiquement dès qu’un autre joueur sera prêt.";
+  setStatus("En attente d’un deuxième joueur…");
+ }else{
+  $("queueButton").textContent="♞ Rejoindre la file d’attente";
+  $("queueTitle").textContent="Trouve ton adversaire.";
+  $("queueDescription").textContent="Rejoins la file. Dès qu’un deuxième joueur arrive, votre partie démarre automatiquement.";
+ }
+}
+function startQueuePolling(){stopQueuePolling();queueTimer=setInterval(refreshQueueStatus,3500)}
+function stopQueuePolling(){if(queueTimer){clearInterval(queueTimer);queueTimer=null}}
+async function joinQueue(){
+ if(!user||queueBusy)return;queueBusy=true;$("queueButton").disabled=true;
+ try{
+  const {data,error}=await db.rpc("rchat_chess_join_queue");if(error)throw error;
+  if(data?.status==="matched"&&data.game_id){stopQueuePolling();await db.rpc("rchat_chess_leave_queue");await openGame(data.game_id)}
+  else{$("queueButton").textContent="Annuler la recherche";$("queueTitle").textContent="Recherche d’un adversaire…";$("queueDescription").textContent="Tu es dans la file. La partie démarrera automatiquement dès qu’un autre joueur sera prêt.";setStatus("En attente d’un deuxième joueur…");setQueueCount(data?.waiting_count||1);startQueuePolling()}
+ }catch(e){setStatus(friendlyError(e))}
+ finally{queueBusy=false;$("queueButton").disabled=false}
+}
+async function leaveQueue(){
+ stopQueuePolling();const {error}=await db.rpc("rchat_chess_leave_queue");
+ if(error)setStatus(friendlyError(error));else{setStatus("Tu as quitté la file d’attente.");$("queueButton").textContent="♞ Rejoindre la file d’attente";$("queueTitle").textContent="Trouve ton adversaire."; $("queueDescription").textContent="Rejoins la file. Dès qu’un deuxième joueur arrive, votre partie démarre automatiquement."}
+}
+$("queueButton").addEventListener("click",async()=>{
+ if(!user)return;
+ if(queueTimer){await leaveQueue();return}
+ const {data}=await db.rpc("rchat_chess_queue_status");
+ if(data?.queued){await leaveQueue();return}
+ await joinQueue();
+});
+
+async function openGame(id){
+ gameId=id;$("gameArea").style.display="grid";$("infoGrid").style.display="none";$("queueCard").style.display="none";stopQueuePolling();
+ await loadGame();
+ if(gameChannel)await db.removeChannel(gameChannel);
+ gameChannel=db.channel("rchat-chess-game-"+id)
+  .on("postgres_changes",{event:"UPDATE",schema:"public",table:"rchat_chess_games",filter:"id=eq."+id},()=>loadGame())
+  .subscribe();
+}
+async function loadGame(){
+ if(!gameId)return;
+ const {data,error}=await db.from("rchat_chess_games").select("*").eq("id",gameId).maybeSingle();
+ if(error||!data){toast("Impossible de charger la partie.");return}
+ gameRow=data;myColor=data.white_player===user.id?"w":"b";game=new Chess(data.fen);selected=null;legal=[];
+ const opponentId=myColor==="w"?data.black_player:data.white_player;
+ const {data:opp}=await db.from("rchat3_profiles").select("id,username,avatar_url").eq("id",opponentId).maybeSingle();
+ opponent=opp||{username:"Adversaire"};
+ $("opponentName").textContent=opponent.username||"Adversaire";
+ $("opponentAvatar").textContent=(opponent.username||"?").slice(0,1).toUpperCase();
+ if(opponent.avatar_url){$("opponentAvatar").style.backgroundImage='url("'+opponent.avatar_url.replace(/["\\]/g,"")+'")';$("opponentAvatar").style.backgroundSize="cover";$("opponentAvatar").textContent=""}
+ $("selfLabel").textContent=myColor==="w"?"Blancs":"Noirs";
+ $("opponentLabel").textContent=myColor==="w"?"Noirs":"Blancs";
+ $("boardOrientation").textContent="Tu joues avec les "+(myColor==="w"?"blancs":"noirs");
+ $("gameSub").textContent="Partie #"+gameId.slice(0,8).toUpperCase();
+ $("livePill").textContent=data.status==="active"?"EN DIRECT":"PARTIE TERMINÉE";
+ renderBoard();renderMoves();updateTurn();
+ $("newGame").hidden=data.status!=="finished";
+ $("queueCard").style.display=data.status==="finished"?"flex":"none";
+ if(data.status==="finished"){
+  $("queueTitle").textContent=data.winner_id===user.id?"Victoire !":"Partie terminée";
+  $("queueDescription").textContent=data.result==="1/2-1/2"?"Match nul. Une revanche ?":data.winner_id===user.id?"Bien joué, tu as gagné. Une revanche ?":"Ton adversaire a remporté la partie. Retente ta chance ?";
+  $("queueButton").textContent="Rejouer · trouver un adversaire";
+  $("queueButton").disabled=false;
+  $("newGame").hidden=false;
+ }
+}
+function squareName(row,col){return "abcdefgh"[col]+(8-row)}
+function renderBoard(){
+ const board=$("board");board.replaceChildren();
+ const rows=game.board();const last=gameRow.last_move||{};
+ const files=myColor==="w"?[0,1,2,3,4,5,6,7]:[7,6,5,4,3,2,1,0];
+ const ranks=myColor==="w"?[0,1,2,3,4,5,6,7]:[7,6,5,4,3,2,1,0];
+ let checkSquare=null;
+ if(game.isCheck()){
+  for(let r=0;r<8;r++)for(let c=0;c<8;c++){const p=rows[r][c];if(p&&p.type==="k"&&p.color===game.turn())checkSquare=squareName(r,c)}
+ }
+ ranks.forEach(r=>files.forEach(c=>{
+  const sq=squareName(r,c),piece=rows[r][c],btn=document.createElement("button");
+  btn.type="button";btn.className="square "+((r+c)%2===0?"light":"dark");btn.dataset.square=sq;btn.setAttribute("role","gridcell");
+  if(selected===sq)btn.classList.add("selected");
+  if(last.from===sq||last.to===sq)btn.classList.add("last");
+  if(checkSquare===sq)btn.classList.add("check");
+  const target=legal.find(m=>m.to===sq);
+  if(target)btn.classList.add(piece?"capture":"legal");
+  if(piece){const span=document.createElement("span");span.className="piece "+(piece.color==="w"?"white":"black");span.textContent=symbols[piece.color+piece.type];btn.append(span)}
+  if((myColor==="w"&&r===7)||(myColor==="b"&&r===0)){const coord=document.createElement("span");coord.className="coord";coord.textContent=sq[0];btn.append(coord)}
+  btn.setAttribute("aria-label",sq+(piece?" "+piece.color+" "+piece.type:" case vide"));
+  btn.addEventListener("click",()=>clickSquare(sq));board.append(btn);
+ }));
+}
+function renderMoves(){
+ const box=$("movesList");box.replaceChildren();
+ const history=game.history();
+ if(!history.length){box.innerHTML='<div class="empty-moves">Aucun coup joué pour le moment.</div>';return}
+ for(let i=0;i<history.length;i+=2){
+  const n=document.createElement("span");n.textContent=String(i/2+1)+".";
+  const w=document.createElement("span");w.textContent=history[i]||"";
+  const b=document.createElement("span");b.textContent=history[i+1]||"";
+  box.append(n,w,b);
+ }
+ box.scrollTop=box.scrollHeight;
+}
+function updateTurn(){
+ const finished=gameRow.status!=="active";
+ $("selfCard").classList.toggle("active",!finished&&gameRow.turn===myColor);
+ $("opponentCard").classList.toggle("active",!finished&&gameRow.turn!==(myColor));
+ if(finished){
+  $("turnText").textContent=gameRow.result==="1/2-1/2"?"Match nul":gameRow.winner_id===user.id?"Victoire !":"Défaite";
+  $("turnDetail").textContent=gameRow.result==="1/2-1/2"?"La partie se termine sur une égalité.":"La partie est terminée.";
+ }else if(gameRow.turn===myColor){
+  $("turnText").textContent=game.isCheck()?"Échec ! À toi":"À toi de jouer";
+  $("turnDetail").textContent="Sélectionne une pièce puis une case éclairée.";
+ }else{
+  $("turnText").textContent=game.isCheck()?"Échec !":"À l’adversaire";
+  $("turnDetail").textContent="Le coup adverse va apparaître automatiquement.";
+ }
+}
+function clickSquare(sq){
+ if(!game||gameRow.status!=="active"||gameRow.turn!==myColor||moveBusy)return;
+ const piece=game.get(sq);
+ if(selected){
+  const move=legal.find(m=>m.to===sq);
+  if(move){
+   if(move.promotion){pendingMove={from:selected,to:sq};$("promotionDialog").showModal();return}
+   submitMove(selected,sq);return;
+  }
+ }
+ if(piece&&piece.color===myColor){selected=sq;legal=game.moves({square:sq,verbose:true});renderBoard();return}
+ selected=null;legal=[];renderBoard();
+}
+let pendingMove=null;
+document.querySelectorAll("[data-promotion]").forEach(b=>b.addEventListener("click",()=>{const p=b.dataset.promotion;$("promotionDialog").close();if(pendingMove)submitMove(pendingMove.from,pendingMove.to,p);pendingMove=null}));
+async function submitMove(from,to,promotion=""){
+ if(moveBusy)return;moveBusy=true;
+ try{
+  const {data,error}=await db.functions.invoke("rchat-chess",{body:{action:"move",game_id:gameId,from,to,promotion}});
+  if(error)throw error;
+  if(data?.error)throw new Error(data.error);
+  await loadGame();
+ }catch(e){const msg=friendlyError(e);toast(msg==="illegal_move"?"Ce déplacement n’est pas autorisé.":msg==="not_your_turn"?"Ce n’est pas ton tour.":msg==="position_changed"?"La partie a été actualisée, réessaie.":msg);await loadGame()}
+ finally{moveBusy=false}
+}
+$("copyGame").addEventListener("click",async()=>{try{await navigator.clipboard.writeText(gameId);toast("Identifiant de partie copié.")}catch{toast(gameId)}});
+$("newGame").addEventListener("click",async()=>{if(gameChannel){await db.removeChannel(gameChannel);gameChannel=null}gameId=null;game=null;gameRow=null;$("gameArea").style.display="none";$("infoGrid").style.display="grid";$("queueCard").style.display="flex";$("queueButton").textContent="♞ Rejoindre la file d’attente";$("queueTitle").textContent="Trouve ton adversaire.";$("queueDescription").textContent="Rejoins la file. Dès qu’un deuxième joueur arrive, votre partie démarre automatiquement."});
+async function boot(){
+ await new Promise(resolve=>{if(window.RchatChessEngine)resolve();else window.addEventListener("rchat-chess-engine-ready",resolve,{once:true})});
+ Chess=window.RchatChessEngine;
+ const {data,error}=await db.auth.getSession();
+ if(error){$("authGate").style.display="block";$("queueCard").style.display="none";$("authError").textContent=friendlyError(error);return}
+ if(data.session?.user){
+  try{await enter(data.session.user)}catch(e){$("authGate").style.display="block";$("queueCard").style.display="none";$("authError").textContent=friendlyError(e);await db.auth.signOut()}
+ }else{$("authGate").style.display="block";$("queueCard").style.display="none";$("queueStatus").textContent="Connecte-toi pour rejoindre la file."}
+}
+boot();
+</script>
+</body>
+</html>
