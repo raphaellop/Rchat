@@ -465,9 +465,45 @@ $("redeemPremium").addEventListener("click",async()=>{
  $("rewardNote").textContent="Récompense activée ! 24 heures de Rchat Premium ont été ajoutées.";
 });
 
+function renderBoardPreview(){
+ const board=$("board");
+ if(!board||game)return;
+ board.replaceChildren();
+ const initial=[
+  "rnbqkbnr",
+  "pppppppp",
+  "........",
+  "........",
+  "........",
+  "........",
+  "PPPPPPPP",
+  "RNBQKBNR"
+ ];
+ const map={K:"♔",Q:"♕",R:"♖",B:"♗",N:"♘",P:"♙",k:"♚",q:"♛",r:"♜",b:"♝",n:"♞",p:"♟"};
+ initial.forEach((line,r)=>[...line].forEach((code,c)=>{
+  const btn=document.createElement("div");
+  btn.className="square "+((r+c)%2===0?"light":"dark");
+  btn.setAttribute("role","gridcell");
+  if(code!=="."){
+   const span=document.createElement("span");
+   span.className="piece "+(code===code.toUpperCase()?"white":"black");
+   span.textContent=map[code];
+   btn.append(span);
+  }
+  board.append(btn);
+ }));
+ $("boardOrientation").textContent="Aperçu de l’échiquier · en attente d’une partie";
+ $("gameSub").textContent="Plateau prêt · rejoins la file pour jouer";
+ $("turnText").textContent="En attente d’un adversaire";
+ $("turnDetail").textContent="Le plateau est affiché. La partie devient interactive dès que deux joueurs sont associés.";
+ $("livePill").textContent="APERÇU";
+}
 async function boot(){
  await new Promise(resolve=>{if(window.RchatChessEngine)resolve();else window.addEventListener("rchat-chess-engine-ready",resolve,{once:true})});
  Chess=window.RchatChessEngine;
+ // Le plateau reste visible même avant l’association avec un adversaire.
+ renderBoardPreview();
+ $("gameArea").style.display="grid";
  const {data,error}=await db.auth.getSession();
  if(error){$("authGate").style.display="block";$("queueCard").style.display="none";$("authError").textContent=friendlyError(error);return}
  if(data.session?.user){
