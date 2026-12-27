@@ -162,6 +162,25 @@ dialog{border-color:#b9ceff55;background:linear-gradient(145deg,#1b2b50,#0c142a)
 @media(max-height:700px) and (min-width:681px){.shell{padding-top:12px}.hero-copy{padding:14px 20px}.hero-copy p{font-size:11px}.hero-tags{margin-top:8px}.queue-card{padding:14px 18px;min-height:140px}.board-wrap{width:min(100%,calc(100svh - 235px),590px)}.game-card{padding:12px}.game-head{margin-bottom:7px}}
 
 
+
+/* FIX PLATEAU : forcer huit rangées strictement identiques */
+#board{
+ display:grid!important;
+ grid-template-columns:repeat(8,minmax(0,1fr))!important;
+ grid-template-rows:repeat(8,minmax(0,1fr))!important;
+ width:100%;
+ aspect-ratio:1/1;
+ height:auto;
+ align-content:stretch;
+}
+#board>.square{
+ width:auto!important;
+ height:auto!important;
+ min-width:0!important;
+ min-height:0!important;
+ aspect-ratio:1/1;
+}
+
 /* RCHAT ÉCHECS — bannière illustrée et cases agrandies */
 .hero-copy{
  min-height:225px;
