@@ -680,7 +680,7 @@ async function authAction(mode){
   console.error("Authentification Rchat :",err);
   $("authError").textContent=err?.message||"Une erreur est survenue pendant l'authentification.";
  }finally{
-  authBusy=false;loginButton.disabled=false;signupButton.disabled=false;
+  authBusy=false;loginButton.disabled=false;signupButton.disabled=false;refreshAgeLockUI();
  }
 }
 $("login").onclick=()=>authAction("login");$("signup").onclick=()=>authAction("signup");
