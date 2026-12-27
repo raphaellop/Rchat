@@ -1,7 +1,7 @@
 (()=> {
 'use strict';
 const KEY='rchat-hub-favorites-v1';
-const read=()=>{try{const v=JSON.parse(localStorage.getItem(KEY)||'[]');return Array.isArray(v)?v:[]}catch{return[]}};
+const read=()=>{try{const v=JSON.parse(localStorage.getItem(KEY)||'[]');return Array.isArray(v)?v.filter(x=>x&&typeof x.name==='string'&&typeof x.href==='string'):[]}catch{return[]}};
 let favorites=read();
 const style=document.createElement('style');
 style.textContent=`
@@ -40,12 +40,12 @@ function decorate(){
   card.dataset.favoriteReady='1';
   const shell=document.createElement('div');shell.className='app-shell'+(card.classList.contains('featured')?' featured-shell':'');
   card.parentNode.insertBefore(shell,card);shell.append(card);
-  const name=card.querySelector('h3')?.textContent.trim();if(!name)return;
+  const name=card.querySelector('h3')?.textContent.trim();const href=card.getAttribute('href');if(!name||!href)return;
   const btn=document.createElement('button');btn.type='button';btn.className='hub-fav-toggle';btn.dataset.favName=name;
   btn.setAttribute('aria-label','Ajouter aux favoris : '+name);btn.title='Ajouter aux favoris';
   btn.addEventListener('click',e=>{
    e.preventDefault();e.stopPropagation();
-   favorites=favorites.includes(name)?favorites.filter(x=>x!==name):[...favorites,name];
+   favorites=favorites.some(x=>x.name===name)?favorites.filter(x=>x.name!==name):[...favorites,{name,href}];
    try{localStorage.setItem(KEY,JSON.stringify(favorites))}catch{}
    updateButtons();renderFavorites();
   });
@@ -55,7 +55,7 @@ function decorate(){
 }
 function updateButtons(){
  groups.querySelectorAll('.hub-fav-toggle').forEach(btn=>{
-  const on=favorites.includes(btn.dataset.favName);btn.textContent=on?'★':'☆';btn.setAttribute('aria-pressed',String(on));
+  const on=favorites.some(x=>x.name===btn.dataset.favName);btn.textContent=on?'★':'☆';btn.setAttribute('aria-pressed',String(on));
   btn.setAttribute('aria-label',(on?'Retirer des favoris : ':'Ajouter aux favoris : ')+btn.dataset.favName);
   btn.title=on?'Retirer des favoris':'Ajouter aux favoris';
  });
