@@ -179,6 +179,7 @@ async function refreshQueueStatus(){
   await openGame(data.game_id);
  }else if(data?.queued){
   $("queueButton").textContent="Annuler la recherche";
+  startQueuePolling();
   $("queueTitle").textContent="Recherche d’un adversaire…";
   $("queueDescription").textContent="Tu es dans la file. La partie démarrera automatiquement dès qu’un autre joueur sera prêt.";
   setStatus("En attente d’un deuxième joueur…");
@@ -223,7 +224,7 @@ async function loadGame(){
  if(!gameId)return;
  const {data,error}=await db.from("rchat_chess_games").select("*").eq("id",gameId).maybeSingle();
  if(error||!data){toast("Impossible de charger la partie.");return}
- gameRow=data;myColor=data.white_player===user.id?"w":"b";game=new Chess(data.fen);selected=null;legal=[];
+ gameRow=data;myColor=data.white_player===user.id?"w":"b";game=new Chess();if(data.pgn){try{game.loadPgn(data.pgn)}catch{game=new Chess(data.fen)}}else game.load(data.fen);selected=null;legal=[];
  const opponentId=myColor==="w"?data.black_player:data.white_player;
  const {data:opp}=await db.from("rchat3_profiles").select("id,username,avatar_url").eq("id",opponentId).maybeSingle();
  opponent=opp||{username:"Adversaire"};
