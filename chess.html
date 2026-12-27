@@ -143,6 +143,7 @@ async function enter(u){
  if(error)throw error;
  profile=data||{username:user.user_metadata?.username||"Membre"};
  $("authGate").style.display="none";
+ $("queueCard").style.display="flex";
  $("queueButton").disabled=false;$("queueButton").textContent="♞ Rejoindre la file d’attente";
  $("queueTitle").textContent="Trouve ton adversaire.";
  $("queueDescription").textContent="Rejoins la file. Dès qu’un deuxième joueur arrive, votre partie démarre automatiquement.";
