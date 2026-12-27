@@ -401,6 +401,28 @@ body>header,body>main,body>footer{position:relative;z-index:1}
 @media(max-width:900px){#groups .app-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important}}
 @media(max-width:560px){#groups .app-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:10px!important}#groups .app-card{min-height:150px!important;padding:14px!important}}
 </style>
+<style id="rchat-hub-ios-render-fix">
+/* Safari/iPadOS: les translations 3D des cartes peuvent rendre leur texte flou ou invisible. */
+#groups{position:relative!important;z-index:5!important;isolation:isolate}
+#groups .app-grid{perspective:none!important;transform:none!important}
+#groups .app-shell{position:relative!important;min-width:0!important;min-height:180px!important;transform:none!important}
+#groups .app-card,#groups .app-shell>.app-card{
+ display:flex!important;position:relative!important;z-index:2!important;
+ width:100%!important;min-height:180px!important;height:auto!important;
+ opacity:1!important;visibility:visible!important;filter:none!important;
+ transform:none!important;transform-style:flat!important;
+ backface-visibility:visible!important;-webkit-backface-visibility:visible!important;
+ color:#f5f7ff!important;background:linear-gradient(150deg,rgba(30,44,92,.96),rgba(10,16,40,.96))!important;
+ -webkit-backdrop-filter:none!important;backdrop-filter:none!important;
+}
+#groups .app-card *{visibility:visible!important;opacity:1!important;filter:none!important;transform:none!important;backface-visibility:visible!important;-webkit-backface-visibility:visible!important}
+#groups .app-card h3,#groups .app-card .app-status{display:block!important;position:relative!important;z-index:4!important;color:#fff!important;font-size:1rem!important}
+#groups .app-card .app-icon{display:grid!important;place-items:center!important;flex:0 0 60px!important;position:relative!important;z-index:3!important}
+#groups .app-card .app-logo{display:block!important;width:100%!important;height:100%!important;max-width:60px!important;max-height:60px!important;object-fit:contain!important}
+#groups .app-card:before,#groups .app-card:after{display:none!important;content:none!important}
+@media(max-width:900px){#groups .app-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important}}
+@media(max-width:560px){#groups .app-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:10px!important}#groups .app-shell{min-height:150px!important}#groups .app-card{min-height:150px!important;padding:14px!important}}
+</style>
 </head>
 <body>
 <div class="scene" aria-hidden="true">
@@ -593,20 +615,20 @@ const ICONS={chat:'M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z
 const svg=(n,s=24)=>`<svg viewBox="0 0 24 24" width="${s}" height="${s}" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${ICONS[n]}"/></svg>`;
 $$('[data-ic]').forEach(e=>{e.innerHTML=svg(e.dataset.ic,e.classList.contains('quick-icon')?20:18)});
 
-const CATS={communaute:['Toutes les applications','12 espaces pour discuter, créer, jouer et personnaliser Rchat']};
+const CATS={communaute:['Communauté','Les espaces pour échanger et suivre la vie de Rchat.'],decouvrir:['Découvrir & participer','Les jeux, activités et outils à explorer.'],espace:['Mon espace','Ton profil, tes options et les outils de gestion.']};
 const APPS=[
 {c:'communaute',n:'Chat',i:'chat',logo:'assets/app-icons/chat.svg',h:'chat.html',a:'#39aaff',o:'Ouvrir le chat',d:'Le salon pour discuter rapidement et rencontrer les membres.'},
 {c:'communaute',n:'CODE CHAT',i:'chat',logo:'assets/app-icons/code-chat.svg',h:'conversations.html',a:'#9b7aff',o:'Ouvrir CODE CHAT',d:'Retrouve tes conversations privées et tes groupes.'},
 {c:'communaute',n:'Communauté',i:'user',logo:'assets/app-icons/communaute.svg',h:'communaute.html',a:'#20c8dc',o:'Découvrir la communauté',d:'Publications, commentaires et réactions.'},
 {c:'communaute',n:'Événements',i:'calendar',logo:'assets/app-icons/evenements.svg',h:'evenements-communautaires.html',a:'#38c9b5',o:'Voir les événements',d:'Découvre les rendez-vous et inscris-toi.'},
-{c:'communaute',n:'Défis',i:'trophy',logo:'assets/app-icons/defis.svg',h:'defis.html',a:'#ffbd58',o:'Participer aux défis',d:'Relève les défis et découvre les activités.'},
-{c:'communaute',n:'Échecs',i:'chess',logo:'assets/app-icons/echecs.svg',h:'chess.html',a:'#6d9cff',o:'Jouer aux échecs',d:'Affronte un membre sur un échiquier synchronisé.'},
-{c:'communaute',n:'Labyrinthe',i:'compass',logo:'assets/app-icons/labyrinthe.svg',h:'labyrinthe.html',a:'#54d9ed',o:'Explorer le labyrinthe',d:'Explore des dédales 3D générés aléatoirement.'},
-{c:'communaute',n:'Labo des billes',i:'spark',logo:'assets/app-icons/labo-billes.svg',h:'#decouvrir',a:'#55d7c0',o:'Bientôt disponible',d:'Le laboratoire de billes sera relié dès que sa page sera présente dans ce dépôt.',disabled:true},
-{c:'communaute',n:'RchatIA',i:'spark',logo:'assets/app-icons/rchatia.svg',h:'ia.html',a:'#a58aff',o:'Ouvrir RchatIA',d:'Accède à l’assistant intelligent de Rchat.'},
-{c:'communaute',n:'Profil',i:'user',logo:'assets/app-icons/profil.svg',h:'profil.html',a:'#5ed9d1',o:'Voir mon profil',d:'Personnalise ta présentation et tes distinctions.'},
-{c:'communaute',n:'Rchat+',i:'star',logo:'assets/app-icons/rchat-plus.svg',h:'premium.html',a:'#ffc75d',o:'Découvrir Rchat+',d:'Retrouve les options et avantages complémentaires.'},
-{c:'communaute',n:'Administration',i:'shield',logo:'assets/app-icons/administration.svg',h:'administrateur.html',a:'#8eaaff',o:'Espace réservé au staff',d:'Gestion et modération — accès selon les autorisations.',staff:true}
+{c:'decouvrir',n:'Défis',i:'trophy',logo:'assets/app-icons/defis.svg',h:'defis.html',a:'#ffbd58',o:'Participer aux défis',d:'Relève les défis et découvre les activités.'},
+{c:'decouvrir',n:'Échecs',i:'chess',logo:'assets/app-icons/echecs.svg',h:'chess.html',a:'#6d9cff',o:'Jouer aux échecs',d:'Affronte un membre sur un échiquier synchronisé.'},
+{c:'decouvrir',n:'Widget Rchat',i:'compass',logo:'rchat-icon.svg',h:'widget.html',a:'#54d9ed',o:'Ouvrir le widget',d:'Retrouve un accès rapide aux espaces Rchat.'},
+{c:'decouvrir',n:'Labo des billes',i:'spark',logo:'assets/app-icons/labo-billes.svg',h:'evenements.html',a:'#55d7c0',o:'Ouvrir le laboratoire',d:'Découvre le laboratoire de billes et ses mécanismes.'},
+{c:'decouvrir',n:'RchatIA',i:'spark',logo:'assets/app-icons/rchatia.svg',h:'ia.html',a:'#a58aff',o:'Ouvrir RchatIA',d:'Accède à l’assistant intelligent de Rchat.'},
+{c:'espace',n:'Profil',i:'user',logo:'assets/app-icons/profil.svg',h:'profil.html',a:'#5ed9d1',o:'Voir mon profil',d:'Personnalise ta présentation et tes distinctions.'},
+{c:'espace',n:'Rchat+',i:'star',logo:'assets/app-icons/rchat-plus.svg',h:'premium.html',a:'#ffc75d',o:'Découvrir Rchat+',d:'Retrouve les options et avantages complémentaires.'},
+{c:'espace',n:'Administration',i:'shield',logo:'assets/app-icons/administration.svg',h:'administrateur.html',a:'#8eaaff',o:'Espace réservé au staff',d:'Gestion et modération — accès selon les autorisations.',staff:true}
 ];
 const RULES=[['Respecte les autres','Tu peux ne pas être d\'accord, mais reste correct.'],['Pas d\'insultes ni de harcèlement','Les attaques répétées et provocations ciblées n\'ont pas leur place ici.'],['Évite le spam','Ne flood pas les salons et ne répète pas inutilement les mêmes messages.'],['Garde des contenus appropriés','Ne publie pas de contenu inapproprié, dangereux ou destiné à nuire.'],['Respecte la vie privée','Ne diffuse pas les informations personnelles ou les images d\'une personne sans son accord.'],['Pas d\'usurpation d\'identité','Ne te fais pas passer pour quelqu\'un d\'autre.'],['Respecte les messages privés','N\'utilise pas les messages privés pour importuner ou harceler un membre.'],['Sois prudent avec les liens','Ne partage pas de lien suspect ou de fichier potentiellement nuisible.'],['Respecte la modération','En cas de problème, signale-le calmement à l\'équipe.'],['Ne contourne pas les sanctions','Ne cherche pas à éviter une mesure de modération ou à perturber volontairement le service.']];
 $('#rules').innerHTML=RULES.map((r,i)=>`<div class="rule"><span class="rule-num">${String(i+1).padStart(2,'0')}</span><span><strong>${r[0]}</strong><span>${r[1]}</span></span></div>`).join('');
