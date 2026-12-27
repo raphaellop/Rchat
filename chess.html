@@ -135,7 +135,7 @@ dialog{width:min(360px,calc(100% - 28px));padding:20px;border:1px solid #a9c6ff5
   <div class="leader-card">
    <span class="section-kicker">ARÈNE RCHAT · CLASSEMENT</span>
    <h2 class="section-title">Le podium des stratèges</h2>
-   <p class="section-copy">Les joueurs sont classés selon tous les points gagnés. Chaque victoire rapporte 10 points, chaque défaite 5.</p>
+   <p class="section-copy">Les joueurs sont classés selon tous les points gagnés. Chaque victoire rapporte 10 points, chaque défaite 5 et un match nul 5 points à chacun.</p>
    <div class="podium" id="podium"><div class="podium-slot second"><div class="podium-medal">🥈</div><div class="podium-name">—</div></div><div class="podium-slot first"><div class="podium-medal">🥇</div><div class="podium-name">—</div></div><div class="podium-slot third"><div class="podium-medal">🥉</div><div class="podium-name">—</div></div></div>
    <div class="leader-list" id="leaderList"><div class="empty-moves">Chargement du classement…</div></div>
   </div>
@@ -179,7 +179,8 @@ async function checkApproval(uid){
 }
 async function enter(u){
  user=u;
- await checkApproval(user.id);\n await loadLeaderboard();
+ await checkApproval(user.id);
+ await loadLeaderboard();
  const {data,error}=await db.from("rchat3_profiles").select("id,username,avatar_url").eq("id",user.id).maybeSingle();
  if(error)throw error;
  profile=data||{username:user.user_metadata?.username||"Membre"};
@@ -278,7 +279,8 @@ async function loadGame(){
  $("boardOrientation").textContent="Tu joues avec les "+(myColor==="w"?"blancs":"noirs");
  $("gameSub").textContent="Partie #"+gameId.slice(0,8).toUpperCase();
  $("livePill").textContent=data.status==="active"?"EN DIRECT":"PARTIE TERMINÉE";
- renderBoard();renderMoves();updateTurn();\n if(data.status==="finished")await loadLeaderboard();
+ renderBoard();renderMoves();updateTurn();
+ if(data.status==="finished")await loadLeaderboard();
  $("newGame").hidden=data.status!=="finished";
  $("queueCard").style.display=data.status==="finished"?"flex":"none";
  if(data.status==="finished"){
