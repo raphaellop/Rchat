@@ -20,7 +20,22 @@ a{color:inherit;text-decoration:none}button,input,textarea,select{font:inherit}b
 .hero{position:relative;overflow:hidden;display:grid;grid-template-columns:1fr auto;align-items:center;gap:24px;padding:clamp(24px,4vw,42px);border:1px solid #b5d4ff30;border-radius:28px;background:linear-gradient(125deg,#273e77b8,#151c43c9 58%,#0e3447a8);box-shadow:var(--shadow),inset 0 1px #ffffff20}
 .hero:after{content:"";position:absolute;width:330px;height:330px;right:-100px;top:-190px;border-radius:50%;background:#83aaff22;filter:blur(5px);pointer-events:none}
 .eyebrow{color:var(--cyan);font-size:10px;font-weight:900;letter-spacing:2.3px;text-transform:uppercase}.hero h1{font:800 clamp(30px,5vw,48px)/1.08 Manrope,sans-serif;letter-spacing:-2px;margin:9px 0}.hero p{max-width:650px;color:#c0cde5;margin:0}.hero-tag{padding:10px 14px;border:1px solid #9bcaff40;border-radius:99px;background:#83baff14;color:#dceeff;font-size:11px;font-weight:900;white-space:nowrap}
-.layout{display:grid;grid-template-columns: minmax(0,1.25fr) minmax(290px,.75fr);gap:17px;margin-top:17px;align-items:start}.layout.public-profile{grid-template-columns:minmax(0,1fr);max-width:900px}.layout.public-profile #accountPanel,.layout.public-profile #securityPanel{display:none!important}.layout.public-profile #identityPanel{border-color:#8fcaff45}.layout.public-profile .identity{margin-bottom:20px}
+.layout{display:grid;grid-template-columns: minmax(0,1.25fr) minmax(290px,.75fr);gap:17px;margin-top:17px;align-items:start}.layout.public-profile{grid-template-columns:minmax(0,1fr);max-width:900px}.layout.public-profile #accountPanel,.layout.public-profile #securityPanel{display:none!important}.layout.public-profile #identityPanel{border-color:#8fcaff45}.layout.public-profile 
+/* Points Rchat — compteur de progression échecs */
+.chess-points-card{position:relative;isolation:isolate;display:flex;align-items:center;gap:15px;min-width:0;margin:0 0 20px;padding:13px 17px;border:1px solid #78caff40;border-radius:18px;background:linear-gradient(110deg,#10264bdc,#1b1745d9 62%,#102d48dc);box-shadow:0 12px 32px #0003,inset 0 1px #ffffff18;overflow:hidden}
+.chess-points-card:after{content:"";position:absolute;z-index:-1;width:150px;height:150px;right:-55px;top:-85px;border-radius:50%;background:#7a82ff30;filter:blur(16px)}
+.chess-points-art{width:76px;height:76px;flex:none;object-fit:contain;filter:drop-shadow(0 5px 13px #52bfff55);animation:points-float 4s ease-in-out infinite}
+.chess-points-copy{min-width:0;flex:1}
+.chess-points-kicker{display:block;color:#a8dcff;font-size:9px;font-weight:900;letter-spacing:1.8px;text-transform:uppercase}
+.chess-points-number{display:block;margin:1px 0;color:#fff;font:900 clamp(23px,4vw,30px)/1.15 Manrope,sans-serif;letter-spacing:-1px;text-shadow:0 0 22px #75caff55}
+.chess-points-meta{color:#b6c8e8;font-size:10px;line-height:1.45}
+.chess-points-total{margin-left:auto;flex:none;padding:7px 10px;border:1px solid #8d8aff40;border-radius:11px;background:#8c78ff16;color:#d9d4ff;font-size:10px;font-weight:800;text-align:center}
+.chess-points-total strong{display:block;color:#fff;font-size:14px}
+@keyframes points-float{0%,100%{transform:translateY(0) rotate(-2deg)}50%{transform:translateY(-4px) rotate(2deg)}}
+@media(max-width:480px){.chess-points-card{gap:10px;padding:11px}.chess-points-art{width:60px;height:60px}.chess-points-total{padding:6px 7px}}
+@media(prefers-reduced-motion:reduce){.chess-points-art{animation:none}}
+
+.identity{margin-bottom:20px}
 .stack{display:grid;gap:17px}.panel{min-width:0;padding:22px;border:1px solid var(--line);border-radius:22px;background:linear-gradient(145deg,#17294bc9,#09152dcf);backdrop-filter:blur(22px);box-shadow:0 18px 55px #0003,inset 0 1px #ffffff0c}
 .panel-head{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;margin-bottom:15px}.panel h2{font:800 19px Manrope,sans-serif;letter-spacing:-.6px;margin:0 0 5px}.sub{color:var(--muted);font-size:12px;margin:0;line-height:1.6}
 .cover{height:130px;border:1px solid #ffffff20;border-radius:17px;background:linear-gradient(120deg,#304b86,#20305e 55%,#176076);background-position:center;background-size:cover;position:relative;overflow:hidden}
@@ -56,6 +71,17 @@ footer{width:min(1180px,calc(100% - 32px));margin:0 auto 30px;color:#8092b2;font
     <div class="panel-head"><div><h2 id="identityHeading">Mon identité</h2><p class="sub" id="identityDescription">Les informations qui représentent ton compte dans Rchat.</p></div><span class="status-pill" id="profileState">● Profil chargé</span></div>
     <div class="cover" id="coverPreview"></div>
     <div class="identity"><div class="avatar" id="avatarPreview">R</div><div class="identity-text"><strong id="previewName">Membre Rchat</strong><small id="previewHandle">Ton espace personnel</small></div></div>
+
+    <div class="chess-points-card" id="chessPointsCard" aria-label="Points Rchat gagnés aux échecs">
+     <img class="chess-points-art" src="https://pixdrop.s3.eu-north-1.amazonaws.com/uploads/2026/12/27/Coffre-cubique-royal-aux-ne-ons-dc9e92eb-e1d5-4caa-99a7-f1316836107c.png" alt="Coffre cubique royal des points Rchat">
+     <div class="chess-points-copy">
+      <span class="chess-points-kicker">Points Rchat · Échecs</span>
+      <strong class="chess-points-number" id="chessPointsBalance">0 point</strong>
+      <div class="chess-points-meta">Solde disponible · 500 points = 1 jour de Rchat Premium</div>
+     </div>
+     <div class="chess-points-total"><strong id="chessPointsTotal">0</strong>Total gagné</div>
+    </div>
+
     <div class="fields">
      <div class="field"><label for="username">Pseudo</label><input id="username" maxlength="24" autocomplete="nickname" placeholder="Ton pseudo"></div>
      <div class="field"><label for="statusText">Statut personnel</label><input id="statusText" maxlength="70" placeholder="Disponible, en création…"></div>
@@ -164,6 +190,18 @@ async function fillForm(p){
  $("activityPublic").checked=p.activity_public!==false;$("badgesPublic").checked=p.badges_public!==false;
  $("profileTheme").value=p.profile_theme||"ocean";currentColor=p.name_color||"#d9baff";refreshPreview();
 }
+
+async function loadChessPoints(targetId){
+ const balance=$("chessPointsBalance"),total=$("chessPointsTotal");
+ balance.textContent="…";total.textContent="…";
+ const {data,error}=await db.from("rchat_chess_scores").select("points_balance,points_total").eq("user_id",targetId).maybeSingle();
+ if(error){balance.textContent="Indisponible";total.textContent="—";return}
+ const available=Math.max(0,Number(data?.points_balance||0));
+ const earned=Math.max(0,Number(data?.points_total||0));
+ balance.textContent=available.toLocaleString("fr-FR")+" "+(available>1?"points":"point");
+ total.textContent=earned.toLocaleString("fr-FR");
+}
+
 async function loadProfileCommunity(targetId,p){
  const badgesBox=$("profileBadges"),activityBox=$("profileActivity");badgesBox.replaceChildren();activityBox.replaceChildren();
  if(p.badges_public===false){badgesBox.append(safeText("div","Ce membre a choisi de masquer ses distinctions.","empty-social"));}
@@ -287,7 +325,7 @@ async function start(){
  if(profileTargetId!==user.id){
   const {data:p,error:profileError}=await db.from("rchat3_profiles").select("id,username,bio,status_text,avatar_url,banner_url,avatar_path,banner_path,profile_theme,name_color,activity_public,badges_public").eq("id",profileTargetId).maybeSingle();
   if(profileError||!p){$("profileApp").style.display="none";$("heroStatus").textContent="Profil indisponible";toast(profileError?"Impossible de charger ce profil : "+profileError.message:"Ce profil n'existe pas ou n'est pas accessible.");return}
-  await fillForm(p);activatePublicProfile(p);await loadProfileCommunity(profileTargetId,p);await loadBadgeAdminTools(profileTargetId);await loadPublicPlus(profileTargetId);return;
+  await fillForm(p);activatePublicProfile(p);await loadChessPoints(profileTargetId);await loadProfileCommunity(profileTargetId,p);await loadBadgeAdminTools(profileTargetId);await loadPublicPlus(profileTargetId);return;
  }
  $("heroStatus").textContent="● COMPTE CONNECTÉ";
  $("accountEmail").textContent=user.email||"Non disponible";$("accountId").textContent=user.id;
@@ -295,7 +333,7 @@ async function start(){
  const {data:p,error:profileError}=await db.from("rchat3_profiles").select("*").eq("id",user.id).maybeSingle();
  if(profileError){$("profileNotice").className="notice error";$("profileNotice").textContent="Impossible de lire ton profil : "+profileError.message+" — vérifie que la migration SQL fournie a été exécutée.";return}
  if(!p){$("profileNotice").className="notice warn";$("profileNotice").textContent="Aucun profil Rchat n'a été trouvé pour ce compte. Connecte-toi d'abord depuis le chat pour initialiser ton profil.";return}
- await fillForm(p);await loadProfileCommunity(user.id,p);await loadPlus();
+ await fillForm(p);await loadChessPoints(user.id);await loadProfileCommunity(user.id,p);await loadPlus();
 }
 ["username","bio","statusText","avatarUrl","bannerUrl","profileTheme"].forEach(id=>$(id).addEventListener("input",refreshPreview));
 $("avatarFile").addEventListener("change",e=>uploadProfileImage("avatar",e.target.files?.[0]));
