@@ -180,7 +180,7 @@ async function loadModerationTerms(){
 }
 $("addModerationTerm").addEventListener("click",async()=>{
  const raw=$("moderationTerm").value.trim();
- const normalized=raw.normalize("NFD").replace(/[\\u0300-\\u036f]/g,"").toLowerCase().replace(/[^a-z0-9]/g,"").replace(/0/g,"o").replace(/1/g,"i").replace(/3/g,"e").replace(/4/g,"a").replace(/5/g,"s").replace(/7/g,"t");
+ const normalized=raw.normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase().replace(/[^a-z0-9]/g,"").replace(/0/g,"o").replace(/1/g,"i").replace(/3/g,"e").replace(/4/g,"a").replace(/5/g,"s").replace(/7/g,"t");
  if(normalized.length<5){toast("Ajoute une expression ciblée d'au moins 5 caractères.");return}
  const {error}=await db.from("rchat3_moderation_terms").insert({normalized_term:normalized,category:$("moderationCategory").value,action:"block",active:true});
  if(error){toast(error.code==="23505"?"Cette règle existe déjà.":"Ajout impossible : "+error.message);return}
