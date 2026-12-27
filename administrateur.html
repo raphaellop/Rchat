@@ -59,6 +59,7 @@ main{min-width:0}.welcome{position:relative;overflow:hidden;padding:27px 29px;bo
       <button data-page="premium"><span class="nav-icon">◇</span><span class="nav-text">Rchat+</span></button>
       <button data-page="tools"><span class="nav-icon">⚙</span><span class="nav-text">Outils locaux</span></button>
       <button data-page="security"><span class="nav-icon">🛡</span><span class="nav-text">Sécurité & filtre</span></button>
+      <button data-page="emails"><span class="nav-icon">✉</span><span class="nav-text">Adresses e-mail</span></button>
     </nav>
     <div class="side-foot">Les outils locaux fonctionnent dans ton navigateur. Les permissions, les données partagées et les actions sensibles restent gérées par la base sécurisée.</div>
   </aside>
@@ -147,6 +148,13 @@ main{min-width:0}.welcome{position:relative;overflow:hidden;padding:27px 29px;bo
       </section>
       <section class="panel"><div class="panel-head"><div><h2>Expressions surveillées</h2><p class="sub">Liste privée, visible uniquement dans l'administration.</p></div></div><div id="moderationTermsList"><div class="empty">Chargement…</div></div></section>
     </section>
+    <section class="page" id="page-emails">
+      <section class="panel"><div class="panel-head"><div><h2>Adresses e-mail des comptes</h2><p class="sub">Vue réservée aux administrateurs. Seule l'adresse e-mail est affichée ici ; aucun mot de passe n'est accessible.</p></div><span class="pill admin">ADMIN UNIQUEMENT</span></div>
+        <div class="notice warn">Ces informations sont confidentielles. Utilise-les uniquement pour la gestion des comptes, la sécurité et les demandes légitimes liées au service. Ne les copie pas dans les annonces ou les espaces publics.</div>
+        <div class="tool-actions" style="margin:14px 0"><button class="btn secondary" id="refreshEmails">Actualiser</button><span class="muted" id="emailCount">—</span></div>
+        <div id="emailList"><div class="empty">Les adresses seront chargées à l'ouverture de cette section.</div></div>
+      </section>
+    </section>
   </main>
 </div>
 </div>
@@ -170,7 +178,21 @@ function setConnection(ok,label){$("connectionDot").classList.toggle("online",ok
 function showGate(message,login=false){$("gate").classList.remove("hidden");$("dashboard").classList.add("hidden");$("loginPanel").classList.add("hidden");$("gateText").textContent=message;$("gateLogin").classList.toggle("hidden",!login)}
 function showLogin(){ $("gate").classList.add("hidden");$("dashboard").classList.add("hidden");$("loginPanel").classList.remove("hidden")}
 function showDashboard(){ $("gate").classList.add("hidden");$("loginPanel").classList.add("hidden");$("dashboard").classList.remove("hidden")}
-function navigate(page){document.querySelectorAll(".nav button").forEach(b=>b.classList.toggle("active",b.dataset.page===page));document.querySelectorAll(".page").forEach(p=>p.classList.toggle("active",p.id==="page-"+page));if(page==="members")renderMembers();if(page==="premium")loadPlusAdmin();if(page==="security")loadModerationTerms()}
+function navigate(page){document.querySelectorAll(".nav button").forEach(b=>b.classList.toggle("active",b.dataset.page===page));document.querySelectorAll(".page").forEach(p=>p.classList.toggle("active",p.id==="page-"+page));if(page==="members")renderMembers();if(page==="premium")loadPlusAdmin();if(page==="security")loadModerationTerms();if(page==="emails")loadAccountEmails()}
+async function loadAccountEmails(){
+ const box=$("emailList");box.innerHTML='<div class="empty">Chargement…</div>';
+ const {data,error,count}=await db.from("rchat3_access").select("email",{count:"exact"}).not("email","is",null).order("created_at",{ascending:false}).limit(1000);
+ if(error){box.innerHTML='<div class="notice warn">Accès refusé ou lecture impossible : '+esc(error.message)+'</div>';$("emailCount").textContent="";return}
+ const emails=(data||[]).map(x=>String(x.email||"").trim()).filter(Boolean);
+ $("emailCount").textContent=(count??emails.length)+" adresse(s) disponibles";
+ box.innerHTML=emails.length?'<div class="email-list">'+emails.map(email=>'<div class="admin-row"><span><strong>'+esc(email)+'</strong></span><button class="btn mini secondary" data-copy-email="'+esc(email)+'">Copier</button></div>').join('')+'</div>':'<div class="empty">Aucune adresse disponible.</div>';
+}
+$("refreshEmails").addEventListener("click",loadAccountEmails);
+$("emailList").addEventListener("click",async e=>{
+ const b=e.target.closest("[data-copy-email]");if(!b)return;
+ try{await navigator.clipboard.writeText(b.dataset.copyEmail);toast("Adresse copiée.");}
+ catch{toast("Copie indisponible sur ce navigateur.");}
+});
 async function loadModerationTerms(){
  const box=$("moderationTermsList");box.innerHTML='<div class="empty">Chargement des règles…</div>';
  const {data,error}=await db.from("rchat3_moderation_terms").select("id,normalized_term,category,action,active,created_at").order("created_at",{ascending:false}).limit(300);
