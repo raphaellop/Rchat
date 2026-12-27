@@ -43,7 +43,7 @@ h1{margin:17px 0 13px;font:800 clamp(30px,5vw,58px)/1.08 var(--display);letter-s
 @keyframes piece-arrive{from{opacity:.3;transform:translateY(-12px) scale(.72)}to{opacity:1;transform:translateY(0) scale(1)}}
 .coord{position:absolute;z-index:3;left:4px;top:2px;font:800 9px var(--body);opacity:.62;pointer-events:none}.light .coord{color:#334a72}.dark .coord{color:#d8e6ff}
 .board-foot{display:flex;justify-content:space-between;gap:10px;margin-top:12px;color:#90a7cc;font-size:10px}
-.side-stack{display:flex;flex-direction:column;gap:14px}.player-card{display:flex;align-items:center;gap:12px;padding:14px;border:1px solid var(--line);border-radius:17px;background:#ffffff08}.avatar{width:40px;height:40px;flex:none;display:grid;place-items:center;border-radius:13px;background:linear-gradient(140deg,#9ab6ff,#7beaff);color:#061229;font:800 15px var(--display);overflow:hidden}.player-card.active{border-color:#7beaff88;background:linear-gradient(120deg,#7beaff16,#8daaff0c);box-shadow:0 0 25px #7beaff0d}.player-info{min-width:0;flex:1}.player-name{font-weight:900;overflow-wrap:anywhere}.player-label{color:var(--muted);font-size:10px}.turn-card{padding:16px;border:1px solid #7beaff35;border-radius:17px;background:linear-gradient(140deg,#163d5a77,#171c4d77)}.turn-label{color:#8deaff;font-size:9px;font-weight:900;letter-spacing:.14em}.turn-text{font:800 17px var(--display);margin-top:5px}.turn-detail{color:var(--muted);font-size:11px;margin-top:5px}.move-list{max-height:210px;overflow:auto;padding:12px;border:1px solid var(--line);border-radius:16px;background:#03091955}.move-list h3{margin:0 0 9px;font:800 11px var(--display);color:#b9cbf3}.moves{display:grid;grid-template-columns:32px 1fr 1fr;gap:5px 8px;font-size:11px}.moves span:nth-child(3n+1){color:#8198c3}.moves span:nth-child(3n+2),.moves span:nth-child(3n){color:#e3ecff}.empty-moves{color:#8499bb;font-size:11px}
+.side-stack{display:flex;flex-direction:column;gap:14px}.player-card{display:flex;align-items:center;gap:12px;padding:14px;border:1px solid var(--line);border-radius:17px;background:#ffffff08}.avatar{width:40px;height:40px;flex:none;display:grid;place-items:center;border-radius:13px;background:linear-gradient(140deg,#9ab6ff,#7beaff);color:#061229;font:800 15px var(--display);overflow:hidden}.avatar img{display:block;width:100%;height:100%;object-fit:cover}.player-card.active{border-color:#7beaff88;background:linear-gradient(120deg,#7beaff16,#8daaff0c);box-shadow:0 0 25px #7beaff0d}.player-info{min-width:0;flex:1}.player-name{font-weight:900;overflow-wrap:anywhere}.player-label{color:var(--muted);font-size:10px}.turn-card{padding:16px;border:1px solid #7beaff35;border-radius:17px;background:linear-gradient(140deg,#163d5a77,#171c4d77)}.turn-label{color:#8deaff;font-size:9px;font-weight:900;letter-spacing:.14em}.turn-text{font:800 17px var(--display);margin-top:5px}.turn-detail{color:var(--muted);font-size:11px;margin-top:5px}.move-list{max-height:210px;overflow:auto;padding:12px;border:1px solid var(--line);border-radius:16px;background:#03091955}.move-list h3{margin:0 0 9px;font:800 11px var(--display);color:#b9cbf3}.moves{display:grid;grid-template-columns:32px 1fr 1fr;gap:5px 8px;font-size:11px}.moves span:nth-child(3n+1){color:#8198c3}.moves span:nth-child(3n+2),.moves span:nth-child(3n){color:#e3ecff}.empty-moves{color:#8499bb;font-size:11px}
 .secondary.danger{border-color:#ff658766;color:#ff9caf;background:#4b102a55}.secondary.danger:hover{background:#751b3d88;box-shadow:0 0 18px #ff3d7844}.side-actions{display:grid;grid-template-columns:1fr 1fr;gap:8px}.side-actions button{width:100%;font-size:11px;padding:10px 8px}
 .info-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:13px;margin-top:22px}.info-card{padding:17px;border-radius:18px}.info-card strong{display:block;font:800 11px var(--display);margin-bottom:5px;color:#c7d7ff}.info-card span{color:var(--muted);font-size:11px}
 #toast{position:fixed;left:50%;bottom:22px;z-index:50;transform:translate(-50%,20px);opacity:0;pointer-events:none;padding:12px 17px;border:1px solid var(--line);border-radius:14px;background:#101d3c;color:#f5f8ff;box-shadow:0 14px 35px #0008;font-size:12px;font-weight:800;transition:opacity .2s,transform .2s;max-width:calc(100% - 28px);text-align:center}#toast.show{opacity:1;transform:translate(-50%,0)}
@@ -105,7 +105,7 @@ dialog{width:min(360px,calc(100% - 28px));padding:20px;border:1px solid #a9c6ff5
 body{background:radial-gradient(ellipse at 50% -18%,#324f9c55,transparent 48%),radial-gradient(ellipse at 100% 55%,#5b36a522,transparent 34%),linear-gradient(155deg,#090e20,#070b17 58%,#0b1021)}
 body:before{opacity:.38;background-size:58px 58px}
 .topbar{height:68px;padding-inline:clamp(18px,5vw,72px);background:#070b19d9;border-bottom-color:#b4c8ff18;box-shadow:0 12px 35px #02061740}
-.brand{font-size:16px;letter-spacing:-.055em}.brand-mark{width:39px;height:39px;border-radius:13px;background:linear-gradient(145deg,#d9e4ff,#8caaff 55%,#7ce8f1);box-shadow:0 5px 24px #7299ff55,inset 0 1px #fff}
+.brand{font-size:16px;letter-spacing:-.055em}.brand-mark{width:42px;height:42px;flex:none;border-radius:14px;overflow:hidden;background:linear-gradient(145deg,#d9e4ff,#8caaff 55%,#7ce8f1);box-shadow:0 5px 24px #7299ff55,inset 0 1px #fff}.brand-mark img{display:block;width:100%;height:100%;object-fit:cover}
 .nav a{font-size:12px;border:1px solid transparent}.nav a.active{background:#9db7ff12;border-color:#a9c5ff20;color:#dce7ff}
 .shell{width:min(1480px,calc(100% - 48px));padding:24px 0 54px}
 .hero{grid-template-columns:minmax(0,1.15fr) minmax(320px,.85fr);gap:16px;margin-bottom:16px}
@@ -317,7 +317,7 @@ dialog{border-color:#b9ceff55;background:linear-gradient(145deg,#1b2b50,#0c142a)
 </head>
 <body>
 <header class="topbar">
- <a class="brand" href="index.html"><span class="brand-mark">R</span><span>Rchat <span style="color:#8beaff">Échecs</span></span></a>
+ <a class="brand" href="index.html" aria-label="Rchat — Accueil"><span class="brand-mark"><img src="./rchat-icon-192.png" alt="Logo Rchat" width="42" height="42" decoding="async"></span><span>Rchat <span style="color:#8beaff">Échecs</span></span></a>
  <nav class="nav" aria-label="Navigation"><a href="index.html">Accueil</a><a href="chat.html">Discussions</a><a class="active" href="chess.html">Échecs</a></nav>
 </header>
 <main class="shell">
@@ -406,6 +406,7 @@ const symbols={wk:"♔",wq:"♕",wr:"♖",wb:"♗",wn:"♘",wp:"♙",bk:"♚",bq
 function toast(message){$("toast").textContent=message;$("toast").classList.add("show");clearTimeout(lastToast);lastToast=setTimeout(()=>$("toast").classList.remove("show"),3000)}
 function setStatus(message){$("queueStatus").textContent=message}
 function setQueueCount(n){$("waitingCount").textContent=String(n??0)}
+function setAvatar(id,url,fallback){const box=$(id);box.replaceChildren();box.textContent=fallback||"?";if(!url)return;try{const parsed=new URL(url,location.href);if(!["https:","http:"].includes(parsed.protocol))return;const img=document.createElement("img");img.src=parsed.href;img.alt="";img.loading="lazy";img.referrerPolicy="no-referrer";img.onerror=()=>{img.remove();box.textContent=fallback||"?"};box.textContent="";box.append(img)}catch{box.textContent=fallback||"?"}}
 function friendlyError(error){const m=String(error?.message||error||"");if(/invalid login/i.test(m))return "Adresse e-mail ou mot de passe incorrect.";if(/not confirmed/i.test(m))return "Confirme d’abord ton adresse e-mail.";if(/authentication_required/i.test(m))return "Reconnecte-toi pour continuer.";return m||"Une erreur est survenue."}
 async function checkApproval(uid){
  const {data,error}=await db.from("rchat3_access").select("status").eq("user_id",uid).maybeSingle();
@@ -428,7 +429,7 @@ async function enter(u){
  $("queueTitle").textContent="Trouve ton adversaire.";
  $("queueDescription").textContent="Rejoins la file. Dès qu’un deuxième joueur arrive, votre partie démarre automatiquement.";
  $("queueCard").style.display="flex";
- $("selfName").textContent=profile.username||"Toi";$("selfAvatar").textContent=(profile.username||"R").slice(0,1).toUpperCase();
+ $("selfName").textContent=profile.username||"Toi";setAvatar("selfAvatar",profile.avatar_url,(profile.username||"R").slice(0,1).toUpperCase());
  const active=await findActiveGame();
  if(active){await openGame(active.id);return}
  await refreshQueueStatus();
@@ -488,7 +489,8 @@ async function leaveQueue(){
 $("queueButton").addEventListener("click",async()=>{
  if(!user)return;
  if(queueTimer){await leaveQueue();return}
- const {data}=await db.rpc("rchat_chess_queue_status");
+ const {data,error}=await db.rpc("rchat_chess_queue_status");
+ if(error){setStatus("Impossible de vérifier la file : "+friendlyError(error));return}
  if(data?.queued){await leaveQueue();return}
  await joinQueue();
 });
@@ -510,8 +512,7 @@ async function loadGame(){
  const {data:opp}=await db.from("rchat3_profiles").select("id,username,avatar_url").eq("id",opponentId).maybeSingle();
  opponent=opp||{username:"Adversaire"};
  $("opponentName").textContent=opponent.username||"Adversaire";
- $("opponentAvatar").textContent=(opponent.username||"?").slice(0,1).toUpperCase();
- if(opponent.avatar_url){$("opponentAvatar").style.backgroundImage='url("'+opponent.avatar_url.replace(/["\\]/g,"")+'")';$("opponentAvatar").style.backgroundSize="cover";$("opponentAvatar").textContent=""}
+ setAvatar("opponentAvatar",opponent.avatar_url,(opponent.username||"?").slice(0,1).toUpperCase());
  $("selfLabel").textContent=myColor==="w"?"Blancs":"Noirs";
  $("opponentLabel").textContent=myColor==="w"?"Noirs":"Blancs";
  $("boardOrientation").textContent="Tu joues avec les "+(myColor==="w"?"blancs":"noirs");
