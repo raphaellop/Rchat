@@ -52,6 +52,28 @@ dialog{width:min(360px,calc(100% - 28px));padding:20px;border:1px solid #a9c6ff5
 @media(max-width:680px){.topbar{height:62px;gap:10px}.nav{gap:0}.nav a{padding:8px;font-size:11px}.shell{width:calc(100% - 22px);padding-top:18px}.hero{grid-template-columns:1fr}.hero-copy{padding:23px}.queue-card{min-height:0;padding:20px}.hero-copy p{font-size:14px}.info-grid{grid-template-columns:1fr}.side-stack{grid-template-columns:1fr 1fr}.player-card{padding:10px;gap:8px}.avatar{width:32px;height:32px}.player-name{font-size:12px}.move-list,.side-actions{grid-column:span 2}.piece{font-size:clamp(25px,8vw,48px)}.coord{font-size:8px}.board-frame{padding:7px}.game-card{padding:11px}.game-title{font-size:14px}}
 @media(max-width:390px){.brand{font-size:14px}.brand-mark{width:33px;height:33px}.nav a{font-size:10px;padding:7px}.side-stack{grid-template-columns:1fr}.move-list,.side-actions{grid-column:auto}.side-actions{grid-template-columns:1fr 1fr}.board-foot{font-size:9px}}
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+
+/* Classement et récompenses */
+.reward-section{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(270px,.65fr);gap:18px;margin:22px 0}
+.leader-card,.reward-card{min-width:0;padding:22px;border:1px solid var(--line);border-radius:24px;background:linear-gradient(145deg,rgba(24,40,82,.78),rgba(8,15,37,.82));box-shadow:0 20px 55px #0004,inset 0 1px #ffffff12}
+.section-kicker{color:var(--cyan);font-size:10px;font-weight:900;letter-spacing:.16em}
+.section-title{margin:7px 0 4px;font:800 19px var(--display)}
+.section-copy{margin:0;color:var(--muted);font-size:12px}
+.podium{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));align-items:end;gap:10px;margin:22px 0 17px}
+.podium-slot{min-width:0;text-align:center;padding:13px 8px;border:1px solid var(--line);border-radius:16px;background:#ffffff08}
+.podium-slot.first{order:2;min-height:145px;border-color:#f6d78366;background:linear-gradient(160deg,#e9bd4c22,#ffffff08)}
+.podium-slot.second{order:1;min-height:118px}
+.podium-slot.third{order:3;min-height:105px}
+.podium-medal{font-size:23px;line-height:1.2}.podium-name{margin-top:7px;font-size:12px;font-weight:900;overflow-wrap:anywhere}.podium-points{margin-top:4px;color:var(--cyan);font:800 14px var(--display)}
+.leader-list{display:grid;gap:7px}
+.leader-row{display:grid;grid-template-columns:32px minmax(0,1fr) auto;align-items:center;gap:10px;padding:9px 11px;border:1px solid #ffffff0d;border-radius:12px;background:#ffffff06}
+.leader-rank{color:#9bb2dd;font:800 12px var(--display);text-align:center}.leader-user{min-width:0;font-size:12px;font-weight:800;overflow-wrap:anywhere}.leader-user small{display:block;color:var(--muted);font-size:10px;font-weight:500}.leader-score{color:#bfefff;font:800 12px var(--display);white-space:nowrap}
+.reward-progress{height:9px;margin:16px 0 8px;overflow:hidden;border-radius:99px;background:#ffffff14}.reward-progress span{display:block;width:0;height:100%;border-radius:inherit;background:linear-gradient(90deg,#7beaff,#a88bff);transition:width .35s}
+.reward-balance{display:flex;align-items:baseline;gap:5px;margin-top:18px}.reward-balance strong{font:800 31px var(--display);color:#c6eaff}.reward-balance span{color:var(--muted);font-size:11px}
+.reward-button{width:100%;margin-top:15px}.reward-note{min-height:18px;margin-top:10px;color:var(--muted);font-size:11px}
+@media(max-width:850px){.reward-section{grid-template-columns:1fr}}
+@media(max-width:460px){.leader-card,.reward-card{padding:16px}.podium{gap:6px}.podium-slot{padding:10px 5px}.podium-name{font-size:10px}.podium-points{font-size:11px}}
+
 </style>
 <link rel="stylesheet" href="rchat-global.css?v=4.0.2">
 </head>
@@ -108,7 +130,26 @@ dialog{width:min(360px,calc(100% - 28px));padding:20px;border:1px solid #a9c6ff5
   </aside>
  </section>
 
- <section class="info-grid" id="infoGrid">
+
+ <section class="reward-section" id="leaderboardSection" hidden>
+  <div class="leader-card">
+   <span class="section-kicker">ARÈNE RCHAT · CLASSEMENT</span>
+   <h2 class="section-title">Le podium des stratèges</h2>
+   <p class="section-copy">Les joueurs sont classés selon tous les points gagnés. Chaque victoire rapporte 10 points, chaque défaite 5.</p>
+   <div class="podium" id="podium"><div class="podium-slot second"><div class="podium-medal">🥈</div><div class="podium-name">—</div></div><div class="podium-slot first"><div class="podium-medal">🥇</div><div class="podium-name">—</div></div><div class="podium-slot third"><div class="podium-medal">🥉</div><div class="podium-name">—</div></div></div>
+   <div class="leader-list" id="leaderList"><div class="empty-moves">Chargement du classement…</div></div>
+  </div>
+  <div class="reward-card">
+   <span class="section-kicker">BOUTIQUE DES RÉCOMPENSES</span>
+   <h2 class="section-title">Un jour de Rchat Premium</h2>
+   <p class="section-copy">Échange 500 points gagnés aux échecs contre 24 heures de Premium. Si ton Premium est déjà actif, le jour est ajouté à sa date d’expiration.</p>
+   <div class="reward-balance"><strong id="pointsBalance">0</strong><span>/ 500 points disponibles</span></div>
+   <div class="reward-progress"><span id="rewardProgress"></span></div>
+   <button class="primary reward-button" id="redeemPremium" type="button" disabled>Débloquer 1 jour · 500 points</button>
+   <div class="reward-note" id="rewardNote" role="status" aria-live="polite">Les points sont ajoutés automatiquement à la fin de chaque partie.</div>
+  </div>
+ </section>
+\n <section class="info-grid" id="infoGrid">
   <article class="info-card"><strong>01 · AUTOMATIQUE</strong><span>Pas besoin d’inviter quelqu’un : le système associe les deux premiers joueurs disponibles.</span></article>
   <article class="info-card"><strong>02 · RÈGLES OFFICIELLES</strong><span>Déplacements, roque, prise en passant, promotion et fin de partie sont vérifiés.</span></article>
   <article class="info-card"><strong>03 · SYNCHRONISÉ</strong><span>Les coups sont contrôlés côté serveur puis transmis à l’adversaire en direct.</span></article>
@@ -138,7 +179,7 @@ async function checkApproval(uid){
 }
 async function enter(u){
  user=u;
- await checkApproval(user.id);
+ await checkApproval(user.id);\n await loadLeaderboard();
  const {data,error}=await db.from("rchat3_profiles").select("id,username,avatar_url").eq("id",user.id).maybeSingle();
  if(error)throw error;
  profile=data||{username:user.user_metadata?.username||"Membre"};
@@ -237,7 +278,7 @@ async function loadGame(){
  $("boardOrientation").textContent="Tu joues avec les "+(myColor==="w"?"blancs":"noirs");
  $("gameSub").textContent="Partie #"+gameId.slice(0,8).toUpperCase();
  $("livePill").textContent=data.status==="active"?"EN DIRECT":"PARTIE TERMINÉE";
- renderBoard();renderMoves();updateTurn();
+ renderBoard();renderMoves();updateTurn();\n if(data.status==="finished")await loadLeaderboard();
  $("newGame").hidden=data.status!=="finished";
  $("queueCard").style.display=data.status==="finished"?"flex":"none";
  if(data.status==="finished"){
@@ -326,6 +367,36 @@ async function submitMove(from,to,promotion=""){
 }
 $("copyGame").addEventListener("click",async()=>{try{await navigator.clipboard.writeText(gameId);toast("Identifiant de partie copié.")}catch{toast(gameId)}});
 $("newGame").addEventListener("click",async()=>{if(gameChannel){await db.removeChannel(gameChannel);gameChannel=null}gameId=null;game=null;gameRow=null;$("gameArea").style.display="none";$("infoGrid").style.display="grid";$("queueCard").style.display="flex";$("queueButton").textContent="♞ Rejoindre la file d’attente";$("queueTitle").textContent="Trouve ton adversaire.";$("queueDescription").textContent="Rejoins la file. Dès qu’un deuxième joueur arrive, votre partie démarre automatiquement."});
+
+async function loadLeaderboard(){
+ if(!user)return;
+ const section=$("leaderboardSection");section.hidden=false;
+ const {data:rows,error}=await db.from("rchat_chess_scores").select("user_id,points_balance,points_total,wins,losses,draws").order("points_total",{ascending:false}).order("updated_at",{ascending:true}).limit(20);
+ if(error){$("leaderList").textContent="Classement indisponible pour le moment.";return}
+ const ids=(rows||[]).map(r=>r.user_id);
+ let profiles=[];
+ if(ids.length){const res=await db.from("rchat3_profiles").select("id,username").in("id",ids);profiles=res.data||[]}
+ const names=new Map(profiles.map(p=>[p.id,p.username||"Joueur Rchat"]));
+ const top=(rows||[]).slice(0,3);
+ const slots=[{cls:"second",medal:"🥈",row:top[1]},{cls:"first",medal:"🥇",row:top[0]},{cls:"third",medal:"🥉",row:top[2]}];
+ $("podium").innerHTML=slots.map(s=>'<div class="podium-slot '+s.cls+'"><div class="podium-medal">'+s.medal+'</div><div class="podium-name">'+(s.row?escapeHtml(names.get(s.row.user_id)||"Joueur Rchat"):"À prendre")+'</div><div class="podium-points">'+(s.row?Number(s.row.points_total).toLocaleString("fr-FR")+" pts":"—")+'</div></div>').join("");
+ $("leaderList").innerHTML=(rows||[]).slice(3,10).map((r,i)=>'<div class="leader-row"><span class="leader-rank">'+(i+4)+'</span><span class="leader-user">'+escapeHtml(names.get(r.user_id)||"Joueur Rchat")+'<small>'+r.wins+' victoire(s) · '+r.losses+' défaite(s) · '+r.draws+' nul(s)</small></span><strong class="leader-score">'+Number(r.points_total).toLocaleString("fr-FR")+' pts</strong></div>').join("")||'<div class="empty-moves">Le classement se remplira après les premières parties.</div>';
+ const mine=(rows||[]).find(r=>r.user_id===user.id),balance=Number(mine?.points_balance||0);
+ $("pointsBalance").textContent=balance.toLocaleString("fr-FR");
+ $("rewardProgress").style.width=Math.min(100,balance/5)+"%";
+ $("redeemPremium").disabled=balance<500;
+ $("rewardNote").textContent=balance>=500?"Tu peux échanger tes points contre 24 heures de Premium.":"Encore "+(500-balance)+" point(s) avant ta récompense.";
+}
+function escapeHtml(value){return String(value??"").replace(/[&<>"']/g,ch=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[ch]))}
+$("redeemPremium").addEventListener("click",async()=>{
+ const button=$("redeemPremium");if(button.disabled)return;
+ button.disabled=true;$("rewardNote").textContent="Échange en cours…";
+ const {data,error}=await db.rpc("rchat_chess_redeem_premium");
+ if(error){$("rewardNote").textContent=error.message.includes("not_enough_points")?"Il te manque des points.":error.message.includes("rchat_access_required")?"Ton compte Rchat doit être validé.":"Impossible d’activer la récompense : "+error.message;await loadLeaderboard();return}
+ $("rewardNote").textContent="Récompense activée ! 24 heures de Rchat Premium ont été ajoutées.";
+ await loadLeaderboard();
+});
+
 async function boot(){
  await new Promise(resolve=>{if(window.RchatChessEngine)resolve();else window.addEventListener("rchat-chess-engine-ready",resolve,{once:true})});
  Chess=window.RchatChessEngine;
