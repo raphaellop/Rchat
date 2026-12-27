@@ -563,7 +563,7 @@ const ICONS={chat:'M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z
 const svg=(n,s=24)=>`<svg viewBox="0 0 24 24" width="${s}" height="${s}" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${ICONS[n]}"/></svg>`;
 $$('[data-ic]').forEach(e=>{e.innerHTML=svg(e.dataset.ic,e.classList.contains('quick-icon')?20:18)});
 
-const CATS={communaute:['Toutes les applications','11 espaces pour discuter, créer, jouer et personnaliser Rchat']};
+const CATS={communaute:['Toutes les applications','12 espaces pour discuter, créer, jouer et personnaliser Rchat']};
 const APPS=[
 {c:'communaute',n:'Chat',i:'chat',logo:'assets/app-icons/chat.svg',h:'chat.html',a:'#39aaff',o:'Ouvrir le chat',d:'Le salon pour discuter rapidement et rencontrer les membres.'},
 {c:'communaute',n:'CODE CHAT',i:'chat',logo:'assets/app-icons/code-chat.svg',h:'conversations.html',a:'#9b7aff',o:'Ouvrir CODE CHAT',d:'Retrouve tes conversations privées et tes groupes.'},
