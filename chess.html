@@ -44,7 +44,7 @@ h1{margin:17px 0 13px;font:800 clamp(30px,5vw,58px)/1.08 var(--display);letter-s
 .coord{position:absolute;z-index:3;left:4px;top:2px;font:800 9px var(--body);opacity:.62;pointer-events:none}.light .coord{color:#334a72}.dark .coord{color:#d8e6ff}
 .board-foot{display:flex;justify-content:space-between;gap:10px;margin-top:12px;color:#90a7cc;font-size:10px}
 .side-stack{display:flex;flex-direction:column;gap:14px}.player-card{display:flex;align-items:center;gap:12px;padding:14px;border:1px solid var(--line);border-radius:17px;background:#ffffff08}.avatar{width:40px;height:40px;flex:none;display:grid;place-items:center;border-radius:13px;background:linear-gradient(140deg,#9ab6ff,#7beaff);color:#061229;font:800 15px var(--display);overflow:hidden}.player-card.active{border-color:#7beaff88;background:linear-gradient(120deg,#7beaff16,#8daaff0c);box-shadow:0 0 25px #7beaff0d}.player-info{min-width:0;flex:1}.player-name{font-weight:900;overflow-wrap:anywhere}.player-label{color:var(--muted);font-size:10px}.turn-card{padding:16px;border:1px solid #7beaff35;border-radius:17px;background:linear-gradient(140deg,#163d5a77,#171c4d77)}.turn-label{color:#8deaff;font-size:9px;font-weight:900;letter-spacing:.14em}.turn-text{font:800 17px var(--display);margin-top:5px}.turn-detail{color:var(--muted);font-size:11px;margin-top:5px}.move-list{max-height:210px;overflow:auto;padding:12px;border:1px solid var(--line);border-radius:16px;background:#03091955}.move-list h3{margin:0 0 9px;font:800 11px var(--display);color:#b9cbf3}.moves{display:grid;grid-template-columns:32px 1fr 1fr;gap:5px 8px;font-size:11px}.moves span:nth-child(3n+1){color:#8198c3}.moves span:nth-child(3n+2),.moves span:nth-child(3n){color:#e3ecff}.empty-moves{color:#8499bb;font-size:11px}
-.side-actions{display:grid;grid-template-columns:1fr 1fr;gap:8px}.side-actions button{width:100%;font-size:11px;padding:10px 8px}
+.secondary.danger{border-color:#ff658766;color:#ff9caf;background:#4b102a55}.secondary.danger:hover{background:#751b3d88;box-shadow:0 0 18px #ff3d7844}.side-actions{display:grid;grid-template-columns:1fr 1fr;gap:8px}.side-actions button{width:100%;font-size:11px;padding:10px 8px}
 .info-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:13px;margin-top:22px}.info-card{padding:17px;border-radius:18px}.info-card strong{display:block;font:800 11px var(--display);margin-bottom:5px;color:#c7d7ff}.info-card span{color:var(--muted);font-size:11px}
 #toast{position:fixed;left:50%;bottom:22px;z-index:50;transform:translate(-50%,20px);opacity:0;pointer-events:none;padding:12px 17px;border:1px solid var(--line);border-radius:14px;background:#101d3c;color:#f5f8ff;box-shadow:0 14px 35px #0008;font-size:12px;font-weight:800;transition:opacity .2s,transform .2s;max-width:calc(100% - 28px);text-align:center}#toast.show{opacity:1;transform:translate(-50%,0)}
 dialog{width:min(360px,calc(100% - 28px));padding:20px;border:1px solid #a9c6ff55;border-radius:20px;background:#101d3b;color:#f5f8ff;box-shadow:0 30px 90px #000b}dialog::backdrop{background:#020612c9;backdrop-filter:blur(8px)}.promo-title{font:800 15px var(--display);margin-bottom:13px}.promo-options{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}.promo-options button{font:400 35px Georgia;padding:9px;border-radius:12px;background:#ffffff10;color:white;border:1px solid var(--line)}.promo-options button:hover{background:#8daaff30}
@@ -127,7 +127,7 @@ dialog{width:min(360px,calc(100% - 28px));padding:20px;border:1px solid #a9c6ff5
    <div class="turn-card"><div class="turn-label">ÉTAT DE LA PARTIE</div><div class="turn-text" id="turnText">Chargement…</div><div class="turn-detail" id="turnDetail">Les coups sont synchronisés en direct.</div></div>
    <div class="player-card" id="selfCard"><div class="avatar" id="selfAvatar">R</div><div class="player-info"><div class="player-name" id="selfName">Toi</div><div class="player-label" id="selfLabel">Ton camp</div></div></div>
    <div class="move-list"><h3>HISTORIQUE DES COUPS</h3><div class="moves" id="movesList"><div class="empty-moves">La partie va bientôt commencer.</div></div></div>
-   <div class="side-actions"><button class="secondary" id="copyGame" type="button">Copier l’ID</button><button class="secondary" id="newGame" type="button" hidden>Nouvelle partie</button></div>
+   <div class="side-actions"><button class="secondary danger" id="resignGame" type="button" hidden>Abandonner la partie</button><button class="secondary" id="copyGame" type="button">Copier l’ID</button><button class="secondary" id="newGame" type="button" hidden>Nouvelle partie</button></div>
   </aside>
  </section>
 
@@ -286,7 +286,7 @@ async function loadGame(){
   const gained=data.result==="1/2-1/2"?5:(data.winner_id===user.id?10:5);
   $("rewardNote").textContent="Partie terminée : +"+gained+" points ajoutés à ton compte.";
  }
- $("newGame").hidden=data.status!=="finished";
+ $("newGame").hidden=data.status!=="finished";$("resignGame").hidden=data.status!=="active";
  $("queueCard").style.display=data.status==="finished"?"flex":"none";
  if(data.status==="finished"){
   $("queueTitle").textContent=data.winner_id===user.id?"Victoire !":"Partie terminée";
@@ -396,6 +396,18 @@ async function submitMove(from,to,promotion=""){
  }catch(e){const msg=friendlyError(e);toast(msg==="illegal_move"?"Ce déplacement n’est pas autorisé.":msg==="not_your_turn"?"Ce n’est pas ton tour.":msg==="position_changed"?"La partie a été actualisée, réessaie.":msg);await loadGame()}
  finally{moveBusy=false}
 }
+$("resignGame").addEventListener("click",async()=>{
+ if(!gameId||!gameRow||gameRow.status!=="active")return;
+ if(!confirm("Abandonner cette partie ? Ton adversaire sera déclaré vainqueur et tu recevras les points prévus pour une défaite."))return;
+ const button=$("resignGame");button.disabled=true;button.textContent="Abandon…";
+ try{
+  const {data,error}=await db.functions.invoke("rchat-chess",{body:{action:"resign",game_id:gameId}});
+  if(error)throw error;
+  if(data?.error)throw new Error(data.error);
+  await loadGame();
+ }catch(e){toast("Abandon impossible : "+friendlyError(e));}
+ finally{button.disabled=false;button.textContent="Abandonner la partie"}
+});
 $("copyGame").addEventListener("click",async()=>{try{await navigator.clipboard.writeText(gameId);toast("Identifiant de partie copié.")}catch{toast(gameId)}});
 $("newGame").addEventListener("click",async()=>{if(gameChannel){await db.removeChannel(gameChannel);gameChannel=null}gameId=null;game=null;gameRow=null;$("gameArea").style.display="none";$("infoGrid").style.display="grid";$("queueCard").style.display="flex";$("queueButton").textContent="♞ Rejoindre la file d’attente";$("queueTitle").textContent="Trouve ton adversaire.";$("queueDescription").textContent="Rejoins la file. Dès qu’un deuxième joueur arrive, votre partie démarre automatiquement."});
 
