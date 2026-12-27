@@ -384,7 +384,23 @@ nav,.hero-inner,.hero-inner>div,.pick,.hero-stats,.toolbar,.foot,.quick-strip{mi
 @media(max-width:560px){.hero{padding-top:36px}.section#applications .app-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.section#applications .app-card{min-height:160px;padding:14px 8px}.section#applications .app-icon{width:92px;height:92px}.section#applications .app-card h3{font-size:.92rem}.section#applications .app-card .app-status{font-size:.7rem}}
 </style>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Exo+2:wght@700;800;900&display=swap">
-<link rel="stylesheet" href="rchat-global.css?v=4.0.2">
+<link rel="stylesheet" href="rchat-global.css?v=4.0.3">
+<style id="rchat-hub-emergency-layout">
+/* Affichage prioritaire : le fond reste décoratif, le contenu ne doit jamais être flouté. */
+.scene,.spot{pointer-events:none!important}
+body>header,body>main,body>footer{position:relative;z-index:1}
+#groups{position:relative;z-index:2;display:block!important;visibility:visible!important;opacity:1!important;filter:none!important}
+#groups .group,#groups .app-grid{display:grid!important;visibility:visible!important;opacity:1!important}
+#groups .group{display:block!important}
+#groups .app-grid{grid-template-columns:repeat(4,minmax(0,1fr))!important;gap:16px!important}
+#groups .app-card{display:flex!important;position:relative!important;min-height:180px!important;visibility:visible!important;opacity:1!important;filter:none!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important;color:#f5f7ff!important;pointer-events:auto!important;z-index:2!important}
+#groups .app-card h3,#groups .app-card p,#groups .app-card .app-open,#groups .app-card .app-icon{visibility:visible!important;opacity:1!important;filter:none!important;color:#f5f7ff!important}
+#groups .app-card:before,#groups .app-card:after{pointer-events:none!important}
+.hero-inner,.hero-inner>div:first-child,.section-head{visibility:visible!important;opacity:1!important;filter:none!important}
+.pick,.hero-stats,.quick,.info-card,.rule,.faq details,.app-card{backdrop-filter:none!important;-webkit-backdrop-filter:none!important}
+@media(max-width:900px){#groups .app-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important}}
+@media(max-width:560px){#groups .app-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:10px!important}#groups .app-card{min-height:150px!important;padding:14px!important}}
+</style>
 </head>
 <body>
 <div class="scene" aria-hidden="true">
@@ -463,7 +479,21 @@ nav,.hero-inner,.hero-inner>div,.pick,.hero-stats,.toolbar,.foot,.quick-strip{mi
         <div class="search-wrap"><input id="q" type="search" placeholder="Rechercher une application…" aria-label="Rechercher une application" autocomplete="off"><button class="search-clear" id="clearSearch" type="button" aria-label="Effacer la recherche" hidden>×</button></div>
       </div>
       <p class="results-line" id="resultsLine" aria-live="polite"></p><div class="recent" id="recent" hidden><span class="recent-t">Récemment ouverts</span><div class="recent-list"></div></div>
-      <div id="groups"><noscript><a class="btn primary" href="chat.html">Ouvrir Rchat</a></noscript></div><div class="launcher-discover"><a class="btn primary" href="#decouvrir">✦ Découvrir Rchat <span aria-hidden="true">↓</span></a></div>
+      <div id="groups">
+<div class="group"><div class="group-head"><h3>Toutes les applications</h3><span>12 espaces pour discuter, créer, jouer et personnaliser Rchat</span></div><div class="app-grid">
+<a class="app-card" href="chat.html"><div class="app-icon">💬</div><h3>Chat</h3><p>Le salon pour discuter rapidement.</p><span class="app-open"><span>Ouvrir le chat</span><span>↗</span></span></a>
+<a class="app-card" href="conversations.html"><div class="app-icon">🗨️</div><h3>CODE CHAT</h3><p>Conversations privées et groupes.</p><span class="app-open"><span>Ouvrir CODE CHAT</span><span>↗</span></span></a>
+<a class="app-card" href="communaute.html"><div class="app-icon">👥</div><h3>Communauté</h3><p>Publications, commentaires et réactions.</p><span class="app-open"><span>Découvrir</span><span>↗</span></span></a>
+<a class="app-card" href="evenements-communautaires.html"><div class="app-icon">📅</div><h3>Événements</h3><p>Rendez-vous et inscriptions.</p><span class="app-open"><span>Voir les événements</span><span>↗</span></span></a>
+<a class="app-card" href="defis.html"><div class="app-icon">🏆</div><h3>Défis</h3><p>Relève les défis de la communauté.</p><span class="app-open"><span>Participer</span><span>↗</span></span></a>
+<a class="app-card" href="chess.html"><div class="app-icon">♟️</div><h3>Échecs</h3><p>Joue sur un échiquier synchronisé.</p><span class="app-open"><span>Jouer</span><span>↗</span></span></a>
+<a class="app-card" href="labyrinthe.html"><div class="app-icon">🧭</div><h3>Labyrinthe</h3><p>Explore des dédales générés.</p><span class="app-open"><span>Explorer</span><span>↗</span></span></a>
+<a class="app-card" href="#decouvrir"><div class="app-icon">🔵</div><h3>Labo des billes</h3><p>Le laboratoire de billes.</p><span class="app-open"><span>Découvrir</span><span>↗</span></span></a>
+<a class="app-card" href="ia.html"><div class="app-icon">✨</div><h3>RchatIA</h3><p>L’assistant intelligent de Rchat.</p><span class="app-open"><span>Ouvrir</span><span>↗</span></span></a>
+<a class="app-card" href="profil.html"><div class="app-icon">👤</div><h3>Profil</h3><p>Personnalise ta présentation.</p><span class="app-open"><span>Voir mon profil</span><span>↗</span></span></a>
+<a class="app-card" href="premium.html"><div class="app-icon">⭐</div><h3>Rchat+</h3><p>Options et avantages complémentaires.</p><span class="app-open"><span>Découvrir</span><span>↗</span></span></a>
+<a class="app-card" href="administrateur.html"><div class="app-icon">🛡️</div><h3>Administration</h3><p>Espace réservé au staff.</p><span class="app-open"><span>Accéder</span><span>↗</span></span></a>
+</div></div></div><div class="launcher-discover"><a class="btn primary" href="#decouvrir">✦ Découvrir Rchat <span aria-hidden="true">↓</span></a></div>
       <div class="quick-strip">
         <a class="quick" href="evenements.html"><span class="quick-icon" data-ic="calendar"></span><span><strong>Évènements</strong><small>Participer au QCM communautaire</small></span></a>
         <a class="quick" href="#decouvrir"><span class="quick-icon" data-ic="compass"></span><span><strong>Découvrir Rchat</strong><small>Comprendre les différents espaces</small></span></a>
@@ -794,11 +824,11 @@ ib.addEventListener('click',async()=>{
 });
 $('#installLink').addEventListener('click',e=>{e.preventDefault();ib.click()});
 $('#closeInstallHelp').addEventListener('click',()=>ih.close());
-if('serviceWorker' in navigator&&location.protocol.startsWith('http'))addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}));
+if('serviceWorker' in navigator&&location.protocol.startsWith('http'))addEventListener('load',()=>navigator.serviceWorker.register('./sw.js?v=10',{updateViaCache:'none'}).then(reg=>reg.update()).catch(()=>{}));
 </script>
 <script src="rchat-hub-enhancements.js" defer></script>
 
-<script src="rchat-community.js?v=4.0.1"></script>
+<script src="rchat-community.js?v=4.0.2"></script>
 
 <style id="rchat-hub-visibility-hotfix">
 /* Hotfix affichage Rchat Hub : priorité au contenu, même si un effet visuel échoue. */
