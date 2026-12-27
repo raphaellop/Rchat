@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#080d24">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Rchat">
+<meta name="description" content="Ton tableau de bord Rchat, avec tes raccourcis communautaires.">
+<link rel="manifest" href="./manifest.webmanifest">
+<link rel="apple-touch-icon" href="./rchat-icon-192.png">
+<title>Rchat — Widget</title>
+<style>
+:root{color-scheme:dark;--bg:#070b1d;--panel:rgba(20,30,68,.72);--line:rgba(190,210,255,.16);--muted:#aab8d8;--blue:#438fff;--violet:#8b70ff;--cyan:#75e8e4}
+*{box-sizing:border-box}body{margin:0;min-height:100vh;min-height:100dvh;padding:env(safe-area-inset-top) 18px env(safe-area-inset-bottom);font-family:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;color:#f5f7ff;background:radial-gradient(ellipse at 12% 0%,#263d85 0,transparent 42%),radial-gradient(ellipse at 100% 80%,#31215f 0,transparent 42%),var(--bg)}
+main{width:min(100%,520px);margin:0 auto;padding:24px 0 34px}.top{display:flex;align-items:center;justify-content:space-between;margin-bottom:22px}.brand{display:flex;align-items:center;gap:11px;font-weight:900;font-size:1.2rem;letter-spacing:-.04em}.logo{width:44px;height:44px;border-radius:15px;display:grid;place-items:center;background:linear-gradient(140deg,var(--blue),var(--violet));box-shadow:0 9px 28px #526eff55;font-size:22px}.pill{border:1px solid var(--line);border-radius:99px;padding:7px 11px;color:#b9f8e9;font-size:.75rem;background:#1a705c22}.hero{padding:24px;border:1px solid var(--line);border-radius:28px;background:linear-gradient(145deg,rgba(49,75,151,.55),rgba(25,23,71,.65));box-shadow:0 22px 55px #0005,inset 0 1px #ffffff18;position:relative;overflow:hidden}.hero:after{content:"";position:absolute;width:190px;height:190px;border-radius:50%;right:-65px;top:-75px;background:#8b70ff33;filter:blur(8px)}.eyebrow{font-size:.76rem;color:#c5d5ff;font-weight:800;letter-spacing:.1em;text-transform:uppercase}.hero h1{font-size:clamp(2rem,8vw,2.7rem);line-height:1.04;letter-spacing:-.06em;margin:12px 0 8px}.hero p{color:#c0cbe6;margin:0;max-width:34ch;font-size:.94rem}.actions{display:grid;grid-template-columns:1fr 1fr;gap:11px;margin-top:22px}.action{display:flex;align-items:center;gap:10px;padding:14px 13px;border:1px solid var(--line);border-radius:17px;background:#080f2b66;color:#fff;text-decoration:none;font-weight:750;font-size:.88rem;min-height:60px;transition:transform .18s,border-color .18s}.action:active{transform:scale(.98)}.ico{width:34px;height:34px;display:grid;place-items:center;border-radius:11px;background:#8caeff20;font-size:1.1rem;flex:none}.section-title{margin:25px 3px 11px;color:#dfe7ff;font-size:.82rem;font-weight:850;letter-spacing:.08em;text-transform:uppercase}.card{padding:17px;border:1px solid var(--line);border-radius:20px;background:var(--panel);backdrop-filter:blur(18px);box-shadow:0 12px 32px #0003}.status{display:flex;align-items:center;gap:10px}.dot{width:9px;height:9px;border-radius:50%;background:#65e6be;box-shadow:0 0 12px #65e6be}.status strong{font-size:.92rem}.status small{display:block;color:var(--muted);font-size:.77rem;margin-top:2px}.status .refresh{margin-left:auto;border:1px solid var(--line);background:#ffffff0b;color:#eaf0ff;border-radius:11px;padding:8px 10px;font-size:.76rem}.note{color:var(--muted);font-size:.8rem;line-height:1.5;margin:12px 0 0}.bottom{display:flex;justify-content:space-between;align-items:center;margin-top:22px;color:#8291b7;font-size:.76rem}.bottom a{color:#b9c9ff;text-decoration:none}.install{display:none;margin-top:18px;padding:16px;border:1px solid #8e9dff55;border-radius:18px;background:#29336a66}.install h2{font-size:.95rem;margin:0 0 7px}.install p{font-size:.8rem;line-height:1.5;color:#d0d9f3;margin:0}.install b{color:#fff}@media(max-width:360px){body{padding-left:13px;padding-right:13px}.hero{padding:20px}.actions{gap:8px}.action{padding:11px 9px;font-size:.8rem}}
+</style>
+</head>
+<body>
+<main>
+<header class="top"><div class="brand"><span class="logo">R</span><span>Rchat</span></div><span class="pill">● Espace communautaire</span></header>
+<section class="hero">
+<div class="eyebrow">Ton espace, en un geste</div>
+<h1>Tout Rchat.<br><span style="background:linear-gradient(90deg,#91c8ff,#c1a3ff,#75e8e4);background-clip:text;color:transparent">À portée de main.</span></h1>
+<p>Retrouve tes espaces préférés depuis ce tableau de bord compact, pensé pour l’iPhone.</p>
+<div class="actions">
+<a class="action" href="./chat.html"><span class="ico">💬</span>Discussions</a>
+<a class="action" href="./evenements-communautaires.html"><span class="ico">🎉</span>Évènements</a>
+<a class="action" href="./defis.html"><span class="ico">🏆</span>Défis</a>
+<a class="action" href="./premium.html"><span class="ico">✦</span>Rchat+</a>
+<a class="action" href="./conversations.html"><span class="ico">🔐</span>CODE CHAT</a>
+<a class="action" href="./index.html"><span class="ico">⌂</span>Accueil Rchat</a>
+</div>
+</section>
+<div class="section-title">Accès rapide</div>
+<section class="card">
+<div class="status"><span class="dot"></span><div><strong>Ton tableau de bord est prêt</strong><small>Les raccourcis ouvrent les pages Rchat.</small></div><button class="refresh" id="refresh" type="button">Actualiser</button></div>
+<p class="note" id="updated">Aucune statistique inventée : les informations de présence et les messages privés restent dans les espaces sécurisés de Rchat.</p>
+</section>
+<section class="install" id="install">
+<h2>Ajouter Rchat à l’écran d’accueil</h2>
+<p>Dans Safari, touche <b>Partager</b>, puis <b>Sur l’écran d’accueil</b>, et enfin <b>Ajouter</b>. Cette page s’ouvrira alors comme un raccourci indépendant.</p>
+</section>
+<footer class="bottom"><span>Rchat · Hub communautaire</span><a href="./index.html">Retour à l’accueil ↗</a></footer>
+</main>
+<script>
+const ua=navigator.userAgent.toLowerCase(),ios=/iphone|ipad|ipod/.test(ua)||(navigator.platform==="MacIntel"&&navigator.maxTouchPoints>1),standalone=matchMedia("(display-mode:standalone)").matches||navigator.standalone===true;
+if(ios&&!standalone)document.getElementById("install").style.display="block";
+document.getElementById("refresh").addEventListener("click",()=>{document.getElementById("updated").textContent="Tableau de bord actualisé · "+new Intl.DateTimeFormat("fr-FR",{hour:"2-digit",minute:"2-digit"}).format(new Date())});
+if("serviceWorker"in navigator&&location.protocol.startsWith("http"))addEventListener("load",()=>navigator.serviceWorker.register("./sw.js").catch(()=>{}));
+</script>
+</body>
+</html>
