@@ -58,6 +58,7 @@ main{min-width:0}.welcome{position:relative;overflow:hidden;padding:27px 29px;bo
       <button data-page="admins"><span class="nav-icon">✦</span><span class="nav-text">Administrateurs</span></button>
       <button data-page="premium"><span class="nav-icon">◇</span><span class="nav-text">Rchat+</span></button>
       <button data-page="tools"><span class="nav-icon">⚙</span><span class="nav-text">Outils locaux</span></button>
+      <button data-page="security"><span class="nav-icon">🛡</span><span class="nav-text">Sécurité & filtre</span></button>
     </nav>
     <div class="side-foot">Les outils locaux fonctionnent dans ton navigateur. Les permissions, les données partagées et les actions sensibles restent gérées par la base sécurisée.</div>
   </aside>
@@ -135,6 +136,17 @@ main{min-width:0}.welcome{position:relative;overflow:hidden;padding:27px 29px;bo
       </section>
       <section class="panel"><h2>Ce qui peut rester côté navigateur</h2><p class="sub">Ces optimisations limitent les appels, mais ne déplacent pas les responsabilités sensibles hors du serveur.</p><div class="notice good">Recherche, filtres, tri, pagination, exports, rapports, statistiques dérivées, cache temporaire et préférences d'affichage : traitement local possible.</div><div class="notice warn" style="margin-top:9px">Connexion, validation des droits, attribution/révocation d'un rôle, accès aux données privées et règles anti-abus : doivent rester contrôlés côté serveur. Ne jamais simuler ces protections en JavaScript.</div></section>
     </section>
+    <section class="page" id="page-security">
+      <section class="panel">
+        <div class="panel-head"><div><h2>Filtre de contenu Rchat</h2><p class="sub">Les règles sont appliquées côté base de données aux principales zones de publication.</p></div><span class="pill admin">SERVEUR</span></div>
+        <div class="notice warn">Le filtre actuel bloque des expressions explicites ciblées. Il ne comprend pas encore parfaitement le contexte, l'ironie ou les citations. N'ajoute pas de termes généraux comme « racisme » ou « terrorisme » : cela bloquerait aussi les discussions éducatives et les signalements.</div>
+        <div class="tool-grid" style="grid-template-columns:repeat(auto-fit,minmax(210px,1fr));margin-top:14px">
+          <div class="tool-card"><h3>Ajouter une règle</h3><label for="moderationTerm">Expression à bloquer</label><input id="moderationTerm" maxlength="100" placeholder="Expression ciblée"><label for="moderationCategory" style="margin-top:9px">Catégorie</label><select id="moderationCategory"><option value="haine">Haine ciblée</option><option value="menace">Menace</option><option value="violence">Incitation à la violence</option><option value="terrorisme">Propagande terroriste</option><option value="harcelement">Harcèlement</option></select><button class="btn primary" id="addModerationTerm" style="margin-top:12px">Ajouter la règle</button></div>
+          <div class="tool-card"><h3>État du système</h3><p>Le contrôle s'exécute avant l'enregistrement. Les variantes d'espacement, de ponctuation, d'accents et quelques substitutions de chiffres sont normalisées.</p><div class="notice good" id="moderationStatus">Chargement des règles…</div><button class="btn secondary" id="refreshModeration" style="margin-top:12px">Actualiser les règles</button></div>
+        </div>
+      </section>
+      <section class="panel"><div class="panel-head"><div><h2>Expressions surveillées</h2><p class="sub">Liste privée, visible uniquement dans l'administration.</p></div></div><div id="moderationTermsList"><div class="empty">Chargement…</div></div></section>
+    </section>
   </main>
 </div>
 </div>
@@ -158,7 +170,30 @@ function setConnection(ok,label){$("connectionDot").classList.toggle("online",ok
 function showGate(message,login=false){$("gate").classList.remove("hidden");$("dashboard").classList.add("hidden");$("loginPanel").classList.add("hidden");$("gateText").textContent=message;$("gateLogin").classList.toggle("hidden",!login)}
 function showLogin(){ $("gate").classList.add("hidden");$("dashboard").classList.add("hidden");$("loginPanel").classList.remove("hidden")}
 function showDashboard(){ $("gate").classList.add("hidden");$("loginPanel").classList.add("hidden");$("dashboard").classList.remove("hidden")}
-function navigate(page){document.querySelectorAll(".nav button").forEach(b=>b.classList.toggle("active",b.dataset.page===page));document.querySelectorAll(".page").forEach(p=>p.classList.toggle("active",p.id==="page-"+page));if(page==="members")renderMembers();if(page==="premium")loadPlusAdmin()}
+function navigate(page){document.querySelectorAll(".nav button").forEach(b=>b.classList.toggle("active",b.dataset.page===page));document.querySelectorAll(".page").forEach(p=>p.classList.toggle("active",p.id==="page-"+page));if(page==="members")renderMembers();if(page==="premium")loadPlusAdmin();if(page==="security")loadModerationTerms()}
+async function loadModerationTerms(){
+ const box=$("moderationTermsList");box.innerHTML='<div class="empty">Chargement des règles…</div>';
+ const {data,error}=await db.from("rchat3_moderation_terms").select("id,normalized_term,category,action,active,created_at").order("created_at",{ascending:false}).limit(300);
+ if(error){box.innerHTML='<div class="notice warn">Impossible de charger les règles : '+esc(error.message)+'</div>';$("moderationStatus").textContent="Erreur de lecture";return}
+ const rows=data||[];$("moderationStatus").textContent=rows.filter(x=>x.active).length+" règle(s) active(s) · "+rows.length+" au total";
+ box.innerHTML=rows.length?'<div class="table-wrap"><table><thead><tr><th>Expression normalisée</th><th>Catégorie</th><th>État</th><th>Action</th></tr></thead><tbody>'+rows.map(x=>'<tr><td><code>'+esc(x.normalized_term)+'</code></td><td>'+esc(x.category)+'</td><td><span class="pill '+(x.active?'admin':'')+'">'+(x.active?'Active':'Désactivée')+'</span></td><td><button class="btn mini '+(x.active?'danger':'secondary')+'" data-mod-toggle="'+x.id+'" data-active="'+x.active+'">'+(x.active?'Désactiver':'Réactiver')+'</button></td></tr>').join('')+'</tbody></table></div>':'<div class="empty">Aucune règle pour le moment.</div>';
+}
+$("addModerationTerm").addEventListener("click",async()=>{
+ const raw=$("moderationTerm").value.trim();
+ const normalized=raw.normalize("NFD").replace(/[\\u0300-\\u036f]/g,"").toLowerCase().replace(/[^a-z0-9]/g,"").replace(/0/g,"o").replace(/1/g,"i").replace(/3/g,"e").replace(/4/g,"a").replace(/5/g,"s").replace(/7/g,"t");
+ if(normalized.length<5){toast("Ajoute une expression ciblée d'au moins 5 caractères.");return}
+ const {error}=await db.from("rchat3_moderation_terms").insert({normalized_term:normalized,category:$("moderationCategory").value,action:"block",active:true});
+ if(error){toast(error.code==="23505"?"Cette règle existe déjà.":"Ajout impossible : "+error.message);return}
+ $("moderationTerm").value="";toast("Règle ajoutée.");logAction("Ajout d'une règle de modération.");await loadModerationTerms();
+});
+$("refreshModeration").addEventListener("click",loadModerationTerms);
+$("moderationTermsList").addEventListener("click",async e=>{
+ const b=e.target.closest("[data-mod-toggle]");if(!b)return;
+ const id=Number(b.dataset.modToggle),active=b.dataset.active==="true";
+ const {error}=await db.from("rchat3_moderation_terms").update({active:!active}).eq("id",id);
+ if(error){toast("Modification impossible : "+error.message);return}
+ toast(active?"Règle désactivée.":"Règle réactivée.");logAction(active?"Désactivation d'une règle de modération.":"Réactivation d'une règle de modération.");await loadModerationTerms();
+});
 function adminIds(){return new Set(admins.map(a=>a.user_id))}
 function filteredMembers(){const q=$("memberSearch").value.trim().toLocaleLowerCase("fr");const mode=$("memberFilter").value;let list=allMembers.filter(m=>{const isAdmin=adminIds().has(m.id);return (!q||String(m.username||"").toLocaleLowerCase("fr").includes(q)||m.id.toLowerCase().includes(q))&&(mode==="all"||(mode==="admin"&&isAdmin)||(mode==="member"&&!isAdmin))});const sort=$("sortMembers").value;list.sort((a,b)=>{if(sort==="usernameDesc")return String(b.username||"").localeCompare(String(a.username||""),"fr");if(sort==="adminFirst")return Number(adminIds().has(b.id))-Number(adminIds().has(a.id))||String(a.username||"").localeCompare(String(b.username||""),"fr");if(sort==="id")return a.id.localeCompare(b.id);return String(a.username||"").localeCompare(String(b.username||""),"fr")});return list}
 function renderMembers(){const list=filteredMembers();$("filteredCount").textContent=list.length;let size=$("pageSize").value;size=size==="all"?Math.max(list.length,1):Number(size);const pages=Math.max(1,Math.ceil(list.length/size));currentPage=Math.min(currentPage,pages);const shown=list.slice((currentPage-1)*size,currentPage*size);$("membersBody").innerHTML=shown.length?shown.map(m=>{const isAdmin=adminIds().has(m.id);const isMe=currentUser?.id===m.id;return `<tr><td><div class="member"><span class="avatar">${esc(initials(m.username))}</span><span><strong>${esc(m.username||"Sans pseudo")}</strong>${isMe?'<span class="pill you" style="margin-left:5px">MOI</span>':''}</span></div></td><td><span class="muted" title="${esc(m.id)}">${esc(m.id.slice(0,8))}…</span></td><td>${isAdmin?'<span class="pill admin">ADMIN</span>':'<span class="pill">MEMBRE</span>'}</td><td><div class="row-actions"><button class="btn mini" data-detail="${esc(m.id)}">Détails</button><button class="btn mini secondary" data-copy="${esc(m.id)}">Copier ID</button></div></td></tr>`}).join(""):'<tr><td colspan="4" class="empty">Aucun membre ne correspond à cette recherche.</td></tr>';$("pageInfo").textContent=`${list.length?((currentPage-1)*size+1):0}–${Math.min(currentPage*size,list.length)} sur ${list.length} · page ${currentPage}/${pages}`;$("prevPage").disabled=currentPage<=1;$("nextPage").disabled=currentPage>=pages}
