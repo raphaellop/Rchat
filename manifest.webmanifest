@@ -33,6 +33,19 @@
   ],
   "shortcuts": [
     {
+      "name": "Ouvrir le tableau de bord Rchat",
+      "short_name": "Widget Rchat",
+      "description": "Accéder rapidement aux espaces Rchat.",
+      "url": "./widget.html",
+      "icons": [
+        {
+          "src": "./rchat-icon-192.png",
+          "sizes": "192x192",
+          "type": "image/png"
+        }
+      ]
+    },
+    {
       "name": "Jouer aux échecs Rchat",
       "short_name": "Échecs",
       "description": "Trouver un adversaire et jouer en direct.",
