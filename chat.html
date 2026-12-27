@@ -458,6 +458,9 @@ footer{color:rgba(205,220,247,.62)}
 @media(max-width:760px){.community-shortcuts{grid-template-columns:1fr 1fr}.chathead{align-items:flex-start;flex-direction:column}.chat-head-actions{justify-content:flex-start}.chat-live{display:none}.polls-panel{max-height:260px}}
 @media(max-width:520px){.community-shortcuts{grid-template-columns:1fr}.poll-dialog form{padding:17px}#pollsList{grid-template-columns:1fr}}
 
+
+/* Consentements explicites à l'inscription */
+.legal-consents{display:grid;gap:10px;margin:16px 0}.legal-consents .legal-consent{margin:0;align-items:flex-start}.legal-consents .legal-consent input{flex:0 0 auto;margin-top:3px}.legal-consents .legal-consent span{line-height:1.55}
 </style>
 <link rel="stylesheet" href="rchat-global.css?v=4.0.2">
 <style>
@@ -489,7 +492,11 @@ footer{color:rgba(205,220,247,.62)}
    <label for="email">Adresse e-mail</label><input id="email" type="email" autocomplete="email" placeholder="nom@exemple.fr">
    <label for="password">Mot de passe</label><input id="password" type="password" autocomplete="current-password" placeholder="Ton mot de passe">
   </div>
-  <label class="legal-consent" for="legalAccept"><input id="legalAccept" type="checkbox"><span>Lors de la création de mon compte, j’accepte les <a href="conditions.html" target="_blank" rel="noopener noreferrer">conditions d’utilisation</a> et reconnais avoir lu la <a href="confidentialite.html" target="_blank" rel="noopener noreferrer">politique de confidentialité</a>.</span></label>
+  <div class="legal-consents">
+   <label class="legal-consent" for="ageAccept"><input id="ageAccept" type="checkbox"><span>Je confirme avoir <strong>15 ans ou plus</strong>. Cette condition d’accès est une règle de Rchat, et non une affirmation sur l’âge légal général applicable à tous les services.</span></label>
+   <label class="legal-consent" for="legalAccept"><input id="legalAccept" type="checkbox"><span>J’accepte les <a href="conditions.html" target="_blank" rel="noopener noreferrer">conditions d’utilisation</a> et reconnais avoir lu la <a href="confidentialite.html" target="_blank" rel="noopener noreferrer">politique de confidentialité</a>.</span></label>
+   <label class="legal-consent" for="charterAccept"><input id="charterAccept" type="checkbox"><span>J’ai lu et j’accepte la <a href="charte.html" target="_blank" rel="noopener noreferrer">charte de bonne conduite</a>.</span></label>
+  </div>
   <div class="authrow"><button id="login" type="button">Se connecter <span aria-hidden="true">→</span></button><button id="signup" type="button">Créer un compte</button></div>
   <div class="auth-foot"><button id="reset" class="tiny" type="button">Mot de passe oublié ?</button><span>Accès soumis à validation du compte.</span></div>
   <p id="authError" class="muted" role="status" aria-live="polite"></p>
@@ -598,8 +605,9 @@ async function authAction(mode){
   let result;
   if(mode==="signup"){
    if(username.length<3){$("authError").textContent="Le pseudo doit contenir au moins 3 caractères.";return}
-   if(!$("legalAccept").checked){$("authError").textContent="Tu dois accepter les conditions d’utilisation et prendre connaissance de la politique de confidentialité.";return}
-   result=await db.auth.signUp({email,password,options:{data:{username,legal_version:"2026-12-27",legal_accepted_at:new Date().toISOString()}}});
+   if(!$("ageAccept").checked){$("authError").textContent="La création d’un compte Rchat est réservée aux personnes âgées de 15 ans ou plus.";return}
+   if(!$("legalAccept").checked||!$("charterAccept").checked){$("authError").textContent="Tu dois accepter les conditions d’utilisation et la charte, et prendre connaissance de la politique de confidentialité.";return}
+   result=await db.auth.signUp({email,password,options:{data:{username,age_confirmed:true,legal_version:"2026-12-27-v2",legal_accepted:true,privacy_acknowledged:true,charter_accepted:true,legal_accepted_at:new Date().toISOString()}}});
   }else{
    result=await db.auth.signInWithPassword({email,password});
   }
