@@ -1,9 +1,10 @@
-const CACHE_NAME = "rchat-static-v9";
+const CACHE_NAME = "rchat-static-v10";
 const APP_SHELL = [
   "./index.html",
   "./chat.html",
   "./confidentialite.html",
-  "./conditions.html",\n  "./chess.html",
+  "./conditions.html",
+  "./chess.html",
   "./profil.html",
   "./conversations.html",
   "./communaute.html",
@@ -30,7 +31,7 @@ const APP_SHELL = [
 self.addEventListener("install", (event) => {
   event.waitUntil((async () => {
     const cache = await caches.open(CACHE_NAME);
-    await cache.addAll(APP_SHELL);
+    await Promise.all(APP_SHELL.map(async (url) => { try { const response = await fetch(url, { cache: "reload" }); if (response.ok) await cache.put(url, response); } catch (_) {} }));
     await self.skipWaiting();
   })());
 });
