@@ -242,6 +242,76 @@ dialog{border-color:#b9ceff55;background:linear-gradient(145deg,#1b2b50,#0c142a)
  #board .piece{width:78%!important;height:78%!important;max-width:78%;max-height:78%}
 }
 
+
+/* RCHAT ÉCHECS — refonte interface responsive */
+.shell{width:min(1500px,calc(100% - 44px));padding:20px 0 42px}
+.hero{grid-template-columns:minmax(0,1.25fr) minmax(300px,.75fr);gap:14px;margin-bottom:14px}
+.hero-copy{min-height:174px;display:flex;flex-direction:column;justify-content:center}
+.hero-copy:after{right:4%;bottom:-68%;font-size:230px}
+.queue-card{min-height:174px;justify-content:center}
+#gameArea{grid-template-columns:minmax(0,1fr) 300px;gap:14px;align-items:stretch;margin-top:12px}
+#gameArea>.game-card{min-width:0;padding:clamp(14px,1.8vw,22px);border-radius:24px;background:linear-gradient(150deg,rgba(22,35,67,.96),rgba(8,14,30,.97))}
+.game-head{padding:0 3px 12px;margin-bottom:12px;border-bottom:1px solid #b5caff18}
+.game-title{font-size:16px}
+.game-sub{font-size:11px}
+.board-wrap{width:min(100%,680px);max-width:680px}
+.board-frame{padding:clamp(8px,1.25vw,13px);border-radius:22px}
+.board{width:100%;aspect-ratio:1;grid-template-columns:repeat(8,minmax(0,1fr));grid-template-rows:repeat(8,minmax(0,1fr))}
+.square{aspect-ratio:1;min-width:0;min-height:0}
+.piece{width:82%;height:82%}
+.board-foot{font-size:10px;padding:0 5px}
+.side-stack{gap:11px;align-self:start}
+.player-card,.turn-card,.move-list{border-radius:17px}
+.player-card{min-height:68px}
+.turn-card{min-height:104px;display:flex;flex-direction:column;justify-content:center}
+.move-list{max-height:250px}
+.side-actions{grid-template-columns:1fr 1fr}
+.side-actions button{min-height:40px}
+.info-grid{margin-top:15px}
+.auth-card{border-radius:22px}
+.reward-section{margin-top:18px}
+@media(min-width:1200px){
+ #gameArea>.game-card{padding:22px}
+ .board-wrap{width:min(100%,min(700px,calc(100svh - 285px)))}
+}
+@media(max-width:980px){
+ #gameArea{grid-template-columns:minmax(0,1fr)}
+ #gameArea>.game-card{width:100%}
+ .board-wrap{width:min(100%,min(680px,calc(100svh - 270px)))}
+ .side-stack{grid-template-columns:repeat(2,minmax(0,1fr));align-items:stretch}
+ .move-list,.side-actions{grid-column:span 2}
+}
+@media(max-width:680px){
+ .shell{width:calc(100% - 18px);padding:12px 0 28px}
+ .hero{grid-template-columns:1fr;gap:9px}
+ .hero-copy{min-height:0;padding:17px 18px}
+ .queue-card{min-height:0;padding:16px 18px}
+ #gameArea{margin-top:10px;gap:9px}
+ #gameArea>.game-card{padding:9px;border-radius:17px}
+ .game-head{padding:0 3px 8px;margin-bottom:8px}
+ .game-title{font-size:14px}
+ .board-wrap{width:min(100%,calc(100vw - 42px));max-width:560px}
+ .board-frame{padding:6px;border-radius:14px}
+ .board{border-radius:5px}
+ .piece{width:84%;height:84%}
+ .board-foot{font-size:8px;margin-top:7px}
+ .side-stack{gap:7px}
+ .player-card{min-height:58px;padding:8px}
+ .turn-card{min-height:90px;padding:10px}
+ .move-list{max-height:175px}
+ .side-actions button{min-height:38px;font-size:10px}
+}
+@media(max-width:420px){
+ .side-stack{grid-template-columns:1fr}
+ .move-list,.side-actions{grid-column:auto}
+ .side-actions{grid-template-columns:1fr 1fr}
+ .hero-tags .tag{font-size:9px}
+}
+@media(hover:none){
+ .square:hover .piece{transform:none;filter:none}
+ .primary:hover,.secondary:hover{transform:none}
+}
+
 </style>
 <link rel="stylesheet" href="rchat-global.css?v=4.0.2">
 </head>
