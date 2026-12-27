@@ -585,7 +585,7 @@ const hr=new Date().getHours();$('#greet').textContent=(hr<5?'Bonne nuit':hr<12?
 
 /* Cartes : rendu, filtres, recherche */
 let filt='all',query='';
-const RK='rchat-hub-recent';let recent=[];try{recent=JSON.parse(localStorage.getItem(RK)||'[]')}catch(e){}
+const RK='rchat-hub-recent';let recent=[];try{recent=JSON.parse(localStorage.getItem(RK)||'[]')}catch(e){}if(!Array.isArray(recent))recent=[];recent=recent.filter(x=>typeof x==='string'&&APPS.some(a=>a.n===x)).slice(0,3);
 function remember(n){recent=[n,...recent.filter(x=>x!==n)].slice(0,3);try{localStorage.setItem(RK,JSON.stringify(recent))}catch(e){}}
 function renderRecent(){const box=$('#recent'),list=recent.map(n=>APPS.find(a=>a.n===n)).filter(Boolean);box.hidden=!list.length||query.trim()!==''||filt!=='all';box.querySelector('.recent-list').innerHTML=list.map(a=>`<a class="recent-chip" href="${a.h}" style="--accent:${a.a}">${svg(a.i,18)}<span>${a.n.replace('Rchat — ','')}</span></a>`).join('')}
 function renderApps(){
@@ -797,7 +797,20 @@ $('#closeInstallHelp').addEventListener('click',()=>ih.close());
 if('serviceWorker' in navigator&&location.protocol.startsWith('http'))addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}));
 </script>
 <script src="rchat-hub-enhancements.js" defer></script>
-<script src="rchat-global.js" defer></script>
+
 <script src="rchat-community.js?v=4.0.1"></script>
+
+<style id="rchat-hub-visibility-hotfix">
+/* Hotfix affichage Rchat Hub : priorité au contenu, même si un effet visuel échoue. */
+html,body{filter:none!important}
+#photo{opacity:.22!important}
+.scene:after{pointer-events:none}
+#groups,.group,.app-grid,.app-card,.app-card>*{visibility:visible!important}
+#groups .app-card{position:relative;z-index:1;color:#f5f7ff!important;opacity:1!important;filter:none!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important}
+#groups .app-card h3,#groups .app-card .app-status,#groups .app-card .app-logo{visibility:visible!important;opacity:1!important;filter:none!important}
+#groups .app-card:before,#groups .app-card:after{pointer-events:none}
+.pick,.hero-stats,.quick,.info-card,.rule,.faq details{backdrop-filter:none!important;-webkit-backdrop-filter:none!important}
+@media(prefers-reduced-motion:reduce){.app-card{transform:none!important}}
+</style>
 </body>
 </html>
