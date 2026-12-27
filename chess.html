@@ -280,7 +280,11 @@ async function loadGame(){
  $("gameSub").textContent="Partie #"+gameId.slice(0,8).toUpperCase();
  $("livePill").textContent=data.status==="active"?"EN DIRECT":"PARTIE TERMINÉE";
  renderBoard();renderMoves();updateTurn();
- if(data.status==="finished")await loadLeaderboard();
+ if(data.status==="finished"){
+  await loadLeaderboard();
+  const gained=data.result==="1/2-1/2"?5:(data.winner_id===user.id?10:5);
+  $("rewardNote").textContent="Partie terminée : +"+gained+" points ajoutés à ton compte.";
+ }
  $("newGame").hidden=data.status!=="finished";
  $("queueCard").style.display=data.status==="finished"?"flex":"none";
  if(data.status==="finished"){
@@ -383,7 +387,8 @@ async function loadLeaderboard(){
  const slots=[{cls:"second",medal:"🥈",row:top[1]},{cls:"first",medal:"🥇",row:top[0]},{cls:"third",medal:"🥉",row:top[2]}];
  $("podium").innerHTML=slots.map(s=>'<div class="podium-slot '+s.cls+'"><div class="podium-medal">'+s.medal+'</div><div class="podium-name">'+(s.row?escapeHtml(names.get(s.row.user_id)||"Joueur Rchat"):"À prendre")+'</div><div class="podium-points">'+(s.row?Number(s.row.points_total).toLocaleString("fr-FR")+" pts":"—")+'</div></div>').join("");
  $("leaderList").innerHTML=(rows||[]).slice(3,10).map((r,i)=>'<div class="leader-row"><span class="leader-rank">'+(i+4)+'</span><span class="leader-user">'+escapeHtml(names.get(r.user_id)||"Joueur Rchat")+'<small>'+r.wins+' victoire(s) · '+r.losses+' défaite(s) · '+r.draws+' nul(s)</small></span><strong class="leader-score">'+Number(r.points_total).toLocaleString("fr-FR")+' pts</strong></div>').join("")||'<div class="empty-moves">Le classement se remplira après les premières parties.</div>';
- const mine=(rows||[]).find(r=>r.user_id===user.id),balance=Number(mine?.points_balance||0);
+ const {data:mine}=await db.from("rchat_chess_scores").select("points_balance").eq("user_id",user.id).maybeSingle();
+ const balance=Number(mine?.points_balance||0);
  $("pointsBalance").textContent=balance.toLocaleString("fr-FR");
  $("rewardProgress").style.width=Math.min(100,balance/5)+"%";
  $("redeemPremium").disabled=balance<500;
@@ -395,8 +400,8 @@ $("redeemPremium").addEventListener("click",async()=>{
  button.disabled=true;$("rewardNote").textContent="Échange en cours…";
  const {data,error}=await db.rpc("rchat_chess_redeem_premium");
  if(error){$("rewardNote").textContent=error.message.includes("not_enough_points")?"Il te manque des points.":error.message.includes("rchat_access_required")?"Ton compte Rchat doit être validé.":"Impossible d’activer la récompense : "+error.message;await loadLeaderboard();return}
- $("rewardNote").textContent="Récompense activée ! 24 heures de Rchat Premium ont été ajoutées.";
  await loadLeaderboard();
+ $("rewardNote").textContent="Récompense activée ! 24 heures de Rchat Premium ont été ajoutées.";
 });
 
 async function boot(){
