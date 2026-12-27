@@ -460,6 +460,11 @@ footer{color:rgba(205,220,247,.62)}
 
 </style>
 <link rel="stylesheet" href="rchat-global.css?v=4.0.2">
+<style>
+.legal-consent{display:flex;align-items:flex-start;gap:10px;margin:16px 0 4px;color:#b9c8e3;font-size:12px;line-height:1.55}
+.legal-consent input{width:17px;height:17px;flex:0 0 17px;margin:2px 0 0;accent-color:#76edff}
+.legal-consent a{color:#9edcff;text-decoration:underline;text-underline-offset:2px}
+</style>
 </head>
 <body class="chat" data-rchat-page="chat">
 <header class="site-header">
@@ -484,6 +489,7 @@ footer{color:rgba(205,220,247,.62)}
    <label for="email">Adresse e-mail</label><input id="email" type="email" autocomplete="email" placeholder="nom@exemple.fr">
    <label for="password">Mot de passe</label><input id="password" type="password" autocomplete="current-password" placeholder="Ton mot de passe">
   </div>
+  <label class="legal-consent" for="legalAccept"><input id="legalAccept" type="checkbox"><span>Lors de la création de mon compte, j’accepte les <a href="conditions.html" target="_blank" rel="noopener noreferrer">conditions d’utilisation</a> et reconnais avoir lu la <a href="confidentialite.html" target="_blank" rel="noopener noreferrer">politique de confidentialité</a>.</span></label>
   <div class="authrow"><button id="login" type="button">Se connecter <span aria-hidden="true">→</span></button><button id="signup" type="button">Créer un compte</button></div>
   <div class="auth-foot"><button id="reset" class="tiny" type="button">Mot de passe oublié ?</button><span>Accès soumis à validation du compte.</span></div>
   <p id="authError" class="muted" role="status" aria-live="polite"></p>
@@ -592,7 +598,8 @@ async function authAction(mode){
   let result;
   if(mode==="signup"){
    if(username.length<3){$("authError").textContent="Le pseudo doit contenir au moins 3 caractères.";return}
-   result=await db.auth.signUp({email,password,options:{data:{username}}});
+   if(!$("legalAccept").checked){$("authError").textContent="Tu dois accepter les conditions d’utilisation et prendre connaissance de la politique de confidentialité.";return}
+   result=await db.auth.signUp({email,password,options:{data:{username,legal_version:"2026-12-27",legal_accepted_at:new Date().toISOString()}}});
   }else{
    result=await db.auth.signInWithPassword({email,password});
   }
@@ -873,6 +880,6 @@ db.auth.getSession().then(async({data,error})=>{
  document.querySelectorAll(".primary-nav a[data-page]").forEach(a=>{if(a.dataset.page===here){a.classList.add("active");a.setAttribute("aria-current","page")}});
 })();
 </script>
-<footer><span>Rchat 3.0 · Une communauté créative.</span><span>Un espace pour discuter, créer et partager.</span></footer>
+<footer><span>Rchat · Une communauté créative.</span><span>Un espace pour discuter, créer et partager.</span><nav aria-label="Informations légales" style="display:flex;gap:14px;flex-wrap:wrap"><a href="confidentialite.html">Confidentialité</a><a href="conditions.html">Conditions d’utilisation</a></nav></footer>
 <script src="rchat-community.js?v=4.0.1"></script>
 </body></html>
