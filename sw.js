@@ -1,7 +1,7 @@
-const CACHE_NAME = "rchat-static-v6";
+const CACHE_NAME = "rchat-static-v7";
 const APP_SHELL = [
   "./index.html",
-  "./chat.html",
+  "./chat.html",\n  "./chess.html",
   "./profil.html",
   "./conversations.html",
   "./communaute.html",
