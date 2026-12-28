@@ -470,6 +470,23 @@ body>header,body>main,body>footer{position:relative;z-index:1}
 @media(max-width:620px){#rchat-launchpad{padding:30px 15px 44px}#rchat-launchpad .launch-heading{align-items:flex-start}#rchat-launchpad .launch-heading p{font-size:.9rem}#rchat-launchpad .launch-count{padding:9px 11px;gap:6px}#rchat-launchpad .launch-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}#rchat-launchpad .launch-app{min-height:137px;padding:13px 5px 10px;border-radius:18px}#rchat-launchpad .launch-icon{width:60px;height:60px;border-radius:18px;font-size:1.65rem}#rchat-launchpad .launch-app strong{font-size:.82rem}#rchat-launchpad .launch-app small{font-size:.66rem}#rchat-launchpad .launch-guide summary{padding:14px}#rchat-launchpad .guide-content{padding:0 15px 15px}}
 @media(prefers-reduced-motion:reduce){#rchat-launchpad .launch-app,#rchat-launchpad .guide-arrow{transition:none!important}#rchat-launchpad .launch-app:hover{transform:none}}
 </style>
+<style id="rchat-hub-menu-style">
+.hub-menu{position:relative;display:block;flex:0 0 auto}
+.hub-menu>summary{list-style:none;cursor:pointer;user-select:none}
+.hub-menu>summary::-webkit-details-marker{display:none}
+.hub-menu[open]>summary{border-color:#9bbaff99;background:#739cff2b}
+.hub-menu-panel{position:absolute;top:calc(100% + 12px);right:0;z-index:1000;width:min(330px,calc(100vw - 28px));padding:10px;border:1px solid #9dbaff3b;border-radius:18px;background:#0b1430f7;box-shadow:0 24px 70px #0009;backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px)}
+.hub-menu-label{display:block;padding:9px 11px 7px;color:#91a9d5;font-size:.68rem;font-weight:900;letter-spacing:.14em}
+.hub-menu-panel a{display:flex;align-items:center;gap:12px;padding:10px 11px;border-radius:12px;color:#eef4ff;text-decoration:none}
+.hub-menu-panel a:hover,.hub-menu-panel a:focus-visible{background:#ffffff12;outline:none}
+.hub-menu-panel a>span:first-child{width:34px;height:34px;display:grid;place-items:center;border-radius:11px;background:#8baaff18;font-size:1.05rem}
+.hub-menu-panel strong,.hub-menu-panel small{display:block}
+.hub-menu-panel strong{font-size:.87rem}
+.hub-menu-panel small{margin-top:2px;color:#9eafd0;font-size:.72rem}
+.hub-menu-divider{height:1px;margin:7px 5px;background:#a9c5ff20}
+@media(max-width:980px){.hub-menu-panel{right:0;max-height:min(70vh,560px);overflow:auto}}
+@media(max-width:560px){.hub-menu>summary{padding:9px 10px;font-size:.8rem}.nav-right{margin-left:auto}.nav-right #bgButton{display:none}}
+</style>
 </head>
 <body>
 <div class="scene" aria-hidden="true">
@@ -488,7 +505,21 @@ body>header,body>main,body>footer{position:relative;z-index:1}
     <a class="brand" href="#accueil"><span class="brand-mark">R</span><span>Rchat <span style="color:var(--t1)">Hub</span></span></a>
     <button class="ghost mobile-menu" id="menuButton" type="button" aria-expanded="false" aria-controls="mainLinks">☰ Menu</button>
     <div class="nav-links" id="mainLinks"><a href="#applications">Applications</a><a href="chess.html">Échecs</a><a href="#rchat40">Nouveautés 4.0</a><a href="communaute.html">Communauté</a><a href="evenements-communautaires.html">Événements</a><a href="conversations.html">CODE CHAT</a><a href="defis.html">Défis</a><a href="profil.html">Mon profil</a><a href="ia.html">RchatIA</a><a href="premium.html">Rchat+</a><a href="#regles">Règlement</a><a class="menu-only" href="#" id="installLink">Installer l'application</a></div>
-    <div class="nav-right">
+    <div class="nav-right"><details class="hub-menu">
+  <summary class="ghost" aria-label="Ouvrir le menu général">☰ Menu</summary>
+  <div class="hub-menu-panel" role="menu" aria-label="Menu Rchat">
+    <span class="hub-menu-label">INFORMATIONS</span>
+    <a role="menuitem" href="mises-a-jour.html"><span>✨</span><span><strong>Mises à jour</strong><small>Nouveautés et corrections</small></span></a>
+    <a role="menuitem" href="confidentialite.html"><span>🔒</span><span><strong>Politique de confidentialité</strong><small>Données personnelles et vie privée</small></span></a>
+    <a role="menuitem" href="conditions.html"><span>📄</span><span><strong>Conditions d’utilisation</strong><small>Règles d’accès au service</small></span></a>
+    <a role="menuitem" href="charte.html"><span>🤝</span><span><strong>Charte de bonne conduite</strong><small>Respect et sécurité</small></span></a>
+    <a role="menuitem" href="#regles"><span>📘</span><span><strong>Règlement Rchat</strong><small>Règles de la communauté</small></span></a>
+    <a role="menuitem" href="#faq"><span>❔</span><span><strong>Aide &amp; questions fréquentes</strong><small>Comprendre le fonctionnement</small></span></a>
+    <div class="hub-menu-divider"></div>
+    <a role="menuitem" href="chat.html"><span>💬</span><span><strong>Ouvrir Rchat</strong><small>Accéder à la messagerie</small></span></a>
+  </div>
+</details>
+
       <button class="ghost" id="bgButton" type="button" aria-label="Changer le fond"><span data-ic="palette"></span>Fond</button>
       <button class="ghost" id="installButton" type="button">＋ Installer</button>
       <a class="nav-cta" href="chat.html">Ouvrir Rchat <span>↗</span></a>
@@ -661,6 +692,7 @@ body>header,body>main,body>footer{position:relative;z-index:1}
     <div><h4>Explorer</h4><a href="#applications">Applications</a><a href="evenements-communautaires.html">Événements</a><a href="evenements.html">Labo des billes</a><a href="#decouvrir">Découvrir</a></div>
     <div><h4>Communauté</h4><a href="#equipe">Équipe &amp; modération</a><a href="#regles">Règlement</a><a href="#faq">Questions fréquentes</a></div>
     <div><h4>Accès</h4><a href="chat.html">Ouvrir Rchat</a><a href="premium.html">Rchat+</a><a href="ia.html">RchatIA</a></div>
+    <div><h4>Informations &amp; nouveautés</h4><a href="mises-a-jour.html">Mises à jour</a><a href="charte.html">Charte de bonne conduite</a><a href="confidentialite.html">Politique de confidentialité</a><a href="conditions.html">Conditions d’utilisation</a></div>
     <div><h4>Informations légales</h4><a href="charte.html">Charte de bonne conduite</a><a href="confidentialite.html">Politique de confidentialité</a><a href="conditions.html">Conditions d’utilisation</a></div>
   </div>
   <div class="wrap copy">© <span id="year"></span> Rchat · <a href="charte.html">Charte</a> · <a href="confidentialite.html">Vie privée</a> · <a href="conditions.html">CGU</a></div>
