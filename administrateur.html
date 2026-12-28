@@ -20,6 +20,34 @@ main{min-width:0}.welcome{position:relative;overflow:hidden;padding:27px 29px;bo
 #toast{position:fixed;z-index:20;bottom:20px;left:50%;transform:translateX(-50%);max-width:min(90vw,560px);padding:12px 16px;border:1px solid #8baaff38;border-radius:13px;background:#172747;box-shadow:0 12px 35px #0008;color:#eef4ff;font-size:12px;display:none}
 @media(max-width:900px){.layout{grid-template-columns:1fr}.sidebar{position:static}.nav{grid-template-columns:repeat(4,1fr)}.nav button{justify-content:center;padding:10px 5px}.nav button .nav-text{display:none}.side-label,.side-foot{display:none}.stats{grid-template-columns:repeat(2,1fr)}}
 @media(max-width:620px){.app{width:calc(100% - 20px);padding-top:12px}.topbar{align-items:flex-start}.top-actions .status{display:none}.welcome{padding:21px}.panel{padding:15px}.stats{gap:8px}.stat{padding:13px}.stat strong{font-size:24px}.two,.tool-grid{grid-template-columns:1fr}.nav{grid-template-columns:repeat(4,1fr)}.nav button{font-size:10px}.panel-head{flex-direction:column}}
+
+/* Rchat 3D Admin refresh — preserves existing controls and data logic */
+:root{--surface:rgba(13,25,54,.78);--surface2:#101e42;--line:rgba(116,166,255,.2);--shadow:0 24px 70px #02061780}
+body{background:radial-gradient(ellipse at 12% 0%,#123c83 0,transparent 34%),radial-gradient(ellipse at 94% 8%,#4a1b83 0,transparent 30%),linear-gradient(145deg,#050a19,#091631 55%,#090d22)}
+.brand-icon{width:48px;height:48px;object-fit:contain;filter:drop-shadow(0 8px 18px #3a85ff55)}
+.sidebar{border-radius:26px;background:linear-gradient(160deg,rgba(17,35,76,.94),rgba(22,17,58,.92));border-color:#739bff35}
+.nav{gap:8px}.nav button{min-height:54px;padding:8px 10px;border-radius:16px;gap:12px;color:#c2d1f1;font-size:12px}
+.nav button.active{background:linear-gradient(105deg,#087cff38,#793cff36);border-color:#62a8ff55;box-shadow:inset 0 1px #ffffff18,0 8px 24px #153d9b25}
+.nav button:hover{background:#ffffff10;border-color:#ffffff17}
+.nav-icon-img{width:43px;height:43px;object-fit:contain;flex:0 0 43px;filter:drop-shadow(0 5px 8px #0007)}
+.nav-text{line-height:1.2}
+.welcome{min-height:208px;padding:30px 34px;border-radius:28px;background:linear-gradient(115deg,#102d61ee,#29175ce8 70%,#171d50ee);border-color:#83b3ff4a}
+.welcome h1{font-size:clamp(30px,4vw,45px);text-shadow:0 5px 25px #0005}
+.welcome-art{position:absolute;width:185px;height:185px;object-fit:contain;right:26px;top:10px;filter:drop-shadow(0 16px 24px #0008);opacity:.96;pointer-events:none}
+.welcome>*:not(.welcome-art){position:relative;z-index:1}.welcome p{max-width:640px}
+.stat,.panel{border-color:#83aaff25;background:linear-gradient(145deg,rgba(16,31,66,.9),rgba(15,21,51,.88));box-shadow:0 15px 40px #0206174d,inset 0 1px #ffffff0b}
+.stat{border-radius:21px;padding:18px;transition:transform .2s,border-color .2s}.stat:hover{transform:translateY(-3px);border-color:#7bb7ff66}
+.stat-icon{width:48px;height:48px;border-radius:14px;background:linear-gradient(145deg,#ffffff12,#7b9cff12)}
+.stat-icon .nav-icon-img{width:44px;height:44px;filter:drop-shadow(0 4px 8px #0007)}
+.panel{border-radius:22px}.btn,.icon-btn,.field,.search{border-radius:13px}
+.btn.primary{background:linear-gradient(115deg,#087cff,#713cff);box-shadow:0 9px 24px #235fff3b}.btn.primary:hover{filter:brightness(1.12)}
+.tool-card{border-radius:18px;background:linear-gradient(145deg,#ffffff0a,#ffffff04);transition:transform .2s,border-color .2s}.tool-card:hover{transform:translateY(-2px);border-color:#80aaff55}
+.tool-title{display:flex;align-items:center;gap:10px;min-height:48px}.tool-title .nav-icon-img{width:48px;height:48px;object-fit:contain;filter:drop-shadow(0 5px 8px #0008)}
+.gate-art{display:block;width:104px;height:104px;object-fit:contain;margin:0 auto 8px;filter:drop-shadow(0 12px 20px #0008)}
+#gate{text-align:center;border-radius:26px;background:linear-gradient(145deg,#132d60,#21174d);border-color:#80aaff44}#gate .sub{max-width:480px;margin:0 auto 18px}
+.table-wrap{border-radius:16px}th{background:#111f42}.avatar{box-shadow:0 5px 14px #0005}
+@media(max-width:900px){.nav{grid-template-columns:repeat(4,minmax(0,1fr))}.nav button{justify-content:flex-start;min-height:64px}.nav-icon-img{width:40px;height:40px;flex-basis:40px}.welcome-art{width:145px;height:145px;right:10px;top:18px}}
+@media(max-width:620px){.app{width:calc(100% - 18px)}.welcome{padding:21px;min-height:190px}.welcome-art{width:108px;height:108px;right:4px;top:8px;opacity:.72}.welcome h1{max-width:75%;font-size:28px}.welcome p{max-width:100%;font-size:12px}.nav{grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}.nav button{min-height:62px;padding:7px;border-radius:14px;gap:8px}.nav-icon-img{width:38px;height:38px;flex-basis:38px}.nav button .nav-text{display:block;font-size:10px}.stat-icon{width:42px;height:42px}.stat-icon .nav-icon-img{width:40px;height:40px}.tool-title .nav-icon-img{width:43px;height:43px}.gate-art{width:90px;height:90px}}
 </style>
 <link rel="stylesheet" href="rchat-4.css">
   <script src="rchat-loading.js"></script>
@@ -43,7 +71,7 @@ main{min-width:0}.welcome{position:relative;overflow:hidden;padding:27px 29px;bo
 </section>
 
 <section id="gate" class="panel login">
-  <div style="font-size:30px">◈</div><h2>Vérification des autorisations</h2>
+  <img class="gate-art" src="assets/app-icons-3d/rchat-ia.webp" alt=""><h2>Vérification des autorisations</h2>
   <p id="gateText" class="sub">Connexion à Supabase et contrôle des droits en cours…</p>
   <button class="btn primary hidden" id="gateLogin">Ouvrir la connexion</button>
 </section>
@@ -127,12 +155,12 @@ main{min-width:0}.welcome{position:relative;overflow:hidden;padding:27px 29px;bo
     <section class="page" id="page-tools">
       <section class="panel"><div class="panel-head"><div><h2>Boîte à outils locale</h2><p class="sub">Fonctions exécutées dans ton navigateur, sans écriture dans Supabase.</p></div><span class="pill you">LOCAL</span></div>
         <div class="tool-grid">
-          <div class="tool-card"><h3>📦 Export complet des données chargées</h3><p>Crée un fichier JSON avec les profils et la liste des administrateurs actuellement en mémoire.</p><div class="tool-actions"><button class="btn" id="exportJson">Exporter JSON</button></div></div>
-          <div class="tool-card"><h3>📊 Rapport de synthèse</h3><p>Génère un petit rapport texte avec les volumes connus et l'état de la session.</p><div class="tool-actions"><button class="btn" id="exportReport">Télécharger le rapport</button></div></div>
-          <div class="tool-card"><h3>🧹 Nettoyage d'affichage</h3><p>Réinitialise les recherches, filtres et la pagination sans modifier les comptes.</p><div class="tool-actions"><button class="btn" id="resetFilters">Réinitialiser les filtres</button></div></div>
-          <div class="tool-card"><h3>🗂️ Sauvegarde locale de session</h3><p>Enregistre une copie de travail dans le stockage de ce navigateur. Elle n'est pas partagée et peut devenir obsolète.</p><div class="tool-actions"><button class="btn" id="saveLocal">Créer la sauvegarde</button><button class="btn secondary" id="downloadLocal">Télécharger la sauvegarde</button></div></div>
-          <div class="tool-card"><h3>🧾 Journal d'activité</h3><p>Consulte les actions réalisées depuis l'ouverture de cette page. Ce journal est local et n'est pas une preuve d'audit serveur.</p><div class="tool-actions"><button class="btn" id="exportLog">Exporter le journal</button><button class="btn secondary" id="clearLog2">Effacer</button></div></div>
-          <div class="tool-card"><h3>🔄 Synchronisation manuelle</h3><p>Recharge les trois ensembles de données utilisés par ce tableau de bord.</p><div class="tool-actions"><button class="btn primary" id="refreshAll">Synchroniser maintenant</button></div></div>
+          <div class="tool-card"><h3 class="tool-title"><img class="nav-icon-img" src="assets/app-icons-3d/profil.webp" alt=""><span>Export complet des données chargées</span></h3><p>Crée un fichier JSON avec les profils et la liste des administrateurs actuellement en mémoire.</p><div class="tool-actions"><button class="btn" id="exportJson">Exporter JSON</button></div></div>
+          <div class="tool-card"><h3 class="tool-title"><img class="nav-icon-img" src="assets/app-icons-3d/communaute.webp" alt=""><span>Rapport de synthèse</span></h3><p>Génère un petit rapport texte avec les volumes connus et l'état de la session.</p><div class="tool-actions"><button class="btn" id="exportReport">Télécharger le rapport</button></div></div>
+          <div class="tool-card"><h3 class="tool-title"><img class="nav-icon-img" src="assets/app-icons-3d/parametres.webp" alt=""><span>Nettoyage d'affichage</span></h3><p>Réinitialise les recherches, filtres et la pagination sans modifier les comptes.</p><div class="tool-actions"><button class="btn" id="resetFilters">Réinitialiser les filtres</button></div></div>
+          <div class="tool-card"><h3 class="tool-title"><img class="nav-icon-img" src="assets/app-icons-3d/code-chat.webp" alt=""><span>Sauvegarde locale de session</span></h3><p>Enregistre une copie de travail dans le stockage de ce navigateur. Elle n'est pas partagée et peut devenir obsolète.</p><div class="tool-actions"><button class="btn" id="saveLocal">Créer la sauvegarde</button><button class="btn secondary" id="downloadLocal">Télécharger la sauvegarde</button></div></div>
+          <div class="tool-card"><h3 class="tool-title"><img class="nav-icon-img" src="assets/app-icons-3d/chat.webp" alt=""><span>Journal d'activité</span></h3><p>Consulte les actions réalisées depuis l'ouverture de cette page. Ce journal est local et n'est pas une preuve d'audit serveur.</p><div class="tool-actions"><button class="btn" id="exportLog">Exporter le journal</button><button class="btn secondary" id="clearLog2">Effacer</button></div></div>
+          <div class="tool-card"><h3 class="tool-title"><img class="nav-icon-img" src="assets/app-icons-3d/evenements.webp" alt=""><span>Synchronisation manuelle</span></h3><p>Recharge les trois ensembles de données utilisés par ce tableau de bord.</p><div class="tool-actions"><button class="btn primary" id="refreshAll">Synchroniser maintenant</button></div></div>
         </div>
       </section>
       <section class="panel"><h2>Ce qui peut rester côté navigateur</h2><p class="sub">Ces optimisations limitent les appels, mais ne déplacent pas les responsabilités sensibles hors du serveur.</p><div class="notice good">Recherche, filtres, tri, pagination, exports, rapports, statistiques dérivées, cache temporaire et préférences d'affichage : traitement local possible.</div><div class="notice warn" style="margin-top:9px">Connexion, validation des droits, attribution/révocation d'un rôle, accès aux données privées et règles anti-abus : doivent rester contrôlés côté serveur. Ne jamais simuler ces protections en JavaScript.</div></section>
