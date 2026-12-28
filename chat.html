@@ -624,7 +624,7 @@ jump.onclick=()=>{$("messages").scrollTop=$("messages").scrollHeight;jump.hidden
 $("messages").addEventListener("scroll",()=>{if(atBottom($("messages")))jump.hidden=true});
 function keep(box,key,data){const stick=box.dataset.key!==String(key)||atBottom(box),top=box.scrollTop,last=String(data?.at(-1)?.id??""),fresh=last!==box.dataset.last;return()=>{box.dataset.key=key;box.dataset.last=last;box.scrollTop=stick?box.scrollHeight:top;if(stick)jump.hidden=true;else if(fresh)jump.hidden=false}}
 function frErr(m){return /invalid login/i.test(m)?"Pseudo ou mot de passe incorrect.":/not confirmed/i.test(m)?"Confirme d’abord ton adresse e-mail.":/already registered/i.test(m)?"Un compte existe déjà avec cet e-mail.":/at least 6/i.test(m)?"Le mot de passe doit contenir au moins 6 caractères.":/rate limit/i.test(m)?"Trop d’essais, réessaie dans quelques minutes.":m}
-["email","password"].forEach(i=>$(i).addEventListener("keydown",e=>{if(e.key==="Enter")authAction("login")}));
+
 async function checkRchatApproval(uid){
  const {data,error}=await db.from("rchat3_access").select("status").eq("user_id",uid).maybeSingle();
  if(error){console.error("Validation Rchat:",error);return {ok:false,status:"error",message:"Impossible de vérifier l'autorisation du compte. Réessaie dans un instant."};}
