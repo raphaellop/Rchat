@@ -81,19 +81,20 @@ body{background:radial-gradient(ellipse at 12% 0%,#123c83 0,transparent 34%),rad
   <aside class="sidebar">
     <div class="side-label">ESPACE ADMINISTRATEUR</div>
     <nav class="nav">
-      <button class="active" data-page="overview"><span class="nav-icon">⌂</span><span class="nav-text">Vue générale</span></button>
-      <button data-page="members"><span class="nav-icon">♙</span><span class="nav-text">Membres</span></button>
-      <button data-page="admins"><span class="nav-icon">✦</span><span class="nav-text">Administrateurs</span></button>
-      <button data-page="premium"><span class="nav-icon">◇</span><span class="nav-text">Rchat+</span></button>
-      <button data-page="tools"><span class="nav-icon">⚙</span><span class="nav-text">Outils locaux</span></button>
-      <button data-page="security"><span class="nav-icon">🛡</span><span class="nav-text">Sécurité & filtre</span></button>
-      <button data-page="emails"><span class="nav-icon">✉</span><span class="nav-text">Adresses e-mail</span></button>
+      <button class="active" data-page="overview"><img class="nav-icon-img" src="assets/app-icons-3d/parametres.webp" alt=""><span class="nav-text">Vue générale</span></button>
+      <button data-page="members"><img class="nav-icon-img" src="assets/app-icons-3d/profil.webp" alt=""><span class="nav-text">Membres</span></button>
+      <button data-page="admins"><img class="nav-icon-img" src="assets/app-icons-3d/rchat-plus.webp" alt=""><span class="nav-text">Administrateurs</span></button>
+      <button data-page="premium"><img class="nav-icon-img" src="assets/app-icons-3d/rchat-plus.webp" alt=""><span class="nav-text">Rchat+</span></button>
+      <button data-page="tools"><img class="nav-icon-img" src="assets/app-icons-3d/code-chat.webp" alt=""><span class="nav-text">Outils locaux</span></button>
+      <button data-page="security"><img class="nav-icon-img" src="assets/app-icons-3d/parametres.webp" alt=""><span class="nav-text">Sécurité & filtre</span></button>
+      <button data-page="emails"><img class="nav-icon-img" src="assets/app-icons-3d/chat.webp" alt=""><span class="nav-text">Adresses e-mail</span></button>
     </nav>
     <div class="side-foot">Les outils locaux fonctionnent dans ton navigateur. Les permissions, les données partagées et les actions sensibles restent gérées par la base sécurisée.</div>
   </aside>
 
   <main>
     <section class="welcome">
+      <img class="welcome-art" src="assets/app-icons-3d/parametres.webp" alt="">
       <div class="eyebrow">CENTRE DE PILOTAGE · ESPACE PRIVILÉGIÉ</div>
       <h1>Administration Rchat</h1>
       <p>Un tableau de bord plus complet pour superviser les comptes, gérer les accès et effectuer des opérations locales sans multiplier les traitements côté serveur.</p>
@@ -102,10 +103,10 @@ body{background:radial-gradient(ellipse at 12% 0%,#123c83 0,transparent 34%),rad
 
     <section class="page active" id="page-overview">
       <div class="stats">
-        <div class="stat"><div class="stat-top">MEMBRES CHARGÉS <span class="stat-icon">♙</span></div><strong id="memberCount">—</strong><small id="memberHint">Profils récupérés</small></div>
-        <div class="stat"><div class="stat-top">MESSAGES PUBLICS <span class="stat-icon">▤</span></div><strong id="messageCount">—</strong><small>Compteur de la base</small></div>
-        <div class="stat"><div class="stat-top">ADMINISTRATEURS <span class="stat-icon">✦</span></div><strong id="adminCount">—</strong><small>Accès privilégiés</small></div>
-        <div class="stat"><div class="stat-top">RÉSULTATS FILTRÉS <span class="stat-icon">⌕</span></div><strong id="filteredCount">—</strong><small>Calculé dans le navigateur</small></div>
+        <div class="stat"><div class="stat-top">MEMBRES CHARGÉS <span class="stat-icon"><img class="nav-icon-img" src="assets/app-icons-3d/profil.webp" alt=""></span></div><strong id="memberCount">—</strong><small id="memberHint">Profils récupérés</small></div>
+        <div class="stat"><div class="stat-top">MESSAGES PUBLICS <span class="stat-icon"><img class="nav-icon-img" src="assets/app-icons-3d/chat.webp" alt=""></span></div><strong id="messageCount">—</strong><small>Compteur de la base</small></div>
+        <div class="stat"><div class="stat-top">ADMINISTRATEURS <span class="stat-icon"><img class="nav-icon-img" src="assets/app-icons-3d/rchat-plus.webp" alt=""></span></div><strong id="adminCount">—</strong><small>Accès privilégiés</small></div>
+        <div class="stat"><div class="stat-top">RÉSULTATS FILTRÉS <span class="stat-icon"><img class="nav-icon-img" src="assets/app-icons-3d/communaute.webp" alt=""></span></div><strong id="filteredCount">—</strong><small>Calculé dans le navigateur</small></div>
       </div>
       <div class="two">
         <section class="panel"><div class="panel-head"><div><h2>Activité de cette session</h2><p class="sub">Journal local des actions effectuées depuis cette page.</p></div><button class="btn mini" id="clearLog">Vider</button></div><div class="activity" id="activityLog"><div class="empty">Aucune action enregistrée.</div></div></section>
