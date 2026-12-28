@@ -613,6 +613,7 @@ const SUPABASE_KEY="sb_publishable_XE9etqdqqg7BmLronBNgTw_1tkHblfk";
 const db=window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY);
 const $=id=>document.getElementById(id);
 let user=null,profile=null,channel=null,channels=[],subscription=null,profiles={},plusIdentity={},plusUsers=new Set(),activeDM=null,profileTargetId=null,pollLive=null,pollLoading=false,pollLoadToken=0;
+let presenceChannel=null,onlineWaveNotified=false;
 const CHAT_FILE_BUCKET="rchat3-chat-files";
 function toast(t){$("toast").textContent=t;$("toast").style.display="block";clearTimeout(toast.timer);toast.timer=setTimeout(()=>$("toast").style.display="none",3000)}
 function esc(s){return String(s??"")}
@@ -764,6 +765,8 @@ $("login").onclick=()=>authAction("login");$("signup").onclick=()=>authAction("s
 $("reset").onclick=async()=>{const email=prompt("Adresse e-mail associée à ton compte Rchat :");if(!email||!email.trim())return;const {error}=await db.auth.resetPasswordForEmail(email.trim(),{redirectTo:location.origin+location.pathname});toast(error?error.message:"E-mail de réinitialisation envoyé si le compte existe.");};
 $("logout").onclick=()=>db.auth.signOut();
 async function start(u){
+ // Le contrôle d'accès a déjà été effectué avant cet appel.
+ await startRchatPresence();
  // L'autorisation a déjà été vérifiée une fois par authAction() ou getSession().
  // Ne surtout pas refaire une seconde vérification ici.
  user=u;$("auth").style.display="none";$("app").style.display="flex";
@@ -775,6 +778,35 @@ async function start(u){
   .on("postgres_changes",{event:"*",schema:"public",table:"rchat3_polls"},payload=>{if(channel&&payload.new?.channel_id===channel.id)loadPolls()})
   .on("postgres_changes",{event:"*",schema:"public",table:"rchat3_poll_votes"},()=>{if(channel&&!activeDM)loadPolls()})
   .subscribe();
+}
+
+async function startRchatPresence(){
+ if(!user)return;
+ if(presenceChannel){try{await db.removeChannel(presenceChannel)}catch{}presenceChannel=null;}
+ onlineWaveNotified=false;
+ const live=db.channel("rchat-global-presence",{config:{presence:{key:user.id+"-"+crypto.randomUUID()}}});
+ presenceChannel=live;
+ live.on("presence",{event:"sync"},async()=>{
+  if(onlineWaveNotified)return;
+  const state=live.presenceState();
+  const activeSessions=Object.values(state).reduce((sum,entries)=>sum+(Array.isArray(entries)?entries.length:0),0);
+  if(activeSessions!==1)return;
+  onlineWaveNotified=true;
+  try{
+   const {data:{session}}=await db.auth.getSession();
+   if(!session?.access_token)return;
+   await fetch(SUPABASE_URL+"/functions/v1/rchat-push-send",{
+    method:"POST",
+    headers:{"Content-Type":"application/json","Authorization":"Bearer "+session.access_token},
+    body:JSON.stringify({event:"online_wave"})
+   });
+  }catch(error){console.warn("Notification de présence Rchat :",error);}
+ });
+ live.subscribe(async status=>{
+  if(status==="SUBSCRIBED"){
+   await live.track({user_id:user.id,username:profile?.username||"Membre",online_at:new Date().toISOString()});
+  }
+ });
 }
 async function loadStaffRole(){
  staffRole=null;
@@ -970,7 +1002,7 @@ async function deleteMessage(m){
 }
 $("composer").onsubmit=async e=>{e.preventDefault();if($("composer").querySelector("button[type=submit]").disabled)return;let content=$("messageInput").value.trim();const file=$("chatFile").files?.[0]||null;if(!content&&!file)return;if(activeDM){const send=$("composer").querySelector("button[type=submit]");send.disabled=true;try{if(file)throw new Error("Les pièces jointes privées ne sont pas encore activées.");const {error}=await db.from("rchat3_private_messages").insert({sender_id:user.id,recipient_id:activeDM,content});if(error)throw error;$("messageInput").value="";$("messages").dataset.key="";await loadPrivateMessages();await loadPrivateChats();toast("Message privé envoyé.")}catch(err){const msg=String(err?.message||"");toast(msg.includes("RCHAT_CONTENT_BLOCKED")?"Ce contenu ne peut pas être envoyé : il ne respecte pas les règles de sécurité de Rchat.":(msg||"Envoi impossible."))}finally{send.disabled=false}return}if(!channel){toast("Aucun salon chargé : impossible d'envoyer.");return}const send=$("composer").querySelector("button[type=submit]");send.disabled=true;let attachment={};try{if(file){if(!plusUsers.has(user.id))throw new Error("Le partage de fichiers est réservé aux membres Rchat+.");const allowed=/\.(pdf|png|jpe?g|webp|gif|txt|csv|docx?|xlsx?|pptx?|mp4|mov)$/i.test(file.name);if(!allowed)throw new Error("Format de fichier non autorisé.");if(file.size>15*1024*1024)throw new Error("Fichier trop volumineux : limite de 15 Mo.");const cleanName=file.name.replace(/[^a-zA-Z0-9._-]/g,"_");const path=`${channel.id}/${user.id}/${crypto.randomUUID()}-${cleanName}`;const {error:upError}=await db.storage.from(CHAT_FILE_BUCKET).upload(path,file,{contentType:file.type||"application/octet-stream",upsert:false});if(upError)throw upError;attachment={attachment_path:path,attachment_name:file.name,attachment_type:file.type||"application/octet-stream",attachment_size:file.size};if(!content)content="Fichier partagé : "+file.name;}const {error}=await db.from("rchat3_messages").insert({channel_id:channel.id,author_id:user.id,content,...attachment});if(error)throw error;$("messageInput").value="";$("chatFile").value="";$("messages").dataset.key="";await loadMessages();toast(file?"Fichier envoyé.":"Message envoyé.");}catch(err){const msg=String(err?.message||"");toast(msg.includes("RCHAT_CONTENT_BLOCKED")?"Ce contenu ne peut pas être envoyé : il ne respecte pas les règles de sécurité de Rchat.":(msg||"Envoi impossible."))}finally{send.disabled=false}};
 $("messageInput").addEventListener("keydown",e=>{if(e.key==="Enter"&&!e.shiftKey&&!e.isComposing){e.preventDefault();$("composer").requestSubmit()}});
-db.auth.onAuthStateChange((event,session)=>{if(event==="SIGNED_OUT"){user=null;$("app").style.display="none";db.removeAllChannels();pollLive=null;channel=null;activeDM=null;$("messages").replaceChildren();$("password").value="";$("auth").style.display=""}});
+db.auth.onAuthStateChange((event,session)=>{if(event==="SIGNED_OUT"){if(presenceChannel){db.removeChannel(presenceChannel);presenceChannel=null;}onlineWaveNotified=false;user=null;$("app").style.display="none";db.removeAllChannels();pollLive=null;channel=null;activeDM=null;$("messages").replaceChildren();$("password").value="";$("auth").style.display=""}});
 db.auth.getSession().then(async({data,error})=>{
  if(error){console.error("Session Rchat :",error);$("authError").textContent="Impossible de restaurer la session. Reconnecte-toi.";return;}
  if(!data.session)return;
