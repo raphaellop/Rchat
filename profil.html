@@ -383,6 +383,5 @@ $("logout").onclick=async()=>{if(publicView)return;const {error}=await db.auth.s
 db.auth.onAuthStateChange((event)=>{if(event==="SIGNED_OUT")location.href="chat.html"});
 start();
 </script>
-  <script src="rchat-global.js" defer></script>
-<script src="rchat-community.js?v=4.0.1"></script>
+  <script src="rchat-community.js?v=4.0.1"></script>
 </body></html>
