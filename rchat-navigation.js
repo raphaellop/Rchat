@@ -1,0 +1,78 @@
+(() => {
+  "use strict";
+  if (window.__rchatExplorerReady) return;
+  window.__rchatExplorerReady = true;
+  const groups = [
+    { title: "Réseau social", links: [["⌂","Accueil","index.html"],["◉","Chat communautaire","chat.html"],["✉","CODE CHAT","conversations.html"]] },
+    { title: "Communauté", links: [["◎","Publications","communaute.html"],["▦","Événements","evenements-communautaires.html"],["✦","RchatIA","https://rchatia.raphaelgonthier.workers.dev/",true]] },
+    { title: "Mon espace", links: [["♙","Mon profil","profil.html"],["✧","Rchat+","premium.html"]] },
+    { title: "Jeux — espace séparé", links: [["♟","Échecs","chess.html"],["◇","Labyrinthe","labyrinthe.html"],["✓","Défis","defis.html"]] },
+    { title: "Informations et aide", links: [["▤","Widget Rchat","widget.html"],["⚑","Charte","charte.html"],["§","Conditions d’utilisation","conditions.html"],["⌑","Confidentialité","confidentialite.html"],["⚙","Administration","administrateur.html"]] }
+  ];
+  const style = document.createElement("style");
+  style.id = "rchat-explorer-style";
+  style.textContent = "#rchat-explorer-toggle{display:inline-flex;align-items:center;justify-content:center;gap:9px;min-height:42px;padding:0 15px;border:1px solid rgba(143,178,255,.28);border-radius:13px;background:linear-gradient(135deg,rgba(39,91,170,.94),rgba(83,57,151,.94));color:#fff;font:700 13px/1 system-ui,-apple-system,sans-serif;cursor:pointer;box-shadow:0 8px 24px rgba(0,0,0,.2);white-space:nowrap;transition:transform .16s,border-color .16s}#rchat-explorer-toggle:hover{transform:translateY(-1px);border-color:rgba(127,225,255,.65)}#rchat-explorer-toggle:focus-visible,#rchat-explorer-panel a:focus-visible{outline:3px solid #78edff;outline-offset:3px}#rchat-explorer-toggle .rchat-menu-symbol{font-size:17px;line-height:1}#rchat-explorer-panel{position:fixed;z-index:10000;top:82px;right:clamp(12px,3vw,34px);width:min(370px,calc(100vw - 24px));max-height:min(78vh,720px);overflow:auto;padding:14px;border:1px solid rgba(153,183,255,.24);border-radius:20px;background:rgba(7,13,31,.97);color:#f4f7ff;box-shadow:0 26px 90px rgba(0,0,0,.55);backdrop-filter:blur(22px);-webkit-backdrop-filter:blur(22px);opacity:0;visibility:hidden;transform:translateY(-8px) scale(.985);transform-origin:top right;transition:opacity .16s,transform .16s,visibility .16s}#rchat-explorer-panel.open{opacity:1;visibility:visible;transform:translateY(0) scale(1)}.rchat-explorer-head{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:4px 4px 12px;border-bottom:1px solid rgba(163,190,255,.14)}.rchat-explorer-head strong{font:800 15px/1.2 system-ui,sans-serif}#rchat-explorer-close{width:34px;height:34px;border:1px solid rgba(163,190,255,.18);border-radius:10px;background:rgba(255,255,255,.06);color:#dce8ff;font-size:19px;cursor:pointer}.rchat-explorer-group{padding:12px 2px 2px}.rchat-explorer-group h2{margin:0 0 7px;padding:0 7px;color:#8fa8d4;font:800 10px/1.4 system-ui,sans-serif;letter-spacing:.13em;text-transform:uppercase}.rchat-explorer-links{display:grid;grid-template-columns:1fr 1fr;gap:5px}.rchat-explorer-links a{display:flex;align-items:center;gap:9px;min-height:42px;padding:8px 10px;border:1px solid transparent;border-radius:11px;color:#dce7ff;text-decoration:none;font:650 12px/1.25 system-ui,sans-serif;transition:background .15s,border-color .15s}.rchat-explorer-links a:hover{background:rgba(105,151,255,.13);border-color:rgba(124,166,255,.18)}.rchat-explorer-links a[aria-current=page]{background:linear-gradient(110deg,rgba(41,104,210,.32),rgba(115,72,194,.24));border-color:rgba(126,182,255,.24);color:#fff}.rchat-explorer-icon{display:grid;place-items:center;flex:0 0 27px;width:27px;height:27px;border-radius:9px;background:rgba(123,158,255,.13);color:#8feaff;font-size:14px}.rchat-explorer-foot{margin:12px 4px 2px;padding-top:10px;border-top:1px solid rgba(163,190,255,.12);color:#8498bd;font:500 10px/1.45 system-ui,sans-serif}header.rchat-explorer-header{position:relative}@media(max-width:720px){#rchat-explorer-toggle{min-height:39px;padding:0 12px;font-size:12px}#rchat-explorer-panel{top:calc(env(safe-area-inset-top,0px) + 66px);right:10px;width:min(370px,calc(100vw - 20px));max-height:calc(82vh - env(safe-area-inset-top,0px))}.rchat-explorer-links a{min-height:40px;padding:7px 8px;font-size:11px}}@media(prefers-reduced-motion:reduce){#rchat-explorer-toggle,#rchat-explorer-panel,#rchat-explorer-links a{transition:none}}";
+  document.head.appendChild(style);
+  const header = document.querySelector("header");
+  const host = header && (header.querySelector(".header-inner,.topbar,.top,.header-content") || header.querySelector(":scope > .wrap > nav") || header.firstElementChild || header);
+  if (header) {
+    header.classList.add("rchat-explorer-header");
+    const navs = [...header.querySelectorAll("nav")].filter(n => !n.classList.contains("app-dock") && !n.classList.contains("app-profile-dock"));
+    navs.forEach(nav => {
+      if (nav.querySelector(".brand,.brand-word,.brand-mark,.mark")) {
+        const links = nav.querySelector(".navlinks");
+        if (links) links.hidden = true;
+        const oldMenu = nav.querySelector("#menu");
+        if (oldMenu) oldMenu.hidden = true;
+      } else nav.hidden = true;
+    });
+  }
+  const toggle = document.createElement("button");
+  toggle.id = "rchat-explorer-toggle";
+  toggle.type = "button";
+  toggle.setAttribute("aria-expanded","false");
+  toggle.setAttribute("aria-controls","rchat-explorer-panel");
+  toggle.innerHTML = '<span class="rchat-menu-symbol" aria-hidden="true">☰</span><span>Explorer</span>';
+  const panel = document.createElement("section");
+  panel.id = "rchat-explorer-panel";
+  panel.setAttribute("aria-label","Explorer Rchat");
+  panel.setAttribute("aria-hidden","true");
+  panel.innerHTML = '<div class="rchat-explorer-head"><strong>Explorer Rchat</strong><button id="rchat-explorer-close" type="button" aria-label="Fermer le menu">×</button></div>';
+  const current = location.pathname.split("/").pop() || "index.html";
+  groups.forEach(group => {
+    const section = document.createElement("section");
+    section.className = "rchat-explorer-group";
+    const heading = document.createElement("h2");
+    heading.textContent = group.title;
+    const links = document.createElement("div");
+    links.className = "rchat-explorer-links";
+    group.links.forEach(([icon,label,href,external]) => {
+      const a = document.createElement("a");
+      a.href = href;
+      if (external) { a.target="_blank"; a.rel="noopener noreferrer"; }
+      if (!external && href === current) a.setAttribute("aria-current","page");
+      const glyph = document.createElement("span");
+      glyph.className="rchat-explorer-icon";
+      glyph.setAttribute("aria-hidden","true");
+      glyph.textContent=icon;
+      const name=document.createElement("span");
+      name.textContent=label;
+      a.append(glyph,name);
+      links.appendChild(a);
+    });
+    section.append(heading,links);
+    panel.appendChild(section);
+  });
+  const foot=document.createElement("div");
+  foot.className="rchat-explorer-foot";
+  foot.textContent="Les jeux restent séparés des espaces de discussion.";
+  panel.appendChild(foot);
+  document.body.append(toggle,panel);
+  const close=()=>{panel.classList.remove("open");panel.setAttribute("aria-hidden","true");toggle.setAttribute("aria-expanded","false");};
+  const open=()=>{const rect=toggle.getBoundingClientRect();panel.style.top=Math.max(12,Math.min(rect.bottom+9,window.innerHeight-100))+"px";panel.classList.add("open");panel.setAttribute("aria-hidden","false");toggle.setAttribute("aria-expanded","true");};
+  toggle.addEventListener("click",()=>panel.classList.contains("open")?close():open());
+  panel.querySelector("#rchat-explorer-close").addEventListener("click",close);
+  document.addEventListener("pointerdown",event=>{if(!panel.contains(event.target)&&!toggle.contains(event.target))close();});
+  document.addEventListener("keydown",event=>{if(event.key==="Escape"&&panel.classList.contains("open")){close();toggle.focus();}});
+  window.addEventListener("resize",close,{passive:true});
+})();
