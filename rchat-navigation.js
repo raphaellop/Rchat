@@ -67,7 +67,8 @@
   foot.className="rchat-explorer-foot";
   foot.textContent="Les jeux restent séparés des espaces de discussion.";
   panel.appendChild(foot);
-  document.body.append(toggle,panel);
+  if(host) host.appendChild(toggle); else document.body.appendChild(toggle);
+  document.body.appendChild(panel);
   const close=()=>{panel.classList.remove("open");panel.setAttribute("aria-hidden","true");toggle.setAttribute("aria-expanded","false");};
   const open=()=>{const rect=toggle.getBoundingClientRect();panel.style.top=Math.max(12,Math.min(rect.bottom+9,window.innerHeight-100))+"px";panel.classList.add("open");panel.setAttribute("aria-hidden","false");toggle.setAttribute("aria-expanded","true");};
   toggle.addEventListener("click",()=>panel.classList.contains("open")?close():open());
