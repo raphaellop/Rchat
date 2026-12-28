@@ -75,6 +75,5 @@ $("eventForm").addEventListener("submit",async e=>{
 });
 async function start(){const {data:{session},error}=await db.auth.getSession();if(error){$("gateText").textContent="Impossible de vérifier ta session.";return;}if(!session){$("gateText").textContent="Connecte-toi depuis Rchat pour consulter les événements.";return;}const access=await verifyAccess(session.user.id);if(!access.ok){$("gateText").textContent=access.message;return;}user=session.user;const {data:staff}=await db.from("rchat3_staff").select("role").eq("user_id",user.id).maybeSingle();isStaff=["admin","moderator","moderateur"].includes(String(staff?.role||"").toLowerCase());$("gate").hidden=true;$("app").hidden=false;$("staffPanel").hidden=!isStaff;await loadEvents();if(live)await db.removeChannel(live);live=db.channel("rchat4-events-live").on("postgres_changes",{event:"*",schema:"public",table:"rchat3_events"},loadEvents).on("postgres_changes",{event:"*",schema:"public",table:"rchat3_event_registrations"},loadEvents).subscribe();}
 db.auth.onAuthStateChange((event)=>{if(event==="SIGNED_OUT"){if(live)db.removeChannel(live);location.href="chat.html"}});start();
-</script><script src="rchat-global.js" defer></script>
-<script src="rchat-community.js?v=4.0.1"></script>
+</script><script src="rchat-community.js?v=4.0.1"></script>
 </body></html>
