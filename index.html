@@ -20,6 +20,29 @@ footer{padding:20px 0 32px;border-top:1px solid var(--line);color:#9aaad7;font-s
 @media(max-width:650px){nav{height:64px}.menu{display:block;border:1px solid var(--line);background:#ffffff10;color:white;border-radius:11px;padding:9px 12px}.navlinks{display:none;position:absolute;left:14px;right:14px;top:70px;padding:10px;border:1px solid var(--line);border-radius:16px;background:#091333;flex-direction:column;align-items:stretch}.navlinks.open{display:flex}.navlinks a,.navlinks button{text-align:left}.hero{padding:34px 0 20px}.section-title{align-items:stretch;flex-direction:column}.search{width:100%}.app-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:11px}.app{min-height:160px;padding:14px;border-radius:18px}.app-icon{width:82px;height:82px}.info-panel{padding:18px}.info-links{grid-template-columns:1fr}.info-shield{width:60px;height:60px}}
 @media(max-width:380px){.app-grid{grid-template-columns:1fr 1fr}.app-icon{width:76px;height:76px}.app{min-height:150px}}
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{scroll-behavior:auto!important;transition:none!important}}
+
+/* Expérience dédiée à l'application installée : le site web reste inchangé. */
+.app-only{display:none}
+body.is-installed-app{padding-bottom:calc(86px + env(safe-area-inset-bottom))}
+body.is-installed-app header{background:rgba(5,9,30,.94)}
+body.is-installed-app .navlinks{display:none!important}
+body.is-installed-app .brand-mark{border-radius:14px}
+body.is-installed-app .app-only{display:flex}
+body.is-installed-app .hero{padding-top:30px}
+body.is-installed-app .hero .eyebrow{font-size:.7rem}
+body.is-installed-app .hero h1{font-size:clamp(2rem,6vw,3.2rem)}
+body.is-installed-app .hero-meta .meta:nth-child(2){display:none}
+body.is-installed-app .app{min-height:154px;border-radius:20px}
+body.is-installed-app .app-grid{gap:12px}
+body.is-installed-app .app-dock{position:fixed;z-index:50;left:12px;right:12px;bottom:calc(10px + env(safe-area-inset-bottom));display:grid;grid-template-columns:repeat(4,1fr);gap:4px;padding:8px;border:1px solid rgba(135,169,255,.35);border-radius:22px;background:rgba(5,12,39,.94);backdrop-filter:blur(22px);box-shadow:0 12px 40px #0009}
+body.is-installed-app .app-dock a{min-width:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;padding:7px 2px;border-radius:14px;color:#aebde8;font-size:.68rem;font-weight:700}
+body.is-installed-app .app-dock a[aria-current="page"]{color:#fff;background:linear-gradient(145deg,#1765df88,#713de088)}
+body.is-installed-app .app-dock .dock-icon{font-size:1.2rem;line-height:1.2}
+body.is-installed-app .app-dock a:active{transform:scale(.96)}
+body.is-installed-app .info{padding-bottom:24px}
+@media(min-width:700px){body.is-installed-app .app-grid{grid-template-columns:repeat(4,minmax(0,1fr))}body.is-installed-app .hero{text-align:left}body.is-installed-app .hero p{margin-left:0}body.is-installed-app .hero-meta{justify-content:flex-start}}
+@media(max-width:650px){body.is-installed-app .hero{padding:27px 0 16px}body.is-installed-app .app{min-height:145px}body.is-installed-app .app-icon{width:76px;height:76px}}
+
 </style>
 </head>
 <body>
@@ -76,9 +99,21 @@ footer{padding:20px 0 32px;border-top:1px solid var(--line);color:#9aaad7;font-s
 </div>
 </div></section>
 </main>
+
+<nav class="app-dock app-only" aria-label="Navigation de l’application">
+<a href="index.html" aria-current="page"><span class="dock-icon">⌂</span><span>Accueil</span></a>
+<a href="chat.html"><span class="dock-icon">▤</span><span>Discussions</span></a>
+<a href="conversations.html"><span class="dock-icon">✉</span><span>CODE CHAT</span></a>
+<a href="profil.html"><span class="dock-icon">◉</span><span>Profil</span></a>
+</nav>
+
 <footer><div class="wrap foot"><span>© <span id="year"></span> Rchat — Discutez, partagez, échangez !</span><div class="foot-links"><a href="confidentialite.html">Confidentialité</a><a href="conditions.html">Conditions d’utilisation</a><a href="#centre-informations">Centre d’informations</a><a href="chat.html">Ouvrir Rchat</a></div></div></footer>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script>
+
+const appDisplayMode=()=>window.matchMedia('(display-mode: standalone)').matches||window.matchMedia('(display-mode: fullscreen)').matches||window.navigator.standalone===true;
+if(appDisplayMode())document.body.classList.add('is-installed-app');
+
 const menu=document.getElementById('menu'),nav=document.getElementById('navlinks');
 menu.addEventListener('click',()=>{const open=nav.classList.toggle('open');menu.setAttribute('aria-expanded',String(open));menu.textContent=open?'✕ Fermer':'☰ Menu'});
 nav.addEventListener('click',e=>{if(e.target.closest('a')){nav.classList.remove('open');menu.setAttribute('aria-expanded','false');menu.textContent='☰ Menu'}});
