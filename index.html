@@ -423,6 +423,53 @@ body>header,body>main,body>footer{position:relative;z-index:1}
 @media(max-width:900px){#groups .app-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important}}
 @media(max-width:560px){#groups .app-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:10px!important}#groups .app-shell{min-height:150px!important}#groups .app-card{min-height:150px!important;padding:14px!important}}
 </style>
+<style id="rchat-launchpad-redesign">
+/* Nouvelle page d'accueil statique : aucune dépendance au rendu des anciennes cartes JavaScript. */
+#rchat-launchpad{position:relative!important;z-index:5!important;isolation:isolate;display:block!important;min-height:calc(100vh - 74px);padding:clamp(34px,6vw,76px) 22px 64px;color:#f5f7ff}
+#rchat-launchpad *{box-sizing:border-box}
+#rchat-launchpad .launch-wrap{width:min(1120px,100%);margin:0 auto}
+#rchat-launchpad .launch-heading{display:flex;align-items:flex-end;justify-content:space-between;gap:24px;margin:0 0 34px}
+#rchat-launchpad .launch-eyebrow{display:inline-flex;align-items:center;gap:9px;color:#9ebcff;font-size:.76rem;font-weight:900;letter-spacing:.14em}
+#rchat-launchpad .launch-dot{width:8px;height:8px;border-radius:50%;background:#61e5c4;box-shadow:0 0 14px #61e5c4}
+#rchat-launchpad h1{font-size:clamp(2rem,5vw,3.8rem);line-height:1.04;letter-spacing:-.055em;margin:15px 0 12px;text-shadow:0 4px 24px #020617}
+#rchat-launchpad h1 span{background:linear-gradient(100deg,#76d9ff,#a88cff 60%,#80f0d7);background-clip:text;-webkit-background-clip:text;color:transparent}
+#rchat-launchpad .launch-heading p{margin:0;color:#bdc9e6;font-size:1rem}
+#rchat-launchpad .launch-count{flex:0 0 auto;display:flex;align-items:center;gap:10px;padding:12px 16px;border:1px solid #9cb8ff30;border-radius:17px;background:rgba(13,23,55,.76);color:#c9d6f5}
+#rchat-launchpad .launch-count strong{font-size:1.5rem;color:#fff}
+#rchat-launchpad .launch-grid{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:20px 14px}
+#rchat-launchpad .launch-app{min-width:0;min-height:166px;display:flex;flex-direction:column;align-items:center;justify-content:flex-start;gap:9px;padding:17px 8px 13px;border:1px solid rgba(171,195,255,.13);border-radius:23px;background:linear-gradient(155deg,rgba(24,38,81,.78),rgba(8,15,39,.8));box-shadow:0 12px 30px rgba(0,0,0,.18);text-align:center;transition:transform .18s ease,border-color .18s ease,background .18s ease}
+#rchat-launchpad .launch-app:hover{transform:translateY(-5px);border-color:rgba(139,174,255,.55);background:linear-gradient(155deg,rgba(35,55,111,.92),rgba(13,23,56,.94))}
+#rchat-launchpad .launch-app:focus-visible,#rchat-launchpad .launch-guide summary:focus-visible{outline:3px solid #78dfff;outline-offset:4px}
+#rchat-launchpad .launch-icon{width:76px;height:76px;display:grid;place-items:center;border-radius:23px;font-size:2rem;line-height:1;box-shadow:inset 0 1px 0 #ffffff66,0 12px 24px #0003;border:1px solid #ffffff36}
+#rchat-launchpad .launch-icon.blue{background:linear-gradient(145deg,#53b9ff,#315de5)}
+#rchat-launchpad .launch-icon.violet{background:linear-gradient(145deg,#b38aff,#6546dc)}
+#rchat-launchpad .launch-icon.cyan{background:linear-gradient(145deg,#61e6ed,#2589bd)}
+#rchat-launchpad .launch-icon.mint{background:linear-gradient(145deg,#65e6c1,#168e8a)}
+#rchat-launchpad .launch-icon.gold{background:linear-gradient(145deg,#ffd77a,#d77a35)}
+#rchat-launchpad .launch-icon.indigo{background:linear-gradient(145deg,#8caeff,#4655b5)}
+#rchat-launchpad .launch-icon.aqua{background:linear-gradient(145deg,#6de7e0,#247fae)}
+#rchat-launchpad .launch-icon.teal{background:linear-gradient(145deg,#56d9c0,#1d8f9b)}
+#rchat-launchpad .launch-icon.purple{background:linear-gradient(145deg,#d0a1ff,#7849d7)}
+#rchat-launchpad .launch-icon.slate{background:linear-gradient(145deg,#a8c0df,#4b628c)}
+#rchat-launchpad .launch-app strong{font-size:.94rem;line-height:1.2;color:#fff}
+#rchat-launchpad .launch-app small{font-size:.73rem;line-height:1.25;color:#aebcdd}
+#rchat-launchpad .launch-guide{margin-top:30px;border:1px solid rgba(161,187,255,.2);border-radius:22px;background:rgba(10,18,44,.84);overflow:hidden}
+#rchat-launchpad .launch-guide summary{display:flex;align-items:center;gap:14px;padding:18px 20px;cursor:pointer;list-style:none}
+#rchat-launchpad .launch-guide summary::-webkit-details-marker{display:none}
+#rchat-launchpad .guide-mark{width:42px;height:42px;flex:0 0 42px;display:grid;place-items:center;border-radius:14px;background:linear-gradient(140deg,#438fff,#8b70ff);font-size:1.35rem;font-weight:900;color:#fff}
+#rchat-launchpad .launch-guide summary strong,#rchat-launchpad .launch-guide summary small{display:block}
+#rchat-launchpad .launch-guide summary strong{font-size:1rem;color:#fff}
+#rchat-launchpad .launch-guide summary small{margin-top:3px;font-size:.8rem;color:#aebcdd}
+#rchat-launchpad .guide-arrow{margin-left:auto;color:#b9c9ed;font-size:1.5rem;transition:transform .2s}
+#rchat-launchpad .launch-guide[open] .guide-arrow{transform:rotate(180deg)}
+#rchat-launchpad .guide-content{padding:0 22px 18px 76px;color:#c3cee8;font-size:.9rem;line-height:1.6}
+#rchat-launchpad .guide-content p{margin:8px 0}
+#rchat-launchpad .guide-content a{color:#8edcff;text-decoration:underline;text-underline-offset:3px}
+#accueil>.hero,#rchat40,#applications{display:none!important}
+@media(max-width:1000px){#rchat-launchpad .launch-grid{grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}}
+@media(max-width:620px){#rchat-launchpad{padding:30px 15px 44px}#rchat-launchpad .launch-heading{align-items:flex-start}#rchat-launchpad .launch-heading p{font-size:.9rem}#rchat-launchpad .launch-count{padding:9px 11px;gap:6px}#rchat-launchpad .launch-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}#rchat-launchpad .launch-app{min-height:137px;padding:13px 5px 10px;border-radius:18px}#rchat-launchpad .launch-icon{width:60px;height:60px;border-radius:18px;font-size:1.65rem}#rchat-launchpad .launch-app strong{font-size:.82rem}#rchat-launchpad .launch-app small{font-size:.66rem}#rchat-launchpad .launch-guide summary{padding:14px}#rchat-launchpad .guide-content{padding:0 15px 15px}}
+@media(prefers-reduced-motion:reduce){#rchat-launchpad .launch-app,#rchat-launchpad .guide-arrow{transition:none!important}#rchat-launchpad .launch-app:hover{transform:none}}
+</style>
 </head>
 <body>
 <div class="scene" aria-hidden="true">
@@ -450,6 +497,44 @@ body>header,body>main,body>footer{position:relative;z-index:1}
 </header>
 
 <main id="accueil">
+<section id="rchat-launchpad" aria-labelledby="launch-title">
+  <div class="launch-wrap">
+    <div class="launch-heading">
+      <div>
+        <span class="launch-eyebrow"><span class="launch-dot"></span> TON ESPACE RCHAT</span>
+        <h1 id="launch-title">Tout Rchat, <span>au même endroit.</span></h1>
+        <p>Choisis une application pour commencer. Chaque icône ouvre directement son espace.</p>
+      </div>
+      <div class="launch-count"><strong>13</strong><span>applications</span></div>
+    </div>
+    <div class="launch-grid" aria-label="Applications Rchat">
+      <a class="launch-app" href="chat.html"><span class="launch-icon blue">💬</span><strong>Chat</strong><small>Discussions publiques</small></a>
+      <a class="launch-app" href="conversations.html"><span class="launch-icon violet">🗨️</span><strong>CODE CHAT</strong><small>Messages et groupes</small></a>
+      <a class="launch-app" href="communaute.html"><span class="launch-icon cyan">👥</span><strong>Communauté</strong><small>Publications et échanges</small></a>
+      <a class="launch-app" href="evenements-communautaires.html"><span class="launch-icon mint">📅</span><strong>Événements</strong><small>Rendez-vous et activités</small></a>
+      <a class="launch-app" href="defis.html"><span class="launch-icon gold">🏆</span><strong>Défis</strong><small>Défis communautaires</small></a>
+      <a class="launch-app" href="chess.html"><span class="launch-icon indigo">♟️</span><strong>Échecs</strong><small>Jeu en ligne</small></a>
+      <a class="launch-app" href="labyrinthe.html"><span class="launch-icon aqua">🧭</span><strong>Labyrinthe</strong><small>Exploration 3D</small></a>
+      <a class="launch-app" href="evenements.html"><span class="launch-icon teal">🔵</span><strong>Labo des billes</strong><small>Atelier interactif</small></a>
+      <a class="launch-app" href="ia.html"><span class="launch-icon purple">✨</span><strong>RchatIA</strong><small>Assistant intelligent</small></a>
+      <a class="launch-app" href="profil.html"><span class="launch-icon aqua">👤</span><strong>Profil</strong><small>Ton espace personnel</small></a>
+      <a class="launch-app" href="premium.html"><span class="launch-icon gold">⭐</span><strong>Rchat+</strong><small>Avantages et options</small></a>
+      <a class="launch-app" href="widget.html"><span class="launch-icon blue">▦</span><strong>Widget Rchat</strong><small>Raccourcis rapides</small></a>
+      <a class="launch-app" href="administrateur.html"><span class="launch-icon slate">🛡️</span><strong>Administration</strong><small>Accès réservé au staff</small></a>
+    </div>
+    <details class="launch-guide">
+      <summary><span class="guide-mark">?</span><span><strong>Comment utiliser Rchat ?</strong><small>Un guide rapide pour trouver le bon espace</small></span><span class="guide-arrow">⌄</span></summary>
+      <div class="guide-content">
+        <p><strong>Pour discuter :</strong> ouvre <a href="chat.html">Chat</a> pour les échanges publics, ou <a href="conversations.html">CODE CHAT</a> pour les conversations privées et les groupes.</p>
+        <p><strong>Pour participer :</strong> consulte <a href="communaute.html">Communauté</a> pour les publications et <a href="evenements-communautaires.html">Événements</a> pour les rendez-vous.</p>
+        <p><strong>Pour jouer et créer :</strong> essaie <a href="chess.html">Échecs</a>, <a href="labyrinthe.html">Labyrinthe</a>, les <a href="defis.html">Défis</a> ou le <a href="evenements.html">Labo des billes</a>.</p>
+        <p><strong>Pour personnaliser ton espace :</strong> visite ton <a href="profil.html">Profil</a>, découvre <a href="premium.html">Rchat+</a> ou utilise <a href="ia.html">RchatIA</a>.</p>
+        <p><strong>Première visite ?</strong> La création de compte et la connexion se font depuis la page <a href="chat.html">Chat</a>. L'administration est réservée aux membres autorisés.</p>
+      </div>
+    </details>
+  </div>
+</section>
+
   <section class="hero">
     <div class="wrap hero-inner">
       <div>
