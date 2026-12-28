@@ -18,7 +18,7 @@
   if (host) {
     host.classList.add("rchat-explorer-header");
     // Keep the logo and account actions; collapse only the old page-to-page links.
-    host.querySelectorAll(".navlinks a,.nav a,nav a").forEach(link => { link.hidden = true; });
+    host.querySelectorAll(".navlinks a,.nav a,nav a").forEach(link => { if (!link.closest(".brand,.brand-link,.logo")) link.hidden = true; });
     host.querySelectorAll(".navlinks #menu,nav #menu").forEach(menu => { menu.hidden = true; });
   }
   const toggle = document.createElement("button");
