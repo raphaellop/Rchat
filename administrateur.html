@@ -85,6 +85,7 @@ body{background:radial-gradient(ellipse at 12% 0%,#123c83 0,transparent 34%),rad
       <button data-page="members"><img class="nav-icon-img" src="assets/app-icons-3d/profil.webp" alt=""><span class="nav-text">Membres</span></button>
       <button data-page="admins"><img class="nav-icon-img" src="assets/app-icons-3d/rchat-plus.webp" alt=""><span class="nav-text">Administrateurs</span></button>
       <button data-page="premium"><img class="nav-icon-img" src="assets/app-icons-3d/rchat-plus.webp" alt=""><span class="nav-text">Rchat+</span></button>
+      <button data-page="rewards"><img class="nav-icon-img" src="assets/app-icons-3d/communaute.webp" alt=""><span class="nav-text">Points de récompense</span></button>
       <button data-page="tools"><img class="nav-icon-img" src="assets/app-icons-3d/code-chat.webp" alt=""><span class="nav-text">Outils locaux</span></button>
       <button data-page="security"><img class="nav-icon-img" src="assets/app-icons-3d/parametres.webp" alt=""><span class="nav-text">Sécurité & filtre</span></button>
       <button data-page="emails"><img class="nav-icon-img" src="assets/app-icons-3d/chat.webp" alt=""><span class="nav-text">Adresses e-mail</span></button>
@@ -153,6 +154,19 @@ body{background:radial-gradient(ellipse at 12% 0%,#123c83 0,transparent 34%),rad
       </section>
       <section class="panel" style="margin-top:16px"><h2>Accès Premium connus</h2><div id="plusAdminList" class="empty">Chargement…</div></section>
     </section>
+    <section class="page" id="page-rewards">
+      <section class="panel">
+        <div class="panel-head"><div><h2>Récompenser une contribution</h2><p class="sub">Les points sont attribués uniquement après vérification d'une action utile. Aucun point automatique par message.</p></div><span class="pill admin">ANTI-SPAM</span></div>
+        <div class="notice warn">Limites de sécurité : maximum 10 points par jour et 20 points sur 7 jours pour un membre. Une même attribution ne peut être enregistrée qu'une fois.</div>
+        <div class="two" style="margin-top:14px">
+          <div class="field"><label for="rewardMember">Membre à récompenser</label><select id="rewardMember" style="width:100%;margin-top:7px"><option value="">Choisir un membre…</option></select></div>
+          <div class="field"><label for="rewardCategory">Contribution vérifiée</label><select id="rewardCategory" style="width:100%;margin-top:7px"><option value="helpful_answer">Aide utile à un membre · 3 points</option><option value="event_participation">Participation réelle à un événement · 5 points</option><option value="useful_report">Signalement utile confirmé · 3 points</option><option value="positive_contribution">Contribution positive à la communauté · 5 points</option><option value="community_organization">Organisation d'une activité · 5 points</option></select></div>
+        </div>
+        <div style="margin-top:12px"><label for="rewardNote" class="sub">Justification obligatoire (8 à 240 caractères)</label><textarea class="field" id="rewardNote" maxlength="240" rows="3" style="width:100%;margin-top:7px;resize:vertical" placeholder="Ex. : a aidé un nouveau membre à comprendre le fonctionnement des salons."></textarea></div>
+        <div class="tool-actions" style="margin-top:12px"><button class="btn primary" id="awardCommunityPoints" type="button">Attribuer les points</button><span id="rewardStatus" class="sub" role="status"></span></div>
+      </section>
+      <section class="panel"><div class="panel-head"><div><h2>Dernières récompenses</h2><p class="sub">Historique vérifiable des points attribués par la modération.</p></div><button class="btn mini" id="refreshRewards" type="button">Actualiser</button></div><div id="rewardHistory" class="activity"><div class="empty">Chargement…</div></div></section>
+    </section>
     <section class="page" id="page-tools">
       <section class="panel"><div class="panel-head"><div><h2>Boîte à outils locale</h2><p class="sub">Fonctions exécutées dans ton navigateur, sans écriture dans Supabase.</p></div><span class="pill you">LOCAL</span></div>
         <div class="tool-grid">
@@ -207,7 +221,33 @@ function setConnection(ok,label){$("connectionDot").classList.toggle("online",ok
 function showGate(message,login=false){$("gate").classList.remove("hidden");$("dashboard").classList.add("hidden");$("loginPanel").classList.add("hidden");$("gateText").textContent=message;$("gateLogin").classList.toggle("hidden",!login)}
 function showLogin(){ $("gate").classList.add("hidden");$("dashboard").classList.add("hidden");$("loginPanel").classList.remove("hidden")}
 function showDashboard(){ $("gate").classList.add("hidden");$("loginPanel").classList.add("hidden");$("dashboard").classList.remove("hidden")}
-function navigate(page){document.querySelectorAll(".nav button").forEach(b=>b.classList.toggle("active",b.dataset.page===page));document.querySelectorAll(".page").forEach(p=>p.classList.toggle("active",p.id==="page-"+page));if(page==="members")renderMembers();if(page==="premium")loadPlusAdmin();if(page==="security")loadModerationTerms();if(page==="emails")loadAccountEmails()}
+function navigate(page){document.querySelectorAll(".nav button").forEach(b=>b.classList.toggle("active",b.dataset.page===page));document.querySelectorAll(".page").forEach(p=>p.classList.toggle("active",p.id==="page-"+page));if(page==="members")renderMembers();if(page==="premium")loadPlusAdmin();if(page==="rewards")loadRewards();if(page==="security")loadModerationTerms();if(page==="emails")loadAccountEmails()}
+const rewardLabels={helpful_answer:"Aide utile",event_participation:"Participation à un événement",useful_report:"Signalement confirmé",positive_contribution:"Contribution positive",community_organization:"Organisation d'activité"};
+async function loadRewards(){
+ const sel=$("rewardMember");const current=sel.value;
+ sel.innerHTML='<option value="">Choisir un membre…</option>'+allMembers.filter(m=>m.id!==currentUser?.id).map(m=>'<option value="'+esc(m.id)+'">'+esc(m.username||"Sans pseudo")+' · '+esc(m.id.slice(0,8))+'</option>').join("");
+ if(current&&allMembers.some(m=>m.id===current))sel.value=current;
+ const box=$("rewardHistory");box.innerHTML='<div class="empty">Chargement…</div>';
+ const {data,error}=await db.from("rchat_community_rewards").select("user_id,awarded_by,category,points,note,created_at").order("created_at",{ascending:false}).limit(30);
+ if(error){box.innerHTML='<div class="notice warn">Historique indisponible : '+esc(error.message)+'</div>';return}
+ const names=new Map(allMembers.map(m=>[m.id,m.username||"Membre"]));
+ box.innerHTML=data?.length?data.map(x=>'<div class="activity-item"><strong>'+esc(names.get(x.user_id)||"Membre")+' · +'+Number(x.points)+' points</strong><small>'+esc(rewardLabels[x.category]||x.category)+' · '+esc(x.note)+' · '+new Date(x.created_at).toLocaleString("fr-FR")+'</small></div>').join(""):'<div class="empty">Aucune récompense attribuée pour le moment.</div>';
+}
+$("awardCommunityPoints").addEventListener("click",async()=>{
+ const userId=$("rewardMember").value,category=$("rewardCategory").value,note=$("rewardNote").value.trim(),btn=$("awardCommunityPoints"),status=$("rewardStatus");
+ if(!userId){toast("Choisis un membre.");return}
+ if(note.length<8){toast("Ajoute une justification précise (8 caractères minimum).");return}
+ if(!confirm("Confirmer cette récompense après vérification de la contribution ?"))return;
+ btn.disabled=true;status.textContent="Vérification et attribution…";
+ const {data,error}=await db.rpc("rchat_award_community_points",{p_user_id:userId,p_category:category,p_note:note,p_source_key:crypto.randomUUID()});
+ btn.disabled=false;
+ if(error){status.textContent="Attribution refusée.";toast("Erreur : "+error.message);return}
+ if(data?.awarded){status.textContent="+"+data.points_awarded+" points attribués.";toast("Récompense enregistrée.");logAction("Récompense communautaire attribuée : +"+data.points_awarded+" points.");$("rewardNote").value="";}
+ else if(data?.reason==="limit"){status.textContent="Plafond atteint.";toast("Plafond atteint : "+data.daily+"/10 aujourd'hui, "+data.weekly+"/20 sur 7 jours.");}
+ else{status.textContent="Cette attribution a déjà été enregistrée.";toast("Récompense déjà traitée.");}
+ await loadRewards();
+});
+$("refreshRewards").addEventListener("click",loadRewards);
 async function loadAccountEmails(){
  const box=$("emailList");box.innerHTML='<div class="empty">Chargement…</div>';
  const {data,error,count}=await db.from("rchat3_access").select("email",{count:"exact"}).not("email","is",null).order("created_at",{ascending:false}).limit(1000);
