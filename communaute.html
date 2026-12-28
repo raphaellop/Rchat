@@ -126,6 +126,5 @@ async function start(){
 db.auth.onAuthStateChange((event)=>{if(event==="SIGNED_OUT"){if(live)db.removeChannel(live);location.href="chat.html"}});
 start();
 </script>
-<script src="rchat-global.js" defer></script>
 <script src="rchat-community.js?v=4.0.1"></script>
 </body></html>
