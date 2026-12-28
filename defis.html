@@ -419,8 +419,7 @@ new MutationObserver(()=>{if(om.classList.contains("hidden")&&!inp.files.length)
 })();
 </script>
 <footer><span>Rchat 3.0 <span aria-hidden="true">·</span> Une communauté créative.</span><span>Un espace pour discuter, créer et partager.</span></footer>
-  <script src="rchat-global.js" defer></script>
-<script>
+  <script>
 document.querySelector(".gift-stage").addEventListener("click",()=>window.burst&&burst());
 if(!matchMedia("(prefers-reduced-motion:reduce)").matches){
  let last=null;const reset=()=>{if(last){last.style.removeProperty("--rx");last.style.removeProperty("--ry");last=null}};
