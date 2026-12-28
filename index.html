@@ -43,6 +43,56 @@ body.is-installed-app .info{padding-bottom:24px}
 @media(min-width:700px){body.is-installed-app .app-grid{grid-template-columns:repeat(4,minmax(0,1fr))}body.is-installed-app .hero{text-align:left}body.is-installed-app .hero p{margin-left:0}body.is-installed-app .hero-meta{justify-content:flex-start}}
 @media(max-width:650px){body.is-installed-app .hero{padding:27px 0 16px}body.is-installed-app .app{min-height:145px}body.is-installed-app .app-icon{width:76px;height:76px}}
 
+
+/* Accueil natif réservé au mode application */
+.app-home{display:none}
+body.is-installed-app .app-home{display:block}
+body.is-installed-app .hero{display:none}
+body.is-installed-app header{position:sticky;top:0}
+body.is-installed-app .app-home-wrap{width:min(1120px,calc(100% - 32px));margin:0 auto}
+body.is-installed-app .app-welcome{position:relative;overflow:hidden;margin:22px 0 20px;padding:27px 28px;border:1px solid #8db9ff55;border-radius:28px;background:linear-gradient(115deg,#123f91 0%,#263b9d 48%,#552b9c 100%);box-shadow:0 22px 55px #0005,inset 0 1px #ffffff35}
+body.is-installed-app .app-welcome:before{content:"";position:absolute;width:260px;height:260px;right:-65px;top:-130px;border-radius:50%;background:#55dfff35;filter:blur(8px)}
+body.is-installed-app .app-welcome:after{content:"R";position:absolute;right:35px;bottom:-75px;font-size:240px;font-weight:950;line-height:1;color:#ffffff0b;pointer-events:none}
+body.is-installed-app .app-welcome-content{position:relative;z-index:1;max-width:680px}
+body.is-installed-app .app-kicker{display:flex;align-items:center;gap:8px;color:#c5edff;font-size:.73rem;font-weight:850;letter-spacing:.13em;text-transform:uppercase}
+body.is-installed-app .app-welcome h1{margin:12px 0 7px;font-size:clamp(2rem,5vw,3.3rem);line-height:1.04;letter-spacing:-.055em}
+body.is-installed-app .app-welcome p{margin:0;color:#d4e2ff;max-width:560px;font-size:.95rem}
+body.is-installed-app .app-welcome-bottom{display:flex;align-items:center;justify-content:space-between;gap:15px;margin-top:22px}
+body.is-installed-app .app-date{color:#d5e6ff;font-size:.82rem}
+body.is-installed-app .app-welcome-cta{display:inline-flex;align-items:center;gap:9px;padding:11px 16px;border-radius:14px;background:#fff;color:#173b83;font-weight:850;box-shadow:0 8px 20px #0002}
+body.is-installed-app .app-shortcuts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:0 0 30px}
+body.is-installed-app .app-shortcut{display:flex;align-items:center;gap:13px;min-width:0;padding:14px;border:1px solid #9bb9ff35;border-radius:19px;background:linear-gradient(145deg,#142c68e8,#0b153beF);box-shadow:0 10px 24px #0002;transition:transform .18s,border-color .18s}
+body.is-installed-app .app-shortcut:active{transform:scale(.98)}
+body.is-installed-app .app-shortcut img{width:53px;height:53px;object-fit:contain;flex:none;filter:drop-shadow(0 5px 9px #0006)}
+body.is-installed-app .app-shortcut span{display:flex;flex-direction:column;min-width:0}
+body.is-installed-app .app-shortcut strong{font-size:.92rem}
+body.is-installed-app .app-shortcut small{color:#aebfe9;font-size:.75rem}
+body.is-installed-app .apps{padding:0 0 28px}
+body.is-installed-app .section-title{align-items:center;margin-bottom:15px}
+body.is-installed-app .section-title h2{font-size:1.35rem}
+body.is-installed-app .section-title p{font-size:.82rem}
+body.is-installed-app .app{min-height:160px;padding:15px;border-radius:21px}
+body.is-installed-app .app-grid{gap:13px}
+body.is-installed-app .app .app-top{min-height:94px}
+body.is-installed-app .app .app-icon{width:88px;height:88px}
+body.is-installed-app .info-panel{border-radius:22px}
+body.is-installed-app footer{padding-bottom:115px}
+@media(max-width:700px){
+ body.is-installed-app .app-welcome{padding:23px 20px;border-radius:24px;margin-top:15px}
+ body.is-installed-app .app-welcome:after{right:4px;font-size:190px}
+ body.is-installed-app .app-welcome-bottom{align-items:flex-start;flex-direction:column}
+ body.is-installed-app .app-shortcuts{grid-template-columns:1fr;gap:9px;margin-bottom:25px}
+ body.is-installed-app .app-shortcut{padding:10px 13px}
+ body.is-installed-app .app-shortcut img{width:46px;height:46px}
+ body.is-installed-app .app-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+ body.is-installed-app .app{min-height:145px;padding:12px;border-radius:18px}
+ body.is-installed-app .app .app-top{min-height:83px}
+ body.is-installed-app .app .app-icon{width:76px;height:76px}
+ body.is-installed-app .section-title{align-items:stretch;flex-direction:column}
+ body.is-installed-app .search{width:100%}
+}
+@media(min-width:701px) and (max-width:950px){body.is-installed-app .app-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+
 </style>
 </head>
 <body>
@@ -52,6 +102,28 @@ body.is-installed-app .info{padding-bottom:24px}
 <div class="navlinks" id="navlinks"><a class="active" href="index.html">⌂ Accueil</a><a href="chat.html">Discussions</a><a href="conversations.html">CODE CHAT</a><a href="#centre-informations">Informations</a><a href="profil.html">Mon profil</a></div>
 </nav></div></header>
 <main>
+
+<section class="app-home" aria-label="Accueil de l’application">
+ <div class="app-home-wrap">
+  <div class="app-welcome">
+   <div class="app-welcome-content">
+    <div class="app-kicker"><span class="dot"></span> RCHAT · APPLICATION</div>
+    <h1 id="appGreeting">Bienvenue sur Rchat.</h1>
+    <p>Ton espace communautaire, tes discussions et tes outils réunis dans une seule application.</p>
+    <div class="app-welcome-bottom">
+     <span class="app-date" id="appDate">Ton espace est prêt.</span>
+     <a class="app-welcome-cta" href="chat.html">Ouvrir les discussions <span aria-hidden="true">→</span></a>
+    </div>
+   </div>
+  </div>
+  <div class="app-shortcuts" aria-label="Accès rapides">
+   <a class="app-shortcut" href="conversations.html"><img src="assets/app-icons-3d/code-chat.webp" alt=""><span><strong>CODE CHAT</strong><small>Messages privés et groupes</small></span></a>
+   <a class="app-shortcut" href="ia.html"><img src="assets/app-icons-3d/rchat-ia.webp" alt=""><span><strong>RchatIA</strong><small>Ton assistant intelligent</small></span></a>
+   <a class="app-shortcut" href="evenements-communautaires.html"><img src="assets/app-icons-3d/evenements.webp" alt=""><span><strong>Événements</strong><small>Découvrir les rendez-vous</small></span></a>
+  </div>
+ </div>
+</section>
+
 <section class="hero"><div class="wrap">
 <span class="eyebrow"><span class="dot"></span> TON ESPACE RCHAT</span>
 <h1>Tout <span>Rchat</span>, au même endroit.</h1>
@@ -113,6 +185,17 @@ body.is-installed-app .info{padding-bottom:24px}
 
 const appDisplayMode=()=>window.matchMedia('(display-mode: standalone)').matches||window.matchMedia('(display-mode: fullscreen)').matches||window.navigator.standalone===true;
 if(appDisplayMode())document.body.classList.add('is-installed-app');
+
+
+if(document.body.classList.contains('is-installed-app')){
+ const now=new Date();
+ const hour=now.getHours();
+ const greeting=hour<12?'Bonjour !':hour<18?'Bon après-midi !':'Bonsoir !';
+ const greetingNode=document.getElementById('appGreeting');
+ const dateNode=document.getElementById('appDate');
+ if(greetingNode)greetingNode.textContent=greeting;
+ if(dateNode)dateNode.textContent=new Intl.DateTimeFormat('fr-FR',{weekday:'long',day:'numeric',month:'long'}).format(now);
+}
 
 const menu=document.getElementById('menu'),nav=document.getElementById('navlinks');
 menu.addEventListener('click',()=>{const open=nav.classList.toggle('open');menu.setAttribute('aria-expanded',String(open));menu.textContent=open?'✕ Fermer':'☰ Menu'});
