@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#080d20">
+<meta name="description" content="Historique des mises à jour de Rchat : nouveautés, améliorations et corrections.">
+<title>Mises à jour — Rchat</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Manrope:wght@600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#080d20;--panel:#111b38;--line:#a9c5ff24;--text:#f4f7ff;--muted:#a9b8d7;--blue:#79aaff;--cyan:#76eaff;--violet:#a88cff}
+*{box-sizing:border-box}html{min-height:100%;scroll-behavior:smooth}body{margin:0;min-height:100vh;background:radial-gradient(ellipse at 10% 0,#294b8a55,transparent 38%),radial-gradient(ellipse at 90% 15%,#573a9250,transparent 34%),linear-gradient(145deg,#070b19,#0b1530 62%,#070b19);color:var(--text);font:15px/1.7 "DM Sans",system-ui,sans-serif}
+a{color:#a9d2ff;text-decoration:none}a:hover{color:#fff;text-decoration:underline}
+.top{position:sticky;top:0;z-index:5;display:flex;align-items:center;justify-content:space-between;gap:14px;padding:12px max(18px,calc((100% - 1080px)/2));border-bottom:1px solid var(--line);background:#070d20ed;backdrop-filter:blur(16px)}
+.brand{display:flex;align-items:center;gap:10px;color:#fff;font:800 19px Manrope,sans-serif}.mark{width:39px;height:39px;display:grid;place-items:center;border-radius:13px;background:linear-gradient(140deg,#438fff,#8b70ff);font-weight:900}
+.topnav{display:flex;gap:8px;flex-wrap:wrap}.topnav a{padding:8px 12px;border:1px solid var(--line);border-radius:999px;font-size:13px}
+main{width:min(920px,calc(100% - 32px));margin:46px auto 80px}
+.eyebrow{display:inline-flex;align-items:center;gap:8px;padding:7px 11px;border:1px solid #78aaff35;border-radius:999px;background:#78aaff12;color:#b9d8ff;font-size:12px;font-weight:800;letter-spacing:.1em;text-transform:uppercase}
+h1{font:800 clamp(34px,6vw,58px)/1.08 Manrope,sans-serif;letter-spacing:-.05em;margin:18px 0 12px}
+.intro{max-width:680px;color:var(--muted);font-size:16px}
+.release{position:relative;margin:28px 0;padding:24px 26px;border:1px solid var(--line);border-radius:23px;background:linear-gradient(145deg,#172448d9,#101a35e8);box-shadow:0 18px 50px #0003}
+.release-head{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.release h2{margin:0;font:800 22px Manrope,sans-serif}.date{color:#9eafd0;font-size:13px}
+.tag{display:inline-flex;padding:5px 9px;border-radius:999px;background:#76eaff16;color:#9beaff;font-size:11px;font-weight:800;letter-spacing:.04em}
+.release p{color:#c3cee7;margin:12px 0}
+.release ul{padding-left:22px;margin:12px 0 0;color:#d9e2f5}.release li{padding:4px 0}
+.release li::marker{color:#85baff}
+.note{margin-top:30px;padding:17px 19px;border:1px solid #9bb9ff24;border-radius:17px;background:#0d1730;color:#b8c6e1}
+footer{padding:24px 16px;border-top:1px solid var(--line);color:#8798ba;text-align:center;font-size:13px}
+@media(max-width:560px){.top{align-items:flex-start;flex-direction:column}.topnav a{font-size:12px}main{margin-top:32px}.release{padding:19px;border-radius:18px}}
+</style>
+</head>
+<body>
+<header class="top"><a class="brand" href="index.html"><span class="mark">R</span><span>Rchat <span style="color:#76eaff">Hub</span></span></a><nav class="topnav" aria-label="Navigation"><a href="index.html">Accueil</a><a href="conditions.html">Conditions</a><a href="confidentialite.html">Confidentialité</a><a href="charte.html">Charte</a></nav></header>
+<main>
+<span class="eyebrow">Journal officiel du projet</span>
+<h1>Les mises à jour <span style="color:#91baff">Rchat.</span></h1>
+<p class="intro">Retrouve ici les nouveautés, améliorations et corrections publiées sur Rchat. Chaque entrée résume ce qui a changé pour les membres.</p>
+
+<article class="release">
+<div class="release-head"><h2>Refonte de Rchat Hub</h2><span class="date">28 décembre 2026</span></div>
+<span class="tag">NOUVEAUTÉ · INTERFACE</span>
+<p>L'accueil devient un lanceur d'applications : les différents espaces Rchat sont présentés sous forme d'icônes avec leur nom et une courte description.</p>
+<ul>
+<li>Nouvelle grille d'applications adaptée aux ordinateurs, tablettes et téléphones.</li>
+<li>Ajout d'un guide « Comment utiliser Rchat ? » pour expliquer les principaux espaces.</li>
+<li>Conservation du fond graphique Rchat, séparé du contenu interactif.</li>
+</ul>
+</article>
+
+<article class="release">
+<div class="release-head"><h2>Améliorations techniques du Hub</h2><span class="date">27 décembre 2026</span></div>
+<span class="tag">CORRECTIF · COMPATIBILITÉ</span>
+<p>Plusieurs ajustements ont été apportés à l'affichage du Hub, notamment sur Safari et iPad.</p>
+<ul>
+<li>Correction de styles susceptibles de rendre les cartes et leurs textes difficiles à lire.</li>
+<li>Réorganisation des catégories d'applications et correction de destinations de navigation.</li>
+<li>Amélioration du renouvellement du cache de l'application web.</li>
+</ul>
+</article>
+
+<div class="note"><strong>À propos de cet historique :</strong> seules les mises à jour consignées dans le journal sont présentées ici. Les changements peuvent être déployés progressivement selon le cache du navigateur. Recharge la page si une nouveauté n'apparaît pas encore.</div>
+</main>
+<footer>© <span id="year"></span> Rchat · <a href="index.html">Retour à l'accueil</a> · <a href="confidentialite.html">Confidentialité</a> · <a href="conditions.html">Conditions d'utilisation</a></footer>
+<script>document.getElementById('year').textContent=new Date().getFullYear()</script>
+</body></html>
