@@ -50,5 +50,6 @@ if(ios&&!standalone)document.getElementById("install").style.display="block";
 document.getElementById("refresh").addEventListener("click",()=>{document.getElementById("updated").textContent="Tableau de bord actualisé · "+new Intl.DateTimeFormat("fr-FR",{hour:"2-digit",minute:"2-digit"}).format(new Date())});
 if("serviceWorker"in navigator&&location.protocol.startsWith("http"))addEventListener("load",()=>navigator.serviceWorker.register("./sw.js").catch(()=>{}));
 </script>
+<script src="rchat-navigation.js" defer></script>
 </body>
 </html>
