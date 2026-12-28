@@ -411,6 +411,40 @@ footer{color:rgba(205,220,247,.62)}
 @media(max-width:900px){#auth{max-width:620px;grid-template-columns:1fr;min-height:0;gap:18px;margin:26px auto}#auth .auth-visual{padding:10px 6px 0;gap:14px}#auth .auth-visual-copy h2{max-width:18ch;font-size:clamp(30px,7vw,42px)}#auth .auth-demo{display:none}#auth .auth-form-panel{box-shadow:0 24px 70px #0006,inset 0 1px 0 #ffffff30}}
 @media(max-width:520px){#auth{width:calc(100% - 24px);margin:18px auto}#auth .auth-form-panel{padding:24px 20px;border-radius:22px}#auth .authrow{grid-template-columns:1fr}#auth .authrow button{width:100%}.auth-foot{align-items:flex-start;flex-direction:column}}
 
+/* Connexion et inscription en parcours guidé */
+#auth .auth-mode-switch{display:grid;grid-template-columns:1fr 1fr;gap:5px;padding:5px;margin:18px 0 20px;border:1px solid #d5e5ff20;border-radius:14px;background:#02091866}
+#auth .auth-mode-switch button{min-height:40px;border:0;border-radius:10px;background:transparent;color:#9eb0d0;font-weight:800}
+#auth .auth-mode-switch button.active{background:linear-gradient(110deg,#3b82f6,#745cf0);color:white;box-shadow:0 6px 20px #4269e84a}
+#auth .auth-fields{display:grid;gap:7px}#auth .auth-fields label{margin:12px 0 0}#auth .auth-fields input{width:100%;min-width:0}
+#auth .authrow{grid-template-columns:1fr;margin-top:18px}
+#auth .authrow button,#auth .signup-actions button{width:100%;min-height:50px;border:0;border-radius:14px;background:linear-gradient(110deg,#4b91f5,#765ef0);color:white;font-weight:850}
+#auth .signup-progress{display:grid;gap:8px;margin:20px 0 24px;color:#a9c8ff;font-size:11px;font-weight:800;letter-spacing:.08em}
+.signup-progress-track{height:5px;overflow:hidden;border-radius:99px;background:#ffffff18}
+#auth #signupProgressFill{display:block;width:20%;height:100%;border-radius:inherit;background:linear-gradient(90deg,#35d5e8,#8b75ff);transition:width .22s ease}
+.signup-step-number{color:#7eeaff;font-size:10px;font-weight:900;letter-spacing:.16em}
+.signup-step h2,.signup-pending h2{margin:9px 0 6px;color:#f5f8ff;font-size:23px;letter-spacing:-.03em}
+.signup-step>p,.signup-pending p{margin:0;color:#aebfdd;font-size:13px;line-height:1.6}
+.signup-step .auth-fields{margin-top:20px}
+.signup-step[hidden],#signupWizard[hidden],#loginFields[hidden],#signupPending[hidden]{display:none!important}
+#auth .signup-actions{display:grid;grid-template-columns:.75fr 1.25fr;gap:9px;margin-top:22px}
+#auth .signup-actions #signupNext,#auth .signup-actions #signup{grid-column:1/-1}
+#auth .signup-actions #signupBack{background:#ffffff0d;border:1px solid #ffffff24;color:#dce8ff}
+#auth .signup-actions button:disabled{opacity:.5;cursor:not-allowed}
+#auth .age-verification{margin-top:18px;padding:15px;border:1px solid #a7c7ff25;border-radius:15px;background:#06142a80}
+#auth .age-verification label{display:block;margin:0 0 8px;color:#e3ebff;font-size:12px;font-weight:800}
+#auth .age-verification input{width:100%;height:48px;padding:0 13px;border:1px solid #d8e6ff30;border-radius:11px;background:#020918;color:#fff}
+#auth .age-help{margin:9px 0 0;color:#9eafd0;font-size:11px;line-height:1.5}
+#auth .age-status{margin:7px 0 0;color:#ffb5c1;font-size:11px}
+#auth .legal-consents{margin:18px 0;gap:13px}
+#auth .legal-consent{display:flex;gap:10px;color:#c6d5ef;font-size:12px;line-height:1.55}
+#auth .legal-consent input{width:17px;height:17px;flex:none;accent-color:#6d8dff}
+.signup-review-note{margin-top:15px!important;padding:12px;border:1px solid #82c9ff26;border-radius:12px;background:#65baff0b;color:#bcd8f7!important}
+.signup-pending{margin-top:20px;padding:20px;border:1px solid #5de0c24a;border-radius:18px;background:linear-gradient(145deg,#0d3a3b55,#13274b88);text-align:left}
+.signup-pending-icon{display:grid;width:42px;height:42px;place-items:center;border-radius:50%;background:#48d6b51c;color:#7df0d3;font-size:23px;font-weight:900}
+.signup-pending p+p{margin-top:12px}.signup-pending strong{color:#eaf8ff}
+#auth #backToLogin{width:100%;min-height:46px;margin-top:18px;border:0;border-radius:12px;background:linear-gradient(110deg,#4b91f5,#765ef0);color:#fff;font-weight:850}
+@media(max-width:520px){#auth .auth-mode-switch{margin:12px 0 16px}#auth .signup-step h2{font-size:21px}#auth .signup-actions{grid-template-columns:1fr}}
+
 /* Rchat 4.0 — raccourcis communautaires et sondages */
 .community-shortcuts{display:grid;gap:4px;margin:9px 0 4px;padding:8px;border:1px solid rgba(207,224,255,.12);border-radius:15px;background:rgba(255,255,255,.035)}
 .community-shortcuts a{display:flex;align-items:center;gap:9px;padding:8px 10px;border-radius:10px;color:#c5d5ef;font-size:12px;font-weight:650}
@@ -482,30 +516,27 @@ footer{color:rgba(205,220,247,.62)}
  </div>
 </header>
 <section id="auth">
- <div class="auth-visual">
-  <div class="auth-visual-copy"><h2>Les bonnes conversations commencent ici.</h2><p>Retrouve les salons, les créations et les personnes qui font vivre la communauté Rchat.</p></div>
-  <div class="auth-demo" aria-hidden="true"><div class="demo-b">Qui est partant pour un défi ce week-end ?</div><div class="demo-b me">Moi ! J'ai déjà une idée.</div><div class="demo-b">Parfait, rejoins le salon.</div></div>
- </div>
+ <div class="auth-visual"><div class="auth-visual-copy"><h2>Les bonnes conversations commencent ici.</h2><p>Retrouve les salons, les créations et les personnes qui font vivre la communauté Rchat.</p></div><div class="auth-demo" aria-hidden="true"><div class="demo-b">Qui est partant pour un défi ce week-end ?</div><div class="demo-b me">Moi ! J'ai déjà une idée.</div><div class="demo-b">Parfait, rejoins le salon.</div></div></div>
  <div class="auth-form-panel">
   <div class="auth-kicker"><span class="auth-kicker-dot"></span> ESPACE MEMBRE · RCHAT 4.0</div>
-  <h1>Ravi de te retrouver.</h1><p class="auth-intro">Connecte-toi pour retrouver tes salons, tes messages privés et ta communauté.</p>
-  <div class="auth-fields">
-   <label for="username">Pseudo <span class="muted">(uniquement à la création du compte)</span></label><input id="username" maxlength="24" placeholder="Choisis ton pseudo" autocomplete="nickname">
-   <label for="email">Adresse e-mail</label><input id="email" type="email" autocomplete="email" placeholder="nom@exemple.fr">
-   <label for="password">Mot de passe</label><input id="password" type="password" autocomplete="current-password" placeholder="Ton mot de passe">
+  <div id="authModeSwitch" class="auth-mode-switch" role="group" aria-label="Type d'accès"><button id="authModeLogin" class="active" type="button" aria-pressed="true">Se connecter</button><button id="authModeSignup" type="button" aria-pressed="false">S'inscrire</button></div>
+  <h1 id="authTitle">Ravi de te retrouver.</h1><p id="authIntro" class="auth-intro">Connecte-toi avec ton pseudo et ton mot de passe.</p>
+  <div id="loginFields" class="auth-fields">
+   <label for="loginUsername">Pseudo</label><input id="loginUsername" maxlength="24" placeholder="Ton pseudo Rchat" autocomplete="username">
+   <label for="loginPassword">Mot de passe</label><input id="loginPassword" type="password" autocomplete="current-password" placeholder="Ton mot de passe">
+   <div class="authrow"><button id="login" type="button">Se connecter <span aria-hidden="true">→</span></button></div>
+   <div class="auth-foot"><button id="reset" class="tiny" type="button">Mot de passe oublié ?</button><span>Accès après validation du compte.</span></div>
   </div>
-  <div class="age-verification" id="ageVerification">
-   <label for="birthDate">Date de naissance <span>(JJ/MM/AAAA)</span></label>
-   <input id="birthDate" type="text" inputmode="numeric" autocomplete="bday" maxlength="10" placeholder="JJ/MM/AAAA" aria-describedby="ageHelp ageStatus">
-   <p id="ageHelp" class="age-help">Saisis ta date de naissance complète. Elle sert uniquement à vérifier l’âge minimum de 15 ans et n’est pas enregistrée dans ton profil.</p>
-   <p id="ageStatus" class="age-status" role="status" aria-live="polite"></p>
+  <div id="signupWizard" hidden>
+   <div class="signup-progress"><span id="signupStepLabel">Étape 1 sur 5</span><div class="signup-progress-track"><span id="signupProgressFill"></span></div></div>
+   <div class="signup-step" data-signup-step="1"><div class="signup-step-number">01 · IDENTITÉ</div><h2>Choisis ton pseudo</h2><p>Il sera visible par les autres membres de Rchat.</p><div class="auth-fields"><label for="username">Pseudo</label><input id="username" maxlength="24" placeholder="Ton futur pseudo" autocomplete="nickname"></div></div>
+   <div class="signup-step" data-signup-step="2" hidden><div class="signup-step-number">02 · CONTACT</div><h2>Ton adresse e-mail</h2><p>Elle sert à sécuriser ton compte et à récupérer ton accès.</p><div class="auth-fields"><label for="email">Adresse e-mail</label><input id="email" type="email" autocomplete="email" placeholder="nom@exemple.fr"></div></div>
+   <div class="signup-step" data-signup-step="3" hidden><div class="signup-step-number">03 · SÉCURITÉ</div><h2>Crée ton mot de passe</h2><p>Choisis un mot de passe personnel d'au moins 6 caractères.</p><div class="auth-fields"><label for="password">Mot de passe</label><input id="password" type="password" autocomplete="new-password" placeholder="6 caractères minimum"><label for="passwordConfirm">Confirme le mot de passe</label><input id="passwordConfirm" type="password" autocomplete="new-password" placeholder="Répète ton mot de passe"></div></div>
+   <div class="signup-step" data-signup-step="4" hidden><div class="signup-step-number">04 · VÉRIFICATION</div><h2>Vérification de l'âge</h2><p>Rchat est réservé aux personnes âgées d'au moins 15 ans.</p><div class="age-verification" id="ageVerification"><label for="birthDate">Date de naissance <span>(JJ/MM/AAAA)</span></label><input id="birthDate" type="text" inputmode="numeric" autocomplete="bday" maxlength="10" placeholder="JJ/MM/AAAA" aria-describedby="ageHelp ageStatus"><p id="ageHelp" class="age-help">Saisis ta date de naissance complète. Elle sert uniquement à vérifier l’âge minimum et n’est pas enregistrée dans ton profil.</p><p id="ageStatus" class="age-status" role="status" aria-live="polite"></p></div></div>
+   <div class="signup-step" data-signup-step="5" hidden><div class="signup-step-number">05 · RÈGLES DE LA COMMUNAUTÉ</div><h2>Avant de nous rejoindre</h2><p>Lis les documents de Rchat et confirme ton accord.</p><div class="legal-consents"><label class="legal-consent" for="legalAccept"><input id="legalAccept" type="checkbox"><span>J’accepte les <a href="conditions.html" target="_blank" rel="noopener noreferrer">conditions d’utilisation</a> et reconnais avoir lu la <a href="confidentialite.html" target="_blank" rel="noopener noreferrer">politique de confidentialité</a>.</span></label><label class="legal-consent" for="charterAccept"><input id="charterAccept" type="checkbox"><span>J’ai lu et j’accepte la <a href="charte.html" target="_blank" rel="noopener noreferrer">charte de bonne conduite</a>.</span></label></div><p class="signup-review-note">L'inscription ne donne pas un accès immédiat : chaque demande est examinée par l'équipe Rchat.</p></div>
+   <div class="signup-actions"><button id="signupBack" class="secondary" type="button" hidden>← Retour</button><button id="signupNext" type="button">Continuer →</button><button id="signup" type="button" hidden>Envoyer ma demande</button></div>
   </div>
-  <div class="legal-consents">
-   <label class="legal-consent" for="legalAccept"><input id="legalAccept" type="checkbox"><span>J’accepte les <a href="conditions.html" target="_blank" rel="noopener noreferrer">conditions d’utilisation</a> et reconnais avoir lu la <a href="confidentialite.html" target="_blank" rel="noopener noreferrer">politique de confidentialité</a>.</span></label>
-   <label class="legal-consent" for="charterAccept"><input id="charterAccept" type="checkbox"><span>J’ai lu et j’accepte la <a href="charte.html" target="_blank" rel="noopener noreferrer">charte de bonne conduite</a>.</span></label>
-  </div>
-  <div class="authrow"><button id="login" type="button">Se connecter <span aria-hidden="true">→</span></button><button id="signup" type="button">Créer un compte</button></div>
-  <div class="auth-foot"><button id="reset" class="tiny" type="button">Mot de passe oublié ?</button><span>Accès soumis à validation du compte.</span></div>
+  <div id="signupPending" class="signup-pending" hidden role="status" aria-live="polite"><div class="signup-pending-icon" aria-hidden="true">✓</div><h2>Demande envoyée</h2><p>Ta demande d'inscription a bien été reçue. Si un e-mail de confirmation t'est demandé, confirme d'abord ton adresse.</p><p><strong>Reviens dans les prochaines 24 heures pour vérifier si ton compte a été accepté.</strong> L'accès n'est pas automatique : chaque demande est examinée par l'équipe Rchat.</p><button id="backToLogin" type="button">Retour à la connexion</button></div>
   <p id="authError" class="muted" role="status" aria-live="polite"></p>
  </div>
 </section>
@@ -578,7 +609,7 @@ const atBottom=b=>b.scrollHeight-b.scrollTop-b.clientHeight<120;
 jump.onclick=()=>{$("messages").scrollTop=$("messages").scrollHeight;jump.hidden=true};
 $("messages").addEventListener("scroll",()=>{if(atBottom($("messages")))jump.hidden=true});
 function keep(box,key,data){const stick=box.dataset.key!==String(key)||atBottom(box),top=box.scrollTop,last=String(data?.at(-1)?.id??""),fresh=last!==box.dataset.last;return()=>{box.dataset.key=key;box.dataset.last=last;box.scrollTop=stick?box.scrollHeight:top;if(stick)jump.hidden=true;else if(fresh)jump.hidden=false}}
-function frErr(m){return /invalid login/i.test(m)?"E-mail ou mot de passe incorrect.":/not confirmed/i.test(m)?"Confirme d’abord ton adresse e-mail.":/already registered/i.test(m)?"Un compte existe déjà avec cet e-mail.":/at least 6/i.test(m)?"Le mot de passe doit contenir au moins 6 caractères.":/rate limit/i.test(m)?"Trop d’essais, réessaie dans quelques minutes.":m}
+function frErr(m){return /invalid login/i.test(m)?"Pseudo ou mot de passe incorrect.":/not confirmed/i.test(m)?"Confirme d’abord ton adresse e-mail.":/already registered/i.test(m)?"Un compte existe déjà avec cet e-mail.":/at least 6/i.test(m)?"Le mot de passe doit contenir au moins 6 caractères.":/rate limit/i.test(m)?"Trop d’essais, réessaie dans quelques minutes.":m}
 ["email","password"].forEach(i=>$(i).addEventListener("keydown",e=>{if(e.key==="Enter")authAction("login")}));
 async function checkRchatApproval(uid){
  const {data,error}=await db.from("rchat3_access").select("status").eq("user_id",uid).maybeSingle();
@@ -633,58 +664,88 @@ function parseBirthDate(value){
 function refreshAgeLockUI(){
  const lock=getAgeLock(),wrap=$("ageVerification"),field=$("birthDate"),status=$("ageStatus");
  if(!wrap||!field||!status)return;
- if(lock){wrap.classList.add("is-locked");field.disabled=true;status.textContent="Inscription temporairement verrouillée sur ce navigateur après un refus de vérification d’âge. Réessaie après 24 heures."; $("signup").disabled=true;}
- else{wrap.classList.remove("is-locked");field.disabled=false;status.textContent="";$("signup").disabled=false;}
+ if(lock){wrap.classList.add("is-locked");field.disabled=true;status.textContent="Inscription temporairement verrouillée sur ce navigateur après un refus de vérification d’âge. Réessaie après 24 heures."; $("signup").disabled=true;$("signupNext").disabled=true;}
+ else{wrap.classList.remove("is-locked");field.disabled=false;status.textContent="";$("signup").disabled=false;$("signupNext").disabled=false;}
 }
 refreshAgeLockUI();
 let authBusy=false; let staffRole=null;
-async function authAction(mode){
- if(authBusy)return;
- authBusy=true;
- const loginButton=$("login"),signupButton=$("signup");
- loginButton.disabled=true;signupButton.disabled=true;
+let signupStep=1,authMode="login";
+function renderSignupStep(){
+ document.querySelectorAll("[data-signup-step]").forEach(el=>{el.hidden=Number(el.dataset.signupStep)!==signupStep});
+ $("signupStepLabel").textContent="Étape "+signupStep+" sur 5";$("signupProgressFill").style.width=(signupStep*20)+"%";
+ $("signupBack").hidden=signupStep===1;$("signupNext").hidden=signupStep===5;$("signup").hidden=signupStep!==5;
+}
+function setAuthMode(mode){
+ authMode=mode;$("authModeLogin").classList.toggle("active",mode==="login");$("authModeSignup").classList.toggle("active",mode==="signup");
+ $("authModeLogin").setAttribute("aria-pressed",String(mode==="login"));$("authModeSignup").setAttribute("aria-pressed",String(mode==="signup"));
+ $("authTitle").textContent=mode==="login"?"Ravi de te retrouver.":"Créons ton compte Rchat.";
+ $("authIntro").textContent=mode==="login"?"Connecte-toi avec ton pseudo et ton mot de passe.":"Quelques étapes simples, une information à la fois.";
+ $("loginFields").hidden=mode!=="login";$("signupWizard").hidden=mode!=="signup";$("signupPending").hidden=true;$("reset").hidden=mode!=="login";$("authError").textContent="";
+ if(mode==="signup"){signupStep=1;renderSignupStep();}
+}
+function showSignupPending(){
+ $("loginFields").hidden=true;$("signupWizard").hidden=true;$("signupPending").hidden=false;$("authModeSwitch").hidden=true;
+ $("authIntro").textContent="Ta demande est maintenant en cours d'examen.";$("authError").textContent="";
+}
+$("authModeLogin").onclick=()=>{$("authModeSwitch").hidden=false;setAuthMode("login");};
+$("authModeSignup").onclick=()=>{$("authModeSwitch").hidden=false;setAuthMode("signup");};
+$("signupBack").onclick=()=>{if(signupStep>1){signupStep--;renderSignupStep();$("authError").textContent="";}};
+$("signupNext").onclick=()=>{
  $("authError").textContent="";
+ if(signupStep===1&&$("username").value.trim().length<3){$("authError").textContent="Le pseudo doit contenir au moins 3 caractères.";return;}
+ if(signupStep===2&&!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test($("email").value.trim())){$("authError").textContent="Entre une adresse e-mail valide.";return;}
+ if(signupStep===3){if($("password").value.length<6){$("authError").textContent="Le mot de passe doit contenir au moins 6 caractères.";return;}if($("password").value!==$("passwordConfirm").value){$("authError").textContent="Les deux mots de passe ne correspondent pas.";return;}}
+ if(signupStep===4){
+  if(getAgeLock()){refreshAgeLockUI();$("authError").textContent="L'inscription est temporairement verrouillée après un refus de vérification d'âge.";return;}
+  const birth=parseBirthDate($("birthDate").value);
+  if(!birth){$("ageStatus").textContent="Date invalide. Utilise le format JJ/MM/AAAA avec une date réelle.";return;}
+  if(birth.age<15){setAgeLock();refreshAgeLockUI();$("authError").textContent="Rchat est réservé aux personnes âgées d'au moins 15 ans. L'inscription est verrouillée sur ce navigateur pendant 24 heures.";return;}
+ }
+ if(signupStep===5&&(!$("legalAccept").checked||!$("charterAccept").checked)){$("authError").textContent="Tu dois accepter les conditions et la charte pour envoyer ta demande.";return;}
+ if(signupStep<5){signupStep++;renderSignupStep();}
+};
+$("backToLogin").onclick=()=>{
+ $("authModeSwitch").hidden=false;$("username").value="";$("email").value="";$("password").value="";$("passwordConfirm").value="";
+ $("birthDate").value="";$("legalAccept").checked=false;$("charterAccept").checked=false;$("loginUsername").value="";$("loginPassword").value="";
+ setAuthMode("login");
+};
+async function authAction(mode){
+ if(authBusy)return;authBusy=true;
+ const loginButton=$("login"),signupButton=$("signup"),nextButton=$("signupNext");
+ loginButton.disabled=true;signupButton.disabled=true;nextButton.disabled=true;$("authError").textContent="";
  try{
-  const email=$("email").value.trim(),password=$("password").value,username=$("username").value.trim();
-  if(!email||!password){$("authError").textContent="Renseigne ton e-mail et ton mot de passe.";return}
+  const email=mode==="signup"?$("email").value.trim():"";
+  const password=mode==="signup"?$("password").value:$("loginPassword").value;
+  const username=mode==="signup"?$("username").value.trim():$("loginUsername").value.trim();
+  if(!username||!password){$("authError").textContent="Renseigne ton pseudo et ton mot de passe.";return;}
   let result;
   if(mode==="signup"){
-   if(username.length<3){$("authError").textContent="Le pseudo doit contenir au moins 3 caractères.";return}
-   const existingLock=getAgeLock();
-   if(existingLock){refreshAgeLockUI();$("authError").textContent="Inscription temporairement verrouillée après un refus de vérification d’âge.";return}
+   if(username.length<3||!email){$("authError").textContent="Vérifie ton pseudo et ton adresse e-mail.";return;}
+   if(password.length<6||password!==$("passwordConfirm").value){$("authError").textContent="Vérifie ton mot de passe et sa confirmation.";return;}
+   if(getAgeLock()){refreshAgeLockUI();$("authError").textContent="Inscription temporairement verrouillée après un refus de vérification d’âge.";return;}
    const birth=parseBirthDate($("birthDate").value);
-   if(!birth){$("ageStatus").textContent="Date invalide. Utilise le format JJ/MM/AAAA avec une date réelle.";return}
-   if(birth.age<15){setAgeLock();refreshAgeLockUI();$("authError").textContent="L’accès à Rchat est réservé aux personnes âgées d’au moins 15 ans. L’inscription est temporairement verrouillée sur ce navigateur.";return}
-   if(!$("legalAccept").checked||!$("charterAccept").checked){$("authError").textContent="Tu dois accepter les conditions d’utilisation et la charte, et prendre connaissance de la politique de confidentialité.";return}
+   if(!birth){$("ageStatus").textContent="Date invalide. Utilise le format JJ/MM/AAAA avec une date réelle.";return;}
+   if(birth.age<15){setAgeLock();refreshAgeLockUI();$("authError").textContent="L’accès à Rchat est réservé aux personnes âgées d’au moins 15 ans. L’inscription est temporairement verrouillée sur ce navigateur.";return;}
+   if(!$("legalAccept").checked||!$("charterAccept").checked){$("authError").textContent="Tu dois accepter les conditions d’utilisation et la charte, et prendre connaissance de la politique de confidentialité.";return;}
    result=await db.auth.signUp({email,password,options:{data:{username,age_confirmed:true,age_check_version:"2026-12-27-v3",age_confirmed_at:new Date().toISOString(),legal_version:"2026-12-27-v2",legal_accepted:true,privacy_acknowledged:true,charter_accepted:true,legal_accepted_at:new Date().toISOString()}}});
   }else{
-   result=await db.auth.signInWithPassword({email,password});
+   const {data,error}=await db.functions.invoke("rchat-username-login",{body:{username,password}});
+   if(error||!data?.session?.access_token||!data?.session?.refresh_token){console.warn("Connexion par pseudo:",error||data?.error||"session manquante");$("authError").textContent=data?.error||"Pseudo ou mot de passe incorrect.";return;}
+   const restored=await db.auth.setSession({access_token:data.session.access_token,refresh_token:data.session.refresh_token});
+   result={data:{session:restored.data?.session},error:restored.error};
   }
-  if(result.error){$("authError").textContent=frErr(result.error.message);return}
-  if(mode==="signup"&&!result.data.session){
-   $("authError").textContent="Inscription reçue ! Vérifie ton e-mail si demandé. Ta demande sera examinée par les administrateurs une seule fois.";
-   return;
-  }
+  if(result.error){$("authError").textContent=frErr(result.error.message);return;}
+  if(mode==="signup"&&!result.data.session){showSignupPending();return;}
   if(result.data.session){
-   // Une seule lecture du statut par tentative de connexion.
-   // start() ne relance jamais cette vérification.
    const access=await checkRchatApproval(result.data.session.user.id);
-   if(!access.ok){
-    await db.auth.signOut();
-    $("authError").textContent=access.message;
-    return;
-   }
+   if(!access.ok){await db.auth.signOut();if(mode==="signup"&&access.status==="pending"){showSignupPending();return;}$("authError").textContent=access.message;return;}
    await start(result.data.session.user);
   }
- }catch(err){
-  console.error("Authentification Rchat :",err);
-  $("authError").textContent=err?.message||"Une erreur est survenue pendant l'authentification.";
- }finally{
-  authBusy=false;loginButton.disabled=false;signupButton.disabled=false;refreshAgeLockUI();
- }
+ }catch(err){console.error("Authentification Rchat :",err);$("authError").textContent="Une erreur est survenue pendant l'authentification. Réessaie.";}
+ finally{authBusy=false;loginButton.disabled=false;signupButton.disabled=false;nextButton.disabled=false;refreshAgeLockUI();}
 }
 $("login").onclick=()=>authAction("login");$("signup").onclick=()=>authAction("signup");
-$("reset").onclick=async()=>{const email=$("email").value.trim();if(!email)return toast("Entre d'abord ton adresse e-mail.");const {error}=await db.auth.resetPasswordForEmail(email,{redirectTo:location.origin+location.pathname});toast(error?error.message:"E-mail de réinitialisation envoyé si le compte existe.")};
+$("reset").onclick=async()=>{const email=prompt("Adresse e-mail associée à ton compte Rchat :");if(!email||!email.trim())return;const {error}=await db.auth.resetPasswordForEmail(email.trim(),{redirectTo:location.origin+location.pathname});toast(error?error.message:"E-mail de réinitialisation envoyé si le compte existe.");};
 $("logout").onclick=()=>db.auth.signOut();
 async function start(u){
  // L'autorisation a déjà été vérifiée une fois par authAction() ou getSession().
