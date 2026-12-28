@@ -765,11 +765,10 @@ $("login").onclick=()=>authAction("login");$("signup").onclick=()=>authAction("s
 $("reset").onclick=async()=>{const email=prompt("Adresse e-mail associée à ton compte Rchat :");if(!email||!email.trim())return;const {error}=await db.auth.resetPasswordForEmail(email.trim(),{redirectTo:location.origin+location.pathname});toast(error?error.message:"E-mail de réinitialisation envoyé si le compte existe.");};
 $("logout").onclick=()=>db.auth.signOut();
 async function start(u){
- // Le contrôle d'accès a déjà été effectué avant cet appel.
- await startRchatPresence();
  // L'autorisation a déjà été vérifiée une fois par authAction() ou getSession().
  // Ne surtout pas refaire une seconde vérification ici.
- user=u;$("auth").style.display="none";$("app").style.display="flex";
+ user=u;
+ await startRchatPresence();$("auth").style.display="none";$("app").style.display="flex";
  await loadStaffRole();await loadProfile();await loadChannels();await loadMembers();await loadPrivateChats();if(channel)await loadMessages();
  db.channel("rchat3-chat-live").on("postgres_changes",{event:"*",schema:"public",table:"rchat3_messages"},async payload=>{if(activeDM){return}if(channel&&payload.new?.channel_id===channel.id)await loadMessages();await loadUnreadIndicators()}).subscribe();
  db.channel("rchat3-private-live").on("postgres_changes",{event:"*",schema:"public",table:"rchat3_private_messages"},payload=>{loadPrivateChats();if(activeDM&&(payload.new?.sender_id===activeDM||payload.new?.recipient_id===activeDM))loadPrivateMessages()}).subscribe();
