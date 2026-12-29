@@ -310,7 +310,7 @@ async function playQrLottie(){
   qrLottie=lib.loadAnimation({container:host,renderer:"svg",loop:false,autoplay:true,animationData:data});
  }catch(_){hostFallback();}
 }
-function hostFallback(){const host=$("shareLottie");if(host)host.textContent="✦";}
+function hostFallback(){const node=$("shareLottie");if(node)node.textContent="✦";}
 async function openQrScanner(){
  const modal=$("rchatScanModal"),video=$("rchatScanVideo"),status=$("scanStatus");modal.classList.add("open");status.textContent="Chargement du scanner…";
  try{
@@ -484,13 +484,13 @@ async function loadPublicPlus(targetId){
  if(!identityError&&plusIdentity){$("avatarFrame").value=plusIdentity.avatar_frame||"none";$("profileEffect").value=plusIdentity.profile_effect||"none";}
 }
 async function start(){
-  makeProfileQr();
  const {data:{session},error}=await db.auth.getSession();
  if(error){$("heroStatus").textContent="Erreur de session";toast(error.message);return}
  if(!session){$("heroStatus").textContent="Connexion requise";$("loginNotice").style.display="block";return}
  user=session.user;
  const requestedId=new URLSearchParams(location.search).get("id");
  profileTargetId=requestedId&&requestedId!==user.id?requestedId:user.id;
+ makeProfileQr();
  $("profileApp").style.display="grid";
  if(profileTargetId!==user.id){
   const {data:p,error:profileError}=await db.from("rchat3_profiles").select("id,username,bio,status_text,avatar_url,banner_url,avatar_path,banner_path,profile_theme,name_color,activity_public,badges_public").eq("id",profileTargetId).maybeSingle();
