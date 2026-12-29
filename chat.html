@@ -708,6 +708,7 @@ const $=id=>document.getElementById(id);
 let user=null,profile=null,channel=null,channels=[],subscription=null,profiles={},plusIdentity={},plusUsers=new Set(),activeDM=null,profileTargetId=null,pollLive=null,pollLoading=false,pollLoadToken=0;
 let presenceChannel=null,onlineWaveNotified=false;
 let messageLoadToken=0,privateLoadToken=0,channelSelectToken=0;
+let composerBusy=false;
 const CHAT_FILE_BUCKET="rchat3-chat-files";
 function toast(t){if(window.RchatNotifications){window.RchatNotifications.show(t);return;}$("toast").textContent=t;$("toast").style.display="block";clearTimeout(toast.timer);toast.timer=setTimeout(()=>$("toast").style.display="none",3000)}
 function esc(s){return String(s??"")}
@@ -1019,7 +1020,7 @@ async function selectChannel(c){
  $("channelDescription").textContent=c.slug==="bienvenue"?"Salon temporaire · accessible pendant ta première heure · messages éphémères d’une heure · fin à "+new Date(welcomeUntil).toLocaleTimeString("fr-FR",{hour:"2-digit",minute:"2-digit"}):(c.description||"");
  const attach=document.querySelector(".attach-trigger");
  if(attach)attach.style.display=plusUsers.has(user.id)&&c.slug!=="bienvenue"?"inline-flex":"none";
- $("chatFile").disabled=false;$("chatFile").value="";
+ $("chatFile").disabled=composerBusy;$("chatFile").value="";
  document.querySelectorAll("#channels .channel").forEach(b=>b.classList.toggle("active",b.dataset.channelId===c.id));
  await loadMessages();
  if(selection!==channelSelectToken||channel?.id!==c.id)return;
@@ -1222,7 +1223,7 @@ $("composer").onsubmit=async e=>{
  if(targetChannel?.slug==="bienvenue"&&/(https?:|www[.])/i.test(content)){
   toast("Les liens externes sont désactivés dans le salon de bienvenue.");return;
  }
- send.disabled=true;
+ send.disabled=true;composerBusy=true;
  $("messageInput").disabled=true;$("chatFile").disabled=true;
  let uploadedPath=null;
  try{
@@ -1262,7 +1263,7 @@ $("composer").onsubmit=async e=>{
   const msg=String(err?.message||"");
   toast(msg.includes("RCHAT_CONTENT_BLOCKED")?"Message bloqué par le mode de sécurité strict.":msg.includes("RCHAT_RATE_LIMITED")?"Tu envoies trop de messages. Attends quelques secondes.":msg.includes("RCHAT_WELCOME_EXPIRED")?"Ton heure de bienvenue est terminée. Choisis un autre salon.":msg.includes("RCHAT_WELCOME_ATTACHMENTS_DISABLED")?"Les pièces jointes ne sont pas autorisées dans le salon de bienvenue.":msg.includes("RCHAT_WELCOME_LINKS_DISABLED")?"Les liens externes sont désactivés dans le salon de bienvenue.":(msg||"Envoi impossible."));
  }finally{
-  send.disabled=false;$("messageInput").disabled=false;$("chatFile").disabled=!!activeDM;
+  composerBusy=false;send.disabled=false;$("messageInput").disabled=false;$("chatFile").disabled=!!activeDM;
   $("messageInput").focus();
  }
 };
