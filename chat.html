@@ -1099,6 +1099,7 @@ async function loadMembers(){
  for(const p of (data||[])){
   if(p.avatar_path&&!p.avatar_url){const signed=await db.storage.from("rchat3-media").createSignedUrl(p.avatar_path,3600);if(!signed.error)p.avatar_url=signed.data?.signedUrl||null;}
   if(p.banner_path&&!p.banner_url){const signed=await db.storage.from("rchat3-media").createSignedUrl(p.banner_path,3600);if(!signed.error)p.banner_url=signed.data?.signedUrl||null;}
+  if(!p.avatar_url)p.avatar_url=rchatDefaultAvatar(p.id,"pixel-art");
   profiles[p.id]=p;
  }
  const ids=(data||[]).map(p=>p.id);plusIdentity={};plusUsers=new Set();
@@ -1107,6 +1108,7 @@ async function loadMembers(){
  const attachLabel=document.querySelector(".attach-trigger");if(attachLabel)attachLabel.style.display=plusUsers.has(user.id)?"inline-flex":"none";
 }
 function safeText(tag,text,cls){const e=document.createElement(tag);e.textContent=text;if(cls)e.className=cls;return e}
+function rchatDefaultAvatar(id,style="pixel-art"){const allowed=["pixel-art","bottts","avataaars","fun-emoji","shapes","identicon"];const selected=allowed.includes(style)?style:"pixel-art";return "https://api.dicebear.com/9.x/"+selected+"/png?seed="+encodeURIComponent(id||"rchat")+"-"+selected+"&size=256&backgroundColor=0b1730,182b55,263f75&radius=50"}
 function publicUrl(value){if(!value)return "";try{const u=new URL(value);return ["https:","http:"].includes(u.protocol)?u.href:""}catch{return ""}}
 function openPublicProfile(id){
  const p=profiles[id];if(!p){toast("Profil indisponible.");return}
