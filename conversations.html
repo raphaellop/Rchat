@@ -527,7 +527,7 @@ async function loadRooms(){
   const card=document.createElement("article");card.className="room";card.tabIndex=0;card.setAttribute("role","button");card.setAttribute("aria-label","Ouvrir "+room.title);
   const top=node("div","roomtop"),ico=node("div","roomicon",Array.from((room.title||"").trim())[0]?.toUpperCase()||"✦"),role=node("span","role",roles.get(room.id)==="owner"?"Créateur":"Membre");
   top.append(ico,role);const h=node("h3","",room.title||"Conversation sans titre");
-  const m=latest.get(room.id),preview=node("p","room-preview",m?(m.user_id===activeUser.id?"Toi : ":((names.get(m.user_id)||"Membre")+" : ")+(m.content||"").replace(/\s+/g," ").slice(0,105):"Aucun message pour le moment");
+  const m=latest.get(room.id),preview=node("p","room-preview",m?((m.user_id===activeUser.id?"Toi : ":(names.get(m.user_id)||"Membre")+" : ")+(m.content||"").replace(/\s+/g," ").slice(0,105)):"Aucun message pour le moment");
   const foot=node("div","room-foot"),people=node("span","room-people","♧ "+(counts.get(room.id)||1)+" membre"+((counts.get(room.id)||1)>1?"s":"")),date=node("span","",m?ccRelativeDate(m.created_at):"Nouvel espace"),arrow=node("span","room-arrow","Ouvrir →");
   foot.append(people,date,arrow);card.append(top,h,preview,foot);
   card.onclick=()=>openRoom(room,roles.get(room.id));card.onkeydown=e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();card.click()}};box.append(card);
