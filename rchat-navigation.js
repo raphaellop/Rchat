@@ -39,6 +39,11 @@
       });
       document.body.appendChild(dock);
     }
+    const missionScript = document.createElement("script");
+    missionScript.src = new URL("rchat-app-missions.js?v=1", location.href).href;
+    missionScript.defer = true;
+    missionScript.dataset.rchatAppMissions = "true";
+    document.head.appendChild(missionScript);
   }
   const groups = [
     { title: "Réseau social", links: [["⌂","Accueil","index.html"],["◉","Chat communautaire","chat.html"],["✉","CODE CHAT","conversations.html"]] },
