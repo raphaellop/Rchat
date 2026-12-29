@@ -1,7 +1,8 @@
 (() => {
   "use strict";
-  const END_AT = 1798554125000;
+  const END_AT = 1798554232000;
   const KEY = "rchat-maintenance-20261229";
+  window.__RCHAT_MAINTENANCE_ACTIVE = true;
   if (Date.now() >= END_AT) return;
   if (document.getElementById("rchat-maintenance-screen")) return;
 
