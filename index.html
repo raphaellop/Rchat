@@ -94,7 +94,20 @@ body.is-installed-app footer{padding-bottom:115px}
 }
 @media(min-width:701px) and (max-width:950px){body.is-installed-app .app-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
 
-.notification-panel{grid-template-columns:minmax(0,1.15fr) minmax(250px,.85fr)!important;align-items:stretch}.notification-panel>*{min-width:0}.notification-controls{display:flex;flex-direction:column;gap:12px;align-items:stretch;min-width:0;width:100%}.notification-controls>button{width:100%;min-height:48px;white-space:normal;overflow-wrap:anywhere}#pushPreferences[hidden]{display:none!important}.push-preferences{border:1px solid #9bb9ff35;border-radius:16px;background:#071334aa;padding:13px;display:grid;gap:10px;min-width:0}.push-preferences label{min-width:0;align-items:flex-start!important;line-height:1.45}.push-preferences input{flex:0 0 auto;margin-top:3px}@media(max-width:900px){.notification-panel{grid-template-columns:minmax(0,1fr)!important}.notification-panel .info-intro{align-items:flex-start}.notification-controls{width:100%}}@media(max-width:560px){.notification-panel{padding:16px!important;gap:15px!important}.notification-panel .info-intro{gap:12px}.notification-panel .info-intro h2{font-size:1.18rem}.notification-panel .info-intro p{font-size:.84rem;line-height:1.55}.notification-panel .info-shield{width:48px;height:48px}.notification-controls>button{min-height:48px;padding:12px 14px!important}.push-preferences{padding:12px}.info-details{grid-template-columns:1fr!important}}</style>
+.notification-panel{grid-template-columns:minmax(0,1.15fr) minmax(250px,.85fr)!important;align-items:stretch}.notification-panel>*{min-width:0}.notification-controls{display:flex;flex-direction:column;gap:12px;align-items:stretch;min-width:0;width:100%}.notification-controls>button{width:100%;min-height:48px;white-space:normal;overflow-wrap:anywhere}#pushPreferences[hidden]{display:none!important}.push-preferences{border:1px solid #9bb9ff35;border-radius:16px;background:#071334aa;padding:13px;display:grid;gap:10px;min-width:0}.push-preferences label{min-width:0;align-items:flex-start!important;line-height:1.45}.push-preferences input{flex:0 0 auto;margin-top:3px}@media(max-width:900px){.notification-panel{grid-template-columns:minmax(0,1fr)!important}.notification-panel .info-intro{align-items:flex-start}.notification-controls{width:100%}}@media(max-width:560px){.notification-panel{padding:16px!important;gap:15px!important}.notification-panel .info-intro{gap:12px}.notification-panel .info-intro h2{font-size:1.18rem}.notification-panel .info-intro p{font-size:.84rem;line-height:1.55}.notification-panel .info-shield{width:48px;height:48px}.notification-controls>button{min-height:48px;padding:12px 14px!important}.push-preferences{padding:12px}.info-details{grid-template-columns:1fr!important}}
+/* Accueil Rchat — navigation clarifiée et cartes mieux espacées */
+.app strong{display:block;line-height:1.3;margin-top:12px}
+.app small{display:block;line-height:1.45;margin-top:5px}
+#empty[hidden]{display:none!important}
+.app[hidden]{display:none!important}
+@media(max-width:650px){.app strong{margin-top:10px}.app small{margin-top:5px;line-height:1.4}}
+/* Dans l'application, les raccourcis dupliquaient les 12 cartes et le dock. */
+body.is-installed-app .app-shortcuts{display:none!important}
+body.is-installed-app #centre-informations .info-panel{grid-template-columns:1fr;gap:14px}
+body.is-installed-app #centre-informations .info-intro{padding:0;border:0}
+body.is-installed-app #centre-informations .info-links{grid-template-columns:repeat(2,minmax(0,1fr))}
+@media(max-width:650px){body.is-installed-app #centre-informations .info-links{grid-template-columns:1fr}}
+</style>
 </head>
 <body>
 <header><div class="wrap"><nav aria-label="Navigation principale">
@@ -132,7 +145,7 @@ body.is-installed-app footer{padding-bottom:115px}
 <div class="hero-meta"><span class="meta">✦ 12 applications</span><span class="meta">◈ Une seule plateforme</span><span class="meta">↗ Accès direct</span></div>
 </div></section>
 <section class="apps"><div class="wrap">
-<div class="section-title"><div><h2>Mes applications</h2><p>Choisis une icône pour ouvrir directement l’espace correspondant.</p></div><input class="search" id="search" type="search" placeholder="Rechercher une application…" aria-label="Rechercher une application"></div>
+<div class="section-title"><div><h2>Explorer les applications</h2><p>Retrouve tous les espaces et outils de Rchat au même endroit.</p></div><input class="search" id="search" type="search" placeholder="Rechercher une application…" aria-label="Rechercher une application"></div>
 <div class="app-grid" id="appGrid">
 <a class="app" style="--accent:#24caff;--ix:0%;--iy:0%" href="chat.html" data-name="chat discussions"><span class="app-top"><img class="app-icon" src="assets/app-icons-3d/chat.webp" alt=""></span><strong>Discussions</strong><small>Discute avec la communauté</small></a>
 <a class="app" style="--accent:#a66aff;--ix:33.333%;--iy:0%" href="conversations.html" data-name="code chat conversations"><span class="app-top"><img class="app-icon" src="assets/app-icons-3d/code-chat.webp" alt=""></span><strong>CODE CHAT</strong><small>Conversations privées et groupes</small></a>
