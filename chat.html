@@ -551,6 +551,7 @@ body.signup-pending-mode #backToLogin{display:none!important}
 .pending-tour-copy{flex:1;min-width:0}.pending-tour-copy strong{display:block;color:#f5f8ff;font-size:12px;line-height:1.35}.pending-tour-copy span{display:block;margin-top:3px;color:#b5c8e8;font-size:10px;line-height:1.45}
 #startRchatTour{flex:0 0 auto;position:relative;z-index:20;min-height:39px;padding:0 13px;border:0;border-radius:11px;background:linear-gradient(110deg,#56d7ec,#8d7aff);color:#07152d;font-size:11px;font-weight:950;box-shadow:0 7px 20px #5d82ff38;pointer-events:auto!important;cursor:pointer}
 body.signup-pending-mode #auth,body.signup-pending-mode #auth .auth-form-panel,body.signup-pending-mode #auth .auth-form-panel #signupPending,body.signup-pending-mode #auth .auth-form-panel #signupPending .pending-tour-invite{pointer-events:auto!important}
+body.signup-pending-mode #app,body.signup-pending-mode footer{pointer-events:none!important;user-select:none!important}
 #rchatWelcomeTour[hidden]{display:none!important}
 #rchatWelcomeTour{position:fixed;z-index:2147483000;inset:0;display:grid;place-items:center;padding:clamp(12px,3vw,30px);overflow-y:auto;background:radial-gradient(ellipse at 12% 12%,#2863a65c,transparent 42%),radial-gradient(ellipse at 90% 85%,#693d9a55,transparent 42%),rgba(2,6,18,.94);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);color:#f5f8ff}
 .rchat-tour-card{position:relative;width:min(760px,100%);overflow:hidden;border:1px solid #a9c5ff38;border-radius:27px;background:linear-gradient(145deg,#101d3a,#0a1229 72%);box-shadow:0 32px 110px #000b,inset 0 1px #ffffff16}
@@ -781,6 +782,9 @@ function showSignupPending(){
  $("authIntro").textContent="Ta demande est maintenant en cours d'examen.";$("authError").textContent="";
  document.body.classList.add("signup-pending-mode");
  const header=document.querySelector(".site-header");if(header)header.inert=true;
+ const app=document.getElementById("app");if(app)app.inert=true;
+ const footer=document.querySelector("body>footer");if(footer)footer.inert=true;
+ const visual=document.querySelector("#auth .auth-visual");if(visual)visual.inert=true;
  $("backToLogin").hidden=true;
 }
 const rchatTourSteps=[
@@ -805,14 +809,23 @@ function renderRchatTour(){
  $("rchatTourNext").textContent=rchatTourIndex===total-1?"Terminer la visite ✓":"Continuer →";
  $("rchatTourDots").replaceChildren(...rchatTourSteps.map((_,i)=>{const dot=document.createElement("span");if(i===rchatTourIndex)dot.className="active";return dot}));
 }
-function openRchatTour(){rchatTourIndex=0;renderRchatTour();$("rchatWelcomeTour").hidden=false;$("rchatTourNext").focus()}
+function openRchatTour(){
+ rchatTourIndex=0;renderRchatTour();
+ $("signupPending").inert=true;
+ $("rchatWelcomeTour").hidden=false;
+ document.body.classList.add("rchat-tour-active");
+ $("rchatTourNext").focus();
+}
 window.RchatOpenWelcomeTour=openRchatTour;
 $("startRchatTour").onclick=openRchatTour;
 document.addEventListener("click",event=>{const trigger=event.target.closest("#startRchatTour");if(trigger){event.preventDefault();openRchatTour()}},true);
 $("rchatTourBack").addEventListener("click",()=>{if(rchatTourIndex>0){rchatTourIndex--;renderRchatTour();$("rchatTourNext").focus()}});
 $("rchatTourNext").addEventListener("click",()=>{
  if(rchatTourIndex<rchatTourSteps.length-1){rchatTourIndex++;renderRchatTour();$("rchatTourNext").focus();return;}
- $("rchatWelcomeTour").hidden=true;$("startRchatTour").textContent="Revoir la visite ↻";$("startRchatTour").focus();
+ $("rchatWelcomeTour").hidden=true;
+ document.body.classList.remove("rchat-tour-active");
+ $("signupPending").inert=false;
+ $("startRchatTour").textContent="Revoir la visite ↻";$("startRchatTour").focus();
 });
 document.addEventListener("keydown",event=>{
  if($("rchatWelcomeTour").hidden)return;
@@ -842,7 +855,12 @@ $("signupNext").onclick=()=>{
  if(signupStep<5){signupStep++;renderSignupStep();}
 };
 $("backToLogin").onclick=()=>{
- document.body.classList.remove("signup-pending-mode");const header=document.querySelector(".site-header");if(header)header.inert=false;$("rchatWelcomeTour").hidden=true;$("backToLogin").hidden=false;
+ document.body.classList.remove("signup-pending-mode","rchat-tour-active");
+ const header=document.querySelector(".site-header");if(header)header.inert=false;
+ const app=document.getElementById("app");if(app)app.inert=false;
+ const footer=document.querySelector("body>footer");if(footer)footer.inert=false;
+ const visual=document.querySelector("#auth .auth-visual");if(visual)visual.inert=false;
+ $("signupPending").inert=false;$("rchatWelcomeTour").hidden=true;$("backToLogin").hidden=false;
  $("authModeSwitch").hidden=false;$("username").value="";$("email").value="";$("password").value="";$("passwordConfirm").value="";
  $("birthDate").value="";$("legalAccept").checked=false;$("charterAccept").checked=false;$("loginUsername").value="";$("loginPassword").value="";
  setAuthMode("login");
