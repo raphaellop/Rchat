@@ -192,7 +192,7 @@ body.is-rchat-app footer{margin-bottom:18px}
      <div class="field"><label for="username">Pseudo</label><input id="username" maxlength="24" autocomplete="nickname" placeholder="Ton pseudo"></div>
      <div class="field"><label for="statusText">Statut personnel</label><input id="statusText" maxlength="70" placeholder="Disponible, en création…"></div>
      <div class="field full"><label for="bio">Biographie</label><textarea id="bio" maxlength="240" placeholder="Présente-toi en quelques mots…"></textarea><span class="hint">240 caractères maximum.</span></div>
-     <div class="field"><label for="avatarUrl">Photo ou avatar de profil</label><input id="avatarUrl" type="url" placeholder="https://…"><div class="upload-row" style="margin-top:7px"><input id="avatarFile" type="file" accept="image/png,image/jpeg,image/webp,image/gif" aria-label="Téléverser une photo de profil"><small class="hint">Ou choisis une image (5 Mo maximum).</small></div><div class="avatar-generator"><label for="avatarStyle">Style de ton avatar</label><select id="avatarStyle"><option value="pixel-art">Pixel art</option><option value="bottts">Robot</option><option value="avataaars">Personnage</option><option value="fun-emoji">Emoji</option><option value="shapes">Formes abstraites</option><option value="identicon">Géométrique</option></select><button class="btn secondary" id="generateAvatarBtn" type="button">✦ Générer un nouvel avatar</button><small class="hint">Tu peux en créer un autre à tout moment. Enregistre ton profil pour le conserver.</small></div></div>
+     <div class="field"><label for="avatarUrl">Photo ou avatar de profil</label><input id="avatarUrl" type="url" placeholder="https://…"><div class="upload-row" style="margin-top:7px"><input id="avatarFile" type="file" accept="image/png,image/jpeg,image/webp,image/gif" aria-label="Téléverser une photo de profil"><small class="hint">Ou choisis une image (5 Mo maximum).</small></div><div class="avatar-generator"><label for="avatarStyle">Style de ton avatar</label><select id="avatarStyle"><option value="lorelei">Illustration douce</option><option value="notionists">Portrait moderne</option><option value="avataaars">Personnage</option><option value="micah">Illustration minimaliste</option><option value="fun-emoji">Emoji</option><option value="bottts">Robot</option><option value="pixel-art">Pixel art</option><option value="shapes">Formes abstraites</option><option value="identicon">Géométrique</option></select><button class="btn secondary" id="generateAvatarBtn" type="button">✦ Générer un nouvel avatar</button><small class="hint">Tu peux en créer un autre à tout moment. Enregistre ton profil pour le conserver.</small></div></div>
      <div class="field"><label for="bannerUrl">URL de ta couverture</label><input id="bannerUrl" type="url" placeholder="https://…"><div class="upload-row" style="margin-top:7px"><input id="bannerFile" type="file" accept="image/png,image/jpeg,image/webp,image/gif" aria-label="Téléverser une image de couverture"><small class="hint">Ou choisis une image (5 Mo maximum).</small></div></div>
     </div>
     <div class="privacy-grid" id="profilePrivacyControls">
@@ -386,7 +386,7 @@ async function openQrScanner(){
 function stopQrScanner(){try{qrScannerControls?.stop()}catch{}qrScannerControls=null;const video=$("rchatScanVideo");if(video?.srcObject){video.srcObject.getTracks().forEach(track=>track.stop());video.srcObject=null}$("rchatScanModal").classList.remove("open");}
 
 function safeUrl(value){if(!value)return "";try{const u=new URL(value);return ["https:","http:"].includes(u.protocol)?u.href:""}catch{return ""}}
-function dicebearAvatarUrl(seed,style="pixel-art"){const allowed=["pixel-art","bottts","avataaars","fun-emoji","shapes","identicon"];const selected=allowed.includes(style)?style:"pixel-art";return "https://api.dicebear.com/9.x/"+selected+"/png?seed="+encodeURIComponent(seed)+"&size=256&backgroundColor=0b1730,182b55,263f75&radius=50";}
+function dicebearAvatarUrl(seed,style="pixel-art"){const allowed=["lorelei","notionists","avataaars","micah","fun-emoji","bottts","pixel-art","shapes","identicon"];const selected=allowed.includes(style)?style:"pixel-art";return "https://api.dicebear.com/9.x/"+selected+"/png?seed="+encodeURIComponent(seed)+"&size=256&backgroundColor=0b1730,182b55,263f75&radius=50";}
 async function signedMedia(path){if(!path)return "";const {data,error}=await db.storage.from("rchat3-media").createSignedUrl(path,3600);if(error){console.warn("Média de profil:",error.message);return ""}return data?.signedUrl||""}
 function mediaObjectName(file){return (file.name||"image").replace(/[^a-zA-Z0-9._-]/g,"_").slice(-90)||"image"}
 
@@ -405,8 +405,8 @@ async function fillForm(p){
  $("bio").value=p.bio||"";$("statusText").value=p.status_text||"";
  $("avatarUrl").value=p.avatar_url||"";$("bannerUrl").value=p.banner_url||"";
  avatarPath=p.avatar_path||null;bannerPath=p.banner_path||null;
- avatarPreviewUrl=p.avatar_url||await signedMedia(avatarPath)||dicebearAvatarUrl(p.id||user?.id||p.username||"rchat","pixel-art");
- if(!p.avatar_url&&!avatarPath&&$("avatarStyle"))$("avatarStyle").value="pixel-art";
+ avatarPreviewUrl=p.avatar_url||await signedMedia(avatarPath)||dicebearAvatarUrl(p.id||user?.id||p.username||"rchat","lorelei");
+ if(!p.avatar_url&&!avatarPath&&$("avatarStyle"))$("avatarStyle").value="lorelei";
  bannerPreviewUrl=p.banner_url||await signedMedia(bannerPath);
  $("activityPublic").checked=p.activity_public!==false;$("badgesPublic").checked=p.badges_public!==false;
  $("profileTheme").value=p.profile_theme||"ocean";currentColor=p.name_color||"#d9baff";refreshPreview();
