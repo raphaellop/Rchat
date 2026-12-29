@@ -2,6 +2,44 @@
   "use strict";
   if (window.__rchatExplorerReady) return;
   window.__rchatExplorerReady = true;
+  const isInstalledApp = () => window.matchMedia("(display-mode: standalone)").matches || window.matchMedia("(display-mode: fullscreen)").matches || window.navigator.standalone === true;
+  if (isInstalledApp()) {
+    document.documentElement.classList.add("rchat-installed-app");
+    document.body.classList.add("is-installed-app");
+    const appStyle = document.createElement("style");
+    appStyle.id = "rchat-installed-app-style";
+    appStyle.textContent = [
+      "body.is-installed-app{padding-bottom:calc(88px + env(safe-area-inset-bottom))!important}",
+      "body.is-installed-app>footer{display:none!important}",
+      "body.is-installed-app #rchat-explorer-toggle{display:none!important}",
+      "body.is-installed-app #rchat-explorer-panel{display:none!important}",
+      "body.is-installed-app .site-header,body.is-installed-app .top,body.is-installed-app .topbar{padding-top:env(safe-area-inset-top)}",
+      "#rchat-app-dock{position:fixed;z-index:9998;left:12px;right:12px;bottom:calc(9px + env(safe-area-inset-bottom));display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:5px;padding:8px;border:1px solid rgba(135,169,255,.35);border-radius:21px;background:rgba(5,12,39,.96);backdrop-filter:blur(24px);-webkit-backdrop-filter:blur(24px);box-shadow:0 12px 40px #0009}",
+      "#rchat-app-dock a{min-width:0;min-height:51px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;padding:5px 2px;border-radius:14px;color:#aebde8;font:700 10px/1.2 system-ui,sans-serif;text-decoration:none;-webkit-tap-highlight-color:transparent}",
+      "#rchat-app-dock a[aria-current=page]{color:#fff;background:linear-gradient(145deg,#1765df88,#713de088)}",
+      "#rchat-app-dock .dock-icon{font-size:19px;line-height:1.1}",
+      "#rchat-app-dock a:active{transform:scale(.95)}",
+      "@media(min-width:700px){#rchat-app-dock{left:50%;right:auto;width:min(520px,calc(100% - 32px));transform:translateX(-50%)}}",
+      "@media(prefers-reduced-motion:reduce){#rchat-app-dock a{transition:none}}"
+    ].join("");
+    document.head.appendChild(appStyle);
+    const currentPage = location.pathname.split("/").pop() || "index.html";
+    if (currentPage !== "index.html" && !document.getElementById("rchat-app-dock")) {
+      const dock = document.createElement("nav");
+      dock.id = "rchat-app-dock";
+      dock.setAttribute("aria-label", "Navigation de l’application Rchat");
+      const items = [["⌂","Accueil","index.html"],["▤","Chat","chat.html"],["✉","CODE CHAT","conversations.html"],["◉","Profil","profil.html"]];
+      items.forEach(([icon,label,href]) => {
+        const link = document.createElement("a");
+        link.href = href;
+        if (href === currentPage) link.setAttribute("aria-current","page");
+        const glyph = document.createElement("span"); glyph.className = "dock-icon"; glyph.setAttribute("aria-hidden","true"); glyph.textContent = icon;
+        const caption = document.createElement("span"); caption.textContent = label;
+        link.append(glyph,caption); dock.appendChild(link);
+      });
+      document.body.appendChild(dock);
+    }
+  }
   const groups = [
     { title: "Réseau social", links: [["⌂","Accueil","index.html"],["◉","Chat communautaire","chat.html"],["✉","CODE CHAT","conversations.html"]] },
     { title: "Communauté", links: [["◎","Publications","communaute.html"],["▦","Événements","evenements-communautaires.html"],["✦","RchatIA","https://rchatia.raphaelgonthier.workers.dev/",true]] },
