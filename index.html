@@ -216,5 +216,5 @@ pushDisable.addEventListener('click',async()=>{pushDisable.disabled=true;try{con
 if(pushClient){pushClient.auth.getSession().then(()=>refreshPushUi()).catch(()=>{});}else{pushStatus.textContent='Service de notifications indisponible.'}
 if('serviceWorker' in navigator&&location.protocol.startsWith('http'))addEventListener('load',()=>navigator.serviceWorker.register('./sw.js',{updateViaCache:'none'}).then(reg=>reg.update()).catch(()=>{}));
 </script>
-<script src="rchat-navigation.js?v=2" defer></script>
+<script src="rchat-navigation.js?v=3" defer></script>
 </body></html>
