@@ -386,5 +386,5 @@ db.auth.onAuthStateChange((event,session)=>{if(event==="SIGNED_OUT"){user=null;c
 db.auth.getSession().then(async({data})=>{if(data.session){const access=await checkRchatApproval(data.session.user.id);if(access.ok)start(data.session.user);else{await db.auth.signOut();setView("auth");$("authError").textContent=access.message;}}else setView("auth")});
 </script>
   <script src="rchat-community.js?v=4.0.1"></script>
-<script src="rchat-navigation.js" defer></script>
+<script src="rchat-navigation.js?v=2" defer></script>
 </body></html>
