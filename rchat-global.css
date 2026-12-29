@@ -463,3 +463,76 @@ dialog,.modal,.modalbox,.popup,.popover{max-width:min(100vw - 24px, 760px)}
 .rchat-lottie-close{border:0;background:transparent;color:#aab8d7;font-size:20px;line-height:1;cursor:pointer;padding:4px;pointer-events:auto}
 @media(max-width:600px){.rchat-lottie-toast-host{left:12px;right:12px;top:calc(10px + env(safe-area-inset-top,0px));width:auto}.rchat-lottie-toast{grid-template-columns:46px minmax(0,1fr) 26px;padding:10px 11px}.rchat-lottie-icon{width:46px;height:46px}}
 @media(prefers-reduced-motion:reduce){.rchat-lottie-toast,.rchat-lottie-toast.is-visible,.rchat-lottie-toast.is-leaving{transition:none;transform:none}}
+
+
+/* RCHAT 4.0.4 — finition visuelle transversale */
+:root{
+  --rchat-focus:rgba(117,232,228,.72);
+  --rchat-card-radius:20px;
+}
+:where(.panel,.card,.info-card,.tool-card,.room,.post,.event,.stat,.detail,.preview-card){
+  border-radius:var(--rchat-card-radius);
+  background-clip:padding-box;
+}
+:where(.panel,.card,.info-card,.tool-card,.room,.post,.event,.stat,.detail,.preview-card){
+  transition:border-color .2s ease,box-shadow .2s ease,transform .2s ease;
+}
+:where(.panel,.card,.info-card,.tool-card,.room,.post,.event,.stat,.detail,.preview-card):focus-within{
+  border-color:rgba(117,232,228,.34)!important;
+  box-shadow:0 20px 55px rgba(0,0,0,.32),0 0 0 1px rgba(117,232,228,.08),inset 0 1px rgba(255,255,255,.04)!important;
+}
+:where(button,.btn,.button,[role="button"]):disabled{
+  cursor:not-allowed!important;
+  filter:saturate(.55);
+  transform:none!important;
+}
+:where(button,.btn,.button,[role="button"]):not(:disabled):active{
+  transform:translateY(1px) scale(.99);
+}
+:where(input,select,textarea):disabled{
+  opacity:.62;
+  cursor:not-allowed;
+}
+:where(.empty,.empty-state,[data-empty-state]){
+  text-wrap:pretty;
+}
+:where(.toast,[role="status"],[role="alert"]){
+  box-shadow:0 18px 48px rgba(0,0,0,.38),inset 0 1px rgba(255,255,255,.07);
+}
+:where(.modal,.modalbox,dialog){
+  border:1px solid rgba(158,185,255,.22);
+  box-shadow:0 28px 90px rgba(0,0,0,.55);
+}
+:where(table th){
+  color:#dce8ff;
+  font-weight:800;
+}
+:where(table td,table th){
+  padding:10px 12px;
+  border-bottom:1px solid rgba(158,185,255,.12);
+}
+:where(.top,.topbar,.site-header){
+  padding-top:max(8px,env(safe-area-inset-top,0px));
+}
+:where(.nav a,.primary-nav a,.rchat-global-nav>a,.rchat-global-nav>details>summary){
+  min-height:38px;
+}
+@media(hover:hover) and (prefers-reduced-motion:no-preference){
+  :where(.panel,.card,.info-card,.tool-card,.room,.post,.event,.stat,.detail,.preview-card):hover{
+    border-color:rgba(143,177,255,.32)!important;
+  }
+}
+@media(max-width:600px){
+  :where(.panel,.card,.info-card,.tool-card,.room,.post,.event,.stat,.detail,.preview-card){
+    scroll-margin-top:82px;
+  }
+  :where(.modal,.modalbox,dialog){
+    max-height:calc(100dvh - 24px - env(safe-area-inset-top,0px) - env(safe-area-inset-bottom,0px));
+    overflow:auto;
+  }
+}
+@media(prefers-reduced-motion:reduce){
+  :where(.panel,.card,.info-card,.tool-card,.room,.post,.event,.stat,.detail,.preview-card){
+    transition:none!important;
+  }
+}
