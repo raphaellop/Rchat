@@ -1,10 +1,12 @@
-const CACHE_NAME = "rchat-static-v26";
+const CACHE_NAME = "rchat-static-v27";
 const APP_SHELL = [
   "./index.html",
   "./chat.html",
   "./confidentialite.html",
   "./conditions.html",
+  "./charte.html",
   "./chess.html",
+  "./labyrinthe.html",
   "./profil.html",
   "./conversations.html",
   "./communaute.html",
@@ -12,22 +14,21 @@ const APP_SHELL = [
   "./evenements.html",
   "./defis.html",
   "./ia.html",
+  "./widget.html",
   "./premium.html",
   "./administrateur.html",
   "./RR_animations_premium(1).html",
-  "./rchat-community.js",
-  "./communaute.html",
-  "./evenements-communautaires.html",
   "./manifest.webmanifest",
   "./rchat-global.css",
+  "./rchat-community.js",
   "./rchat-loading.js",
   "./rchat-navigation.js",
   "./rchat-notifications.js",
   "./rchat-hub-enhancements.js",
   "./rchat-icon.svg",
-  "./rchat-icon-180.png",
   "./rchat-icon-192.png",
   "./rchat-icon-512.png"
+
 ];
 
 self.addEventListener("install", (event) => {
