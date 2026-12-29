@@ -534,12 +534,6 @@ footer{color:rgba(205,220,247,.62)}
 #auth .signup-actions #signup:hover{background:linear-gradient(110deg,#5da1ff,#8874ff)}
 #auth .auth-foot span{color:#93a9c8}
 #auth .legal-consent{color:#c6d5ef}
-.google-auth-consent{display:grid;gap:8px;margin-top:17px;padding-top:15px;border-top:1px solid #d5e5ff20}
-.google-auth-consent .legal-consent{margin:0}
-.google-auth-consent .legal-consent input{width:17px;height:17px;flex:none;margin-top:2px;accent-color:#7c91ff}
-.google-auth-consent #googleLogin{width:100%;min-height:48px;border:1px solid #d5e5ff35;border-radius:13px;background:#f4f7ff;color:#15213a;font-weight:850}
-.google-auth-consent #googleLogin:disabled{opacity:.42;cursor:not-allowed}
-.google-auth-consent p{margin:0;color:#91a5c8;font-size:10px;line-height:1.5}
 </style>
 </head>
 <body class="chat" data-rchat-page="chat">
@@ -562,7 +556,6 @@ footer{color:rgba(205,220,247,.62)}
    <label for="loginUsername">Pseudo</label><input id="loginUsername" maxlength="24" placeholder="Ton pseudo Rchat" autocomplete="username">
    <label for="loginPassword">Mot de passe</label><input id="loginPassword" type="password" autocomplete="current-password" placeholder="Ton mot de passe">
    <div class="authrow"><button id="login" type="button">Se connecter <span aria-hidden="true">→</span></button></div>
-   <div class="google-auth-consent"><label class="legal-consent" for="googleAgeConsent"><input id="googleAgeConsent" type="checkbox"><span>Je certifie avoir 15 ans ou plus et j'accepte les <a href="conditions.html" target="_blank" rel="noopener noreferrer">CGU de Rchat</a>.</span></label><button id="googleLogin" type="button" disabled>Continuer avec Google <span aria-hidden="true">G</span></button><p>Réservé aux comptes Rchat déjà validés. Les nouvelles inscriptions doivent suivre le parcours d'inscription habituel.</p></div>
    <div class="auth-foot"><button id="reset" class="tiny" type="button">Mot de passe oublié ?</button><span>Accès après validation du compte.</span></div>
   </div>
   <div id="signupWizard" hidden>
@@ -794,21 +787,6 @@ async function authAction(mode){
  finally{authBusy=false;loginButton.disabled=false;signupButton.disabled=false;nextButton.disabled=false;refreshAgeLockUI();}
 }
 $("login").onclick=()=>authAction("login");$("signup").onclick=()=>authAction("signup");
-const googleConsent=$("googleAgeConsent"),googleButton=$("googleLogin");
-googleConsent.addEventListener("change",()=>{googleButton.disabled=!googleConsent.checked;});
-googleButton.addEventListener("click",async()=>{
- if(!googleConsent.checked){$("authError").textContent="Coche la case obligatoire avant de continuer.";return;}
- if(authBusy)return;
- authBusy=true;googleButton.disabled=true;$("authError").textContent="";
- try{
-  const {error}=await db.auth.signInWithOAuth({provider:"google",options:{redirectTo:new URL("chat.html",location.href).href,queryParams:{prompt:"select_account"}}});
-  if(error)throw error;
- }catch(err){
-  console.error("Connexion Google Rchat :",err);
-  $("authError").textContent="Connexion Google indisponible. Vérifie que Google est activé dans Supabase, puis réessaie.";
-  authBusy=false;googleButton.disabled=!googleConsent.checked;
- }
-});
 ["loginUsername","loginPassword"].forEach(id=>$(id).addEventListener("keydown",e=>{if(e.key==="Enter")authAction("login")}));
 ["username","email","password","passwordConfirm"].forEach(id=>$(id).addEventListener("keydown",e=>{if(e.key==="Enter"){e.preventDefault();$("signupNext").click()}}));
 $("reset").onclick=async()=>{const email=prompt("Adresse e-mail associée à ton compte Rchat :");if(!email||!email.trim())return;const {error}=await db.auth.resetPasswordForEmail(email.trim(),{redirectTo:location.origin+location.pathname});toast(error?error.message:"E-mail de réinitialisation envoyé si le compte existe.");};
