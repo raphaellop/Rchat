@@ -601,6 +601,8 @@ body.signup-pending-mode #app,body.signup-pending-mode footer{pointer-events:non
  .msg{max-width:98%;padding:10px 11px}
 }
 @media(prefers-reduced-motion:reduce){#messages{scroll-behavior:auto}}
+
+.google-separator{display:flex;align-items:center;gap:12px;margin:17px 0 10px;color:#aab8d6;font-size:12px;font-weight:600}.google-separator:before,.google-separator:after{content:"";height:1px;flex:1;background:rgba(220,235,255,.18)}.google-auth-button{width:100%;min-height:48px;display:flex;align-items:center;justify-content:center;gap:11px;border:1px solid rgba(220,235,255,.24);border-radius:14px;background:rgba(255,255,255,.94)!important;color:#18233b!important;font:700 14px var(--body);box-shadow:0 5px 18px rgba(0,0,0,.12)!important}.google-auth-button:hover{background:#fff!important;transform:translateY(-1px)}.google-g{display:grid;place-items:center;width:22px;height:22px;border-radius:50%;background:#fff;color:#4285f4;font:800 17px Arial,sans-serif}#googleSignup{margin-top:10px}
 </style>
 </head>
 <body class="chat" data-rchat-page="chat">
@@ -623,6 +625,7 @@ body.signup-pending-mode #app,body.signup-pending-mode footer{pointer-events:non
    <label for="loginUsername">Pseudo</label><input id="loginUsername" maxlength="24" placeholder="Ton pseudo Rchat" autocomplete="username">
    <label for="loginPassword">Mot de passe</label><input id="loginPassword" type="password" autocomplete="current-password" placeholder="Ton mot de passe">
    <div class="authrow"><button id="login" type="button">Se connecter <span aria-hidden="true">→</span></button></div>
+   <div class="google-separator"><span>ou continuer avec</span></div><button id="googleLogin" class="google-auth-button" type="button"><span class="google-g" aria-hidden="true">G</span> Continuer avec Google</button>
    <div class="auth-foot"><button id="reset" class="tiny" type="button">Mot de passe oublié ?</button><span>Accès après validation du compte.</span></div>
   </div>
   <div id="signupWizard" hidden>
@@ -632,7 +635,7 @@ body.signup-pending-mode #app,body.signup-pending-mode footer{pointer-events:non
    <div class="signup-step" data-signup-step="3" hidden><div class="signup-step-number">03 · SÉCURITÉ</div><h2>Crée ton mot de passe</h2><p>Choisis un mot de passe personnel d'au moins 6 caractères.</p><div class="auth-fields"><label for="password">Mot de passe</label><input id="password" type="password" autocomplete="new-password" placeholder="6 caractères minimum"><label for="passwordConfirm">Confirme le mot de passe</label><input id="passwordConfirm" type="password" autocomplete="new-password" placeholder="Répète ton mot de passe"></div></div>
    <div class="signup-step" data-signup-step="4" hidden><div class="signup-step-number">04 · VÉRIFICATION</div><h2>Vérification de l'âge</h2><p>Rchat est réservé aux personnes âgées d'au moins 15 ans.</p><div class="age-verification" id="ageVerification"><label for="birthDate">Date de naissance <span>(JJ/MM/AAAA)</span></label><input id="birthDate" type="text" inputmode="numeric" autocomplete="bday" maxlength="10" placeholder="JJ/MM/AAAA" aria-describedby="ageHelp ageStatus"><p id="ageHelp" class="age-help">Saisis ta date de naissance complète. Elle sert uniquement à vérifier l’âge minimum et n’est pas enregistrée dans ton profil.</p><p id="ageStatus" class="age-status" role="status" aria-live="polite"></p></div></div>
    <div class="signup-step" data-signup-step="5" hidden><div class="signup-step-number">05 · RÈGLES DE LA COMMUNAUTÉ</div><h2>Avant de nous rejoindre</h2><p>Lis les documents de Rchat et confirme ton accord.</p><div class="legal-consents"><label class="legal-consent" for="legalAccept"><input id="legalAccept" type="checkbox"><span>J’accepte les <a href="conditions.html" target="_blank" rel="noopener noreferrer">conditions d’utilisation</a> et reconnais avoir lu la <a href="confidentialite.html" target="_blank" rel="noopener noreferrer">politique de confidentialité</a>.</span></label><label class="legal-consent" for="charterAccept"><input id="charterAccept" type="checkbox"><span>J’ai lu et j’accepte la <a href="charte.html" target="_blank" rel="noopener noreferrer">charte de bonne conduite</a>.</span></label></div><p class="signup-review-note">L'inscription ne donne pas un accès immédiat : chaque demande est examinée par l'équipe Rchat.</p></div>
-   <div class="signup-actions"><button id="signupBack" class="secondary" type="button" hidden>← Retour</button><button id="signupNext" type="button">Continuer →</button><button id="signup" type="button" hidden>Envoyer ma demande</button></div>
+   <div class="signup-actions"><button id="signupBack" class="secondary" type="button" hidden>← Retour</button><button id="signupNext" type="button">Continuer →</button><button id="signup" type="button" hidden>Envoyer ma demande</button><button id="googleSignup" class="google-auth-button" type="button" hidden><span class="google-g" aria-hidden="true">G</span> S’inscrire avec Google</button></div>
   </div>
   <div id="signupPending" class="signup-pending" hidden role="status" aria-live="polite"><div class="signup-pending-icon" aria-hidden="true">✓</div><h2>Demande envoyée</h2><p>Ta demande d'inscription a bien été reçue. Si un e-mail de confirmation t'est demandé, confirme d'abord ton adresse.</p><p><strong>Reviens dans les prochaines 24 heures pour vérifier si ton compte a été accepté.</strong> L'accès n'est pas automatique : chaque demande est examinée par l'équipe Rchat.</p><div class="pending-tour-invite"><div class="pending-tour-spark" aria-hidden="true">✦</div><div class="pending-tour-copy"><strong>Et si tu découvrais déjà ton futur espace ?</strong><span>Une visite rapide, immersive et sans ouvrir les fonctionnalités.</span></div><button id="startRchatTour" type="button">Découvrir Rchat →</button></div><button id="backToLogin" type="button">Retour à la connexion</button></div>
 <section id="rchatWelcomeTour" hidden role="dialog" aria-modal="true" aria-labelledby="rchatTourTitle">
@@ -793,7 +796,7 @@ let signupStep=1,authMode="login";
 function renderSignupStep(){
  document.querySelectorAll("[data-signup-step]").forEach(el=>{el.hidden=Number(el.dataset.signupStep)!==signupStep});
  $("signupStepLabel").textContent="Étape "+signupStep+" sur 5";$("signupProgressFill").style.width=(signupStep*20)+"%";
- $("signupBack").hidden=signupStep===1;$("signupNext").hidden=signupStep===5;$("signup").hidden=signupStep!==5;
+ $("signupBack").hidden=signupStep===1;$("signupNext").hidden=signupStep===5;$("signup").hidden=signupStep!==5;$("googleSignup").hidden=signupStep!==5;
 }
 function setAuthMode(mode){
  authMode=mode;$("authModeLogin").classList.toggle("active",mode==="login");$("authModeSignup").classList.toggle("active",mode==="signup");
@@ -892,6 +895,40 @@ $("backToLogin").onclick=()=>{
  $("birthDate").value="";$("legalAccept").checked=false;$("charterAccept").checked=false;$("loginUsername").value="";$("loginPassword").value="";
  setAuthMode("login");
 };
+const GOOGLE_SIGNUP_DRAFT_KEY="rchat_google_signup_draft_v1";
+function validateGoogleSignup(){
+ const username=$("username").value.trim();
+ if(username.length<3||username.length>24){$("authError").textContent="Choisis un pseudo de 3 à 24 caractères.";return null;}
+ if(getAgeLock()){refreshAgeLockUI();$("authError").textContent="Inscription temporairement verrouillée après un refus de vérification d’âge.";return null;}
+ const birth=parseBirthDate($("birthDate").value);
+ if(!birth){$("ageStatus").textContent="Date invalide. Utilise le format JJ/MM/AAAA avec une date réelle.";return null;}
+ if(birth.age<15){setAgeLock();refreshAgeLockUI();$("authError").textContent="L’accès à Rchat est réservé aux personnes âgées d’au moins 15 ans. L’inscription est temporairement verrouillée sur ce navigateur.";return null;}
+ if(!$("legalAccept").checked||!$("charterAccept").checked){$("authError").textContent="Tu dois accepter les conditions d’utilisation et la charte, et prendre connaissance de la politique de confidentialité.";return null;}
+ return {username,age_check_version:"2026-12-27-v3",age_confirmed_at:new Date().toISOString(),legal_version:"2026-12-27-v2",legal_accepted_at:new Date().toISOString()};
+}
+async function startGoogleAuth(signup=false){
+ if(authBusy)return;authBusy=true;$("googleLogin").disabled=true;$("googleSignup").disabled=true;$("authError").textContent="";
+ try{
+  if(signup){const draft=validateGoogleSignup();if(!draft)return;sessionStorage.setItem(GOOGLE_SIGNUP_DRAFT_KEY,JSON.stringify(draft));}
+  else sessionStorage.removeItem(GOOGLE_SIGNUP_DRAFT_KEY);
+  const {error}=await db.auth.signInWithOAuth({provider:"google",options:{redirectTo:location.origin+location.pathname,queryParams:{prompt:"select_account"}}});
+  if(error){sessionStorage.removeItem(GOOGLE_SIGNUP_DRAFT_KEY);$("authError").textContent=frErr(error.message);}
+ }catch(error){console.error("Connexion Google Rchat :",error);$("authError").textContent="Impossible de démarrer la connexion Google. Réessaie.";}
+ finally{authBusy=false;$("googleLogin").disabled=false;$("googleSignup").disabled=false;}
+}
+async function finishGoogleSignupIfNeeded(session){
+ let raw=null;try{raw=sessionStorage.getItem(GOOGLE_SIGNUP_DRAFT_KEY)}catch{}
+ if(!raw)return true;let draft;try{draft=JSON.parse(raw)}catch{draft=null}
+ if(!draft||typeof draft.username!=="string"||draft.username.trim().length<3){sessionStorage.removeItem(GOOGLE_SIGNUP_DRAFT_KEY);$("authError").textContent="Les informations d’inscription Google sont incomplètes. Recommence l’inscription.";return false;}
+ try{
+  const {error:metaError}=await db.auth.updateUser({data:{username:draft.username.trim(),age_confirmed:true,age_check_version:draft.age_check_version,age_confirmed_at:draft.age_confirmed_at,legal_version:draft.legal_version,legal_accepted:true,privacy_acknowledged:true,charter_accepted:true,legal_accepted_at:draft.legal_accepted_at}});
+  if(metaError)throw metaError;
+  const {error:profileError}=await db.from("rchat3_profiles").update({username:draft.username.trim()}).eq("id",session.user.id);
+  if(profileError)throw profileError;sessionStorage.removeItem(GOOGLE_SIGNUP_DRAFT_KEY);return true;
+ }catch(error){console.error("Finalisation inscription Google :",error);$("authError").textContent="Google est connecté, mais la création du profil Rchat n’a pas pu être finalisée. Contacte l’équipe Rchat avant de recommencer.";return false;}
+}
+$("googleLogin").onclick=()=>startGoogleAuth(false);$("googleSignup").onclick=()=>startGoogleAuth(true);
+
 async function authAction(mode){
  if(authBusy)return;authBusy=true;
  const loginButton=$("login"),signupButton=$("signup"),nextButton=$("signupNext");
@@ -1272,6 +1309,8 @@ db.auth.onAuthStateChange((event,session)=>{if(event==="SIGNED_OUT"){if(presence
 db.auth.getSession().then(async({data,error})=>{
  if(error){console.error("Session Rchat :",error);$("authError").textContent="Impossible de restaurer la session. Reconnecte-toi.";return;}
  if(!data.session)return;
+ const googleSignupReady=await finishGoogleSignupIfNeeded(data.session);
+ if(!googleSignupReady){await db.auth.signOut();return;}
  const access=await checkRchatApproval(data.session.user.id);
  if(access.ok){await start(data.session.user);}
  else{
