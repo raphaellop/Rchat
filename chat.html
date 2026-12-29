@@ -535,6 +535,45 @@ footer{color:rgba(205,220,247,.62)}
 #auth .auth-foot span{color:#93a9c8}
 #auth .legal-consent{color:#c6d5ef}
 </style>
+<style>
+/* Rchat — visite de découverte réservée aux comptes en attente */
+body.signup-pending-mode{overflow:hidden!important}
+body.signup-pending-mode .site-header nav,body.signup-pending-mode .site-header .member-count,body.signup-pending-mode .site-header .bg-switch,body.signup-pending-mode footer,body.signup-pending-mode .rchat-bg-credit{display:none!important}
+body.signup-pending-mode .site-header{opacity:.55;pointer-events:none}
+body.signup-pending-mode .site-header *{pointer-events:none!important}
+body.signup-pending-mode #auth .auth-form-panel>*{pointer-events:none}
+body.signup-pending-mode #signupPending{pointer-events:auto}
+body.signup-pending-mode #backToLogin{display:none!important}
+#signupPending .pending-tour-invite{display:flex;align-items:center;gap:12px;margin:17px 0 2px;padding:13px;border:1px solid #7e9bff55;border-radius:15px;background:linear-gradient(115deg,#3978f52b,#9b6cff20);box-shadow:inset 0 1px #ffffff12}
+.pending-tour-spark{display:grid;place-items:center;flex:0 0 38px;width:38px;height:38px;border-radius:12px;background:linear-gradient(145deg,#58d8ef,#8270ff);color:#07132e;font-size:19px;font-weight:950;box-shadow:0 7px 22px #5478ff55}
+.pending-tour-copy{flex:1;min-width:0}.pending-tour-copy strong{display:block;color:#f5f8ff;font-size:12px;line-height:1.35}.pending-tour-copy span{display:block;margin-top:3px;color:#b5c8e8;font-size:10px;line-height:1.45}
+#startRchatTour{flex:0 0 auto;min-height:39px;padding:0 13px;border:0;border-radius:11px;background:linear-gradient(110deg,#56d7ec,#8d7aff);color:#07152d;font-size:11px;font-weight:950;box-shadow:0 7px 20px #5d82ff38}
+#rchatWelcomeTour[hidden]{display:none!important}
+#rchatWelcomeTour{position:fixed;z-index:2147483000;inset:0;display:grid;place-items:center;padding:clamp(12px,3vw,30px);overflow-y:auto;background:radial-gradient(ellipse at 12% 12%,#2863a65c,transparent 42%),radial-gradient(ellipse at 90% 85%,#693d9a55,transparent 42%),rgba(2,6,18,.94);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);color:#f5f8ff}
+.rchat-tour-card{position:relative;width:min(760px,100%);overflow:hidden;border:1px solid #a9c5ff38;border-radius:27px;background:linear-gradient(145deg,#101d3a,#0a1229 72%);box-shadow:0 32px 110px #000b,inset 0 1px #ffffff16}
+.rchat-tour-top{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:18px 22px;border-bottom:1px solid #ffffff12}
+.rchat-tour-brand{display:flex;align-items:center;gap:9px;color:#c9d9f7;font-size:10px;font-weight:950;letter-spacing:.16em}.rchat-tour-brand img{width:27px;height:27px;object-fit:contain}
+.rchat-tour-count{padding:7px 10px;border:1px solid #91baff2d;border-radius:99px;background:#ffffff08;color:#a9c8ff;font-size:10px;font-weight:850}
+.rchat-tour-progress{height:3px;background:#ffffff0b}.rchat-tour-progress span{display:block;width:12.5%;height:100%;border-radius:0 99px 99px 0;background:linear-gradient(90deg,#4bd8ee,#9a75ff);transition:width .25s ease}
+.rchat-tour-body{display:grid;grid-template-columns:minmax(0,.92fr) minmax(0,1.08fr);align-items:center;gap:clamp(20px,4vw,38px);padding:clamp(22px,5vw,42px)}
+.rchat-tour-art{position:relative;display:grid;place-items:center;min-height:260px;overflow:hidden;border:1px solid #8eafff25;border-radius:23px;background:radial-gradient(circle at 50% 42%,#4279dc45,transparent 57%),linear-gradient(145deg,#182c51,#111a36)}
+.rchat-tour-art:before,.rchat-tour-art:after{position:absolute;content:"";border:1px solid #9dbbff1b;border-radius:50%;width:210px;height:210px}.rchat-tour-art:after{width:270px;height:270px}
+.rchat-tour-art img{position:relative;z-index:1;width:min(76%,220px);height:210px;object-fit:contain;filter:drop-shadow(0 20px 25px #0008);animation:rchatTourFloat 3.8s ease-in-out infinite}
+@keyframes rchatTourFloat{0%,100%{transform:translateY(0) rotate(-2deg)}50%{transform:translateY(-8px) rotate(2deg)}}
+.rchat-tour-copy{min-width:0}.rchat-tour-eyebrow{display:inline-flex;align-items:center;gap:7px;color:#7ce7f4;font-size:9px;font-weight:950;letter-spacing:.18em;text-transform:uppercase}
+.rchat-tour-eyebrow:before{content:"";width:6px;height:6px;border-radius:50%;background:#63e5d1;box-shadow:0 0 12px #63e5d1}
+.rchat-tour-copy h2{margin:11px 0 10px;color:#fff;font-size:clamp(25px,4vw,36px);line-height:1.08;letter-spacing:-.045em}
+.rchat-tour-copy>p{margin:0;color:#b6c8e7;font-size:13px;line-height:1.75}
+.rchat-tour-highlights{display:grid;gap:8px;margin:19px 0 0;padding:0;list-style:none}
+.rchat-tour-highlights li{display:flex;align-items:flex-start;gap:9px;color:#e0eaff;font-size:11px;line-height:1.5}.rchat-tour-highlights li:before{content:"✦";flex:0 0 auto;color:#79e8ee;font-size:12px}
+.rchat-tour-bottom{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:16px 22px 20px;border-top:1px solid #ffffff12}
+.rchat-tour-dots{display:flex;gap:6px;align-items:center}.rchat-tour-dots span{width:6px;height:6px;border-radius:99px;background:#ffffff30;transition:width .2s,background .2s}.rchat-tour-dots span.active{width:21px;background:linear-gradient(90deg,#5edbec,#9b7aff)}
+.rchat-tour-actions{display:flex;align-items:center;gap:9px}#rchatTourBack,#rchatTourNext{min-height:43px;padding:0 17px;border-radius:12px;font-size:12px;font-weight:900}
+#rchatTourBack{border:1px solid #b5caff32;background:#ffffff08;color:#c9d8f3}#rchatTourBack:disabled{opacity:.35;cursor:not-allowed}
+#rchatTourNext{border:0;background:linear-gradient(110deg,#55d9e9,#8b78ff);color:#07152c;box-shadow:0 8px 24px #5d83ff35}
+@media(max-width:620px){#signupPending .pending-tour-invite{align-items:flex-start;flex-wrap:wrap}#startRchatTour{width:100%}.rchat-tour-card{border-radius:21px}.rchat-tour-top{padding:14px 16px}.rchat-tour-body{grid-template-columns:1fr;gap:17px;padding:19px}.rchat-tour-art{min-height:155px;border-radius:17px}.rchat-tour-art img{height:135px;width:150px}.rchat-tour-art:before{width:125px;height:125px}.rchat-tour-art:after{width:175px;height:175px}.rchat-tour-copy h2{font-size:27px}.rchat-tour-copy>p{font-size:12px}.rchat-tour-highlights{margin-top:12px}.rchat-tour-bottom{padding:13px 16px 16px}.rchat-tour-dots{display:none}#rchatTourBack,#rchatTourNext{min-height:42px;padding:0 14px}}
+@media(prefers-reduced-motion:reduce){.rchat-tour-art img{animation:none}.rchat-tour-progress span,.rchat-tour-dots span{transition:none}}
+</style>
 </head>
 <body class="chat" data-rchat-page="chat">
 <header class="site-header">
@@ -567,7 +606,15 @@ footer{color:rgba(205,220,247,.62)}
    <div class="signup-step" data-signup-step="5" hidden><div class="signup-step-number">05 · RÈGLES DE LA COMMUNAUTÉ</div><h2>Avant de nous rejoindre</h2><p>Lis les documents de Rchat et confirme ton accord.</p><div class="legal-consents"><label class="legal-consent" for="legalAccept"><input id="legalAccept" type="checkbox"><span>J’accepte les <a href="conditions.html" target="_blank" rel="noopener noreferrer">conditions d’utilisation</a> et reconnais avoir lu la <a href="confidentialite.html" target="_blank" rel="noopener noreferrer">politique de confidentialité</a>.</span></label><label class="legal-consent" for="charterAccept"><input id="charterAccept" type="checkbox"><span>J’ai lu et j’accepte la <a href="charte.html" target="_blank" rel="noopener noreferrer">charte de bonne conduite</a>.</span></label></div><p class="signup-review-note">L'inscription ne donne pas un accès immédiat : chaque demande est examinée par l'équipe Rchat.</p></div>
    <div class="signup-actions"><button id="signupBack" class="secondary" type="button" hidden>← Retour</button><button id="signupNext" type="button">Continuer →</button><button id="signup" type="button" hidden>Envoyer ma demande</button></div>
   </div>
-  <div id="signupPending" class="signup-pending" hidden role="status" aria-live="polite"><div class="signup-pending-icon" aria-hidden="true">✓</div><h2>Demande envoyée</h2><p>Ta demande d'inscription a bien été reçue. Si un e-mail de confirmation t'est demandé, confirme d'abord ton adresse.</p><p><strong>Reviens dans les prochaines 24 heures pour vérifier si ton compte a été accepté.</strong> L'accès n'est pas automatique : chaque demande est examinée par l'équipe Rchat.</p><button id="backToLogin" type="button">Retour à la connexion</button></div>
+  <div id="signupPending" class="signup-pending" hidden role="status" aria-live="polite"><div class="signup-pending-icon" aria-hidden="true">✓</div><h2>Demande envoyée</h2><p>Ta demande d'inscription a bien été reçue. Si un e-mail de confirmation t'est demandé, confirme d'abord ton adresse.</p><p><strong>Reviens dans les prochaines 24 heures pour vérifier si ton compte a été accepté.</strong> L'accès n'est pas automatique : chaque demande est examinée par l'équipe Rchat.</p><div class="pending-tour-invite"><div class="pending-tour-spark" aria-hidden="true">✦</div><div class="pending-tour-copy"><strong>Et si tu découvrais déjà ton futur espace ?</strong><span>Une visite rapide, immersive et sans ouvrir les fonctionnalités.</span></div><button id="startRchatTour" type="button">Découvrir Rchat →</button></div><button id="backToLogin" type="button">Retour à la connexion</button></div>
+<section id="rchatWelcomeTour" hidden role="dialog" aria-modal="true" aria-labelledby="rchatTourTitle">
+ <div class="rchat-tour-card">
+  <div class="rchat-tour-top"><div class="rchat-tour-brand"><img src="./rchat-icon.svg" alt=""><span>BIENVENUE DANS RCHAT</span></div><span class="rchat-tour-count" id="rchatTourCount">ÉTAPE 1 / 8</span></div>
+  <div class="rchat-tour-progress"><span id="rchatTourProgress"></span></div>
+  <div class="rchat-tour-body"><div class="rchat-tour-art"><img id="rchatTourImage" src="./rchat-icon.svg" alt=""></div><div class="rchat-tour-copy"><span class="rchat-tour-eyebrow" id="rchatTourEyebrow">TON ESPACE</span><h2 id="rchatTourTitle">Bienvenue dans Rchat</h2><p id="rchatTourDescription"></p><ul class="rchat-tour-highlights" id="rchatTourHighlights"></ul></div></div>
+  <div class="rchat-tour-bottom"><div class="rchat-tour-dots" id="rchatTourDots" aria-hidden="true"></div><div class="rchat-tour-actions"><button id="rchatTourBack" type="button" disabled>← Retour</button><button id="rchatTourNext" type="button">Continuer →</button></div></div>
+ </div>
+</section>
   <p id="authError" class="muted" role="status" aria-live="polite"></p>
  </div>
 </section>
@@ -725,10 +772,53 @@ function setAuthMode(mode){
  $("loginFields").hidden=mode!=="login";$("signupWizard").hidden=mode!=="signup";$("signupPending").hidden=true;$("reset").hidden=mode!=="login";$("authError").textContent="";
  if(mode==="signup"){signupStep=1;renderSignupStep();}
 }
+
 function showSignupPending(){
  $("loginFields").hidden=true;$("signupWizard").hidden=true;$("signupPending").hidden=false;$("authModeSwitch").hidden=true;
  $("authIntro").textContent="Ta demande est maintenant en cours d'examen.";$("authError").textContent="";
+ document.body.classList.add("signup-pending-mode");
+ const header=document.querySelector(".site-header");if(header)header.inert=true;
+ $("backToLogin").hidden=true;
 }
+const rchatTourSteps=[
+ {eyebrow:"LE POINT DE DÉPART",title:"Tout Rchat commence ici.",description:"L’accueil rassemble les espaces importants dans une interface claire. C’est ton tableau de bord pour retrouver rapidement ce qui bouge dans la communauté.",image:"./rchat-icon.svg",items:["Les espaces sont regroupés pour ne pas te perdre.","Tes raccourcis permettent de retrouver les activités principales.","Un univers visuel commun relie toutes les pages."]},
+ {eyebrow:"DISCUSSIONS EN DIRECT",title:"Le chat, là où la communauté prend vie.",description:"Retrouve les salons thématiques, échange avec les membres et suis les conversations. Chaque salon a son sujet et son ambiance.",image:"./assets/app-icons-3d/chat.webp",items:["Des salons pour discuter de différents sujets.","Des messages privés pour les échanges individuels.","Des sondages pour faire participer les membres."]},
+ {eyebrow:"TES ESPACES PRIVÉS",title:"CODE CHAT : crée tes propres conversations.",description:"Pour les discussions qui méritent leur espace à part, CODE CHAT réunit les conversations privées et les groupes.",image:"./assets/app-icons-3d/code-chat.webp",items:["Des conversations séparées du chat public.","Des espaces de groupe pour échanger ensemble.","Une interface pensée pour retrouver tes discussions."]},
+ {eyebrow:"LA VIE DE LA COMMUNAUTÉ",title:"Publie, partage, réagis.",description:"La communauté est le fil de vie de Rchat : découvre les publications, partage des idées et participe aux échanges collectifs.",image:"./assets/app-icons-3d/communaute.webp",items:["Des publications à découvrir.","Des réactions et des échanges autour des idées.","Un espace pour faire vivre la communauté."]},
+ {eyebrow:"RENDEZ-VOUS",title:"Les événements se préparent ici.",description:"Retrouve les rendez-vous proposés sur Rchat et découvre les activités auxquelles la communauté peut participer.",image:"./assets/app-icons-3d/evenements.webp",items:["Consulte les événements publiés.","Découvre les informations et les dates.","Participe aux rendez-vous ouverts aux membres."]},
+ {eyebrow:"PLACE AU JEU",title:"Défis, échecs et aventures.",description:"Rchat ne se limite pas aux discussions. Plusieurs espaces ludiques permettent de relever des défis, jouer et faire progresser son compteur de points.",image:"./assets/app-icons-3d/echecs.webp",items:["Les échecs pour jouer contre d’autres membres.","Les défis et le labyrinthe pour varier les activités.","Le Labo des billes pour expérimenter librement."]},
+ {eyebrow:"TON IDENTITÉ",title:"Un profil qui te ressemble.",description:"Personnalise ton espace, présente-toi à la communauté et retrouve les options visuelles proposées par Rchat+.",image:"./assets/app-icons-3d/profil.webp",items:["Une photo, une bio et des informations de profil.","Des options visuelles et des effets avec Rchat+.","Des cartes de profil à partager."]},
+ {eyebrow:"TON ASSISTANT",title:"RchatIA t’accompagne dans tes idées.",description:"RchatIA est l’espace d’assistance du projet, notamment pensé pour t’aider à travailler tes messages et tes formulations.",image:"./assets/app-icons-3d/rchat-ia.webp",items:["Un espace dédié à l’assistance par IA.","De l’aide pour trouver les bons mots.","Un outil complémentaire aux espaces communautaires."]}
+];
+let rchatTourIndex=0;
+function renderRchatTour(){
+ const step=rchatTourSteps[rchatTourIndex],total=rchatTourSteps.length;
+ $("rchatTourImage").src=step.image;$("rchatTourImage").alt=step.title;
+ $("rchatTourEyebrow").textContent=step.eyebrow;$("rchatTourTitle").textContent=step.title;$("rchatTourDescription").textContent=step.description;
+ $("rchatTourHighlights").replaceChildren(...step.items.map(item=>{const li=document.createElement("li");li.textContent=item;return li}));
+ $("rchatTourCount").textContent="ÉTAPE "+(rchatTourIndex+1)+" / "+total;
+ $("rchatTourProgress").style.width=((rchatTourIndex+1)/total*100)+"%";
+ $("rchatTourBack").disabled=rchatTourIndex===0;
+ $("rchatTourNext").textContent=rchatTourIndex===total-1?"Terminer la visite ✓":"Continuer →";
+ $("rchatTourDots").replaceChildren(...rchatTourSteps.map((_,i)=>{const dot=document.createElement("span");if(i===rchatTourIndex)dot.className="active";return dot}));
+}
+function openRchatTour(){rchatTourIndex=0;renderRchatTour();$("rchatWelcomeTour").hidden=false;$("rchatTourNext").focus()}
+$("startRchatTour").addEventListener("click",openRchatTour);
+$("rchatTourBack").addEventListener("click",()=>{if(rchatTourIndex>0){rchatTourIndex--;renderRchatTour();$("rchatTourNext").focus()}});
+$("rchatTourNext").addEventListener("click",()=>{
+ if(rchatTourIndex<rchatTourSteps.length-1){rchatTourIndex++;renderRchatTour();$("rchatTourNext").focus();return;}
+ $("rchatWelcomeTour").hidden=true;$("startRchatTour").textContent="Revoir la visite ↻";$("startRchatTour").focus();
+});
+document.addEventListener("keydown",event=>{
+ if($("rchatWelcomeTour").hidden)return;
+ if(event.key==="Escape"){event.preventDefault();event.stopPropagation();return;}
+ if(event.key==="Tab"){
+  const controls=[$("rchatTourBack"),$("rchatTourNext")].filter(el=>!el.disabled);
+  if(event.shiftKey&&document.activeElement===controls[0]){event.preventDefault();controls[controls.length-1].focus()}
+  else if(!event.shiftKey&&document.activeElement===controls[controls.length-1]){event.preventDefault();controls[0].focus()}
+ }
+},true);
+
 $("authModeLogin").onclick=()=>{$("authModeSwitch").hidden=false;setAuthMode("login");};
 $("authModeSignup").onclick=()=>{$("authModeSwitch").hidden=false;setAuthMode("signup");};
 $("signupBack").onclick=()=>{if(signupStep>1){signupStep--;renderSignupStep();$("authError").textContent="";}};
@@ -747,6 +837,7 @@ $("signupNext").onclick=()=>{
  if(signupStep<5){signupStep++;renderSignupStep();}
 };
 $("backToLogin").onclick=()=>{
+ document.body.classList.remove("signup-pending-mode");const header=document.querySelector(".site-header");if(header)header.inert=false;$("rchatWelcomeTour").hidden=true;$("backToLogin").hidden=false;
  $("authModeSwitch").hidden=false;$("username").value="";$("email").value="";$("password").value="";$("passwordConfirm").value="";
  $("birthDate").value="";$("legalAccept").checked=false;$("charterAccept").checked=false;$("loginUsername").value="";$("loginPassword").value="";
  setAuthMode("login");
@@ -780,7 +871,7 @@ async function authAction(mode){
   if(mode==="signup"&&!result.data.session){showSignupPending();return;}
   if(result.data.session){
    const access=await checkRchatApproval(result.data.session.user.id);
-   if(!access.ok){await db.auth.signOut();if(mode==="signup"&&access.status==="pending"){showSignupPending();return;}$("authError").textContent=access.message;return;}
+   if(!access.ok){await db.auth.signOut();if(access.status==="pending"){showSignupPending();return;}$("authError").textContent=access.message;return;}
    await start(result.data.session.user);
   }
  }catch(err){console.error("Authentification Rchat :",err);$("authError").textContent="Une erreur est survenue pendant l'authentification. Réessaie.";}
@@ -1059,7 +1150,7 @@ db.auth.getSession().then(async({data,error})=>{
   await db.auth.signOut();
   $("auth").style.display="";
   $("app").style.display="none";
-  $("authError").textContent=access.message;
+  if(access.status==="pending")showSignupPending();else $("authError").textContent=access.message;
  }
 });
 </script>
