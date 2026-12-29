@@ -11,6 +11,7 @@
   const SUPABASE_URL = "https://iqqllfcwdisomsyypeuu.supabase.co";
   const SUPABASE_KEY = "sb_publishable_XE9etqdqqg7BmLronBNgTw_1tkHblfk";
   let client = null;
+  let authListenerBound = false;
 
   function loadSupabase() {
     if (window.supabase?.createClient) return Promise.resolve();
@@ -83,6 +84,12 @@
         await loadSupabase();
         if (!window.supabase?.createClient) return;
         client = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
+      }
+      if (!authListenerBound) {
+        authListenerBound = true;
+        client.auth.onAuthStateChange((event, session) => {
+          if (event === "SIGNED_IN" && session?.user) window.setTimeout(() => sync("app_first_launch"), 0);
+        });
       }
       const { data: sessionData, error: sessionError } = await client.auth.getSession();
       if (sessionError || !sessionData?.session) return;
