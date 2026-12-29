@@ -371,7 +371,7 @@ $("sendForm").onsubmit=async e=>{
  const blocked=rchatStrictBlockReason(content);if(blocked){sending=false;btn.disabled=false;toast(blocked);return}
   const {data,error}=await db.from("rchat3_conversation_messages").insert({conversation_id:room.id,user_id:user.id,content}).select("id,user_id,content,created_at").single();
  sending=false;btn.disabled=false;
- if(error){toast("Envoi impossible : "+error.message);return}
+ if(error){const msg=String(error.message||"");toast(msg.includes("RCHAT_CONTENT_BLOCKED")?"Message bloqué par le mode de sécurité strict.":msg.includes("RCHAT_RATE_LIMITED")?"Tu envoies trop de messages. Attends quelques secondes.":"Envoi impossible : "+msg);return}
  if(currentRoom!==room){store("cc-draft-"+room.id,"");return}
  if(input.value===raw){input.value="";store("cc-draft-"+room.id,"");grow()}
  appendMessage(data);
