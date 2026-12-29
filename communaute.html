@@ -111,7 +111,7 @@ $("postForm").addEventListener("submit",async e=>{
   const payload={author_id:user.id,content:content||"Image partagée par un membre.",media_path:mediaPath,media_type:file?.type||null};
   const {error}=await db.from("rchat3_posts").insert(payload);
   if(error){if(mediaPath)await db.storage.from("rchat3-media").remove([mediaPath]);throw error;}
-  $("postContent").value="";$("postImage").value="";$("postFileName").textContent="Image facultative · 5 Mo maximum";$("postNotice").textContent="Publication partagée avec la communauté.";toast("Publication envoyée.");await loadFeed();
+  $("postContent").value="";$("postImage").value="";$("postFileName").textContent="Image facultative · 5 Mo maximum";$("postNotice").textContent="Publication partagée avec la communauté.";window.RchatAppMissions?.sync("first_community_post");toast("Publication envoyée.");await loadFeed();
  }catch(error){$("postNotice").className="notice error";$("postNotice").textContent="Publication impossible : "+(error?.message||"erreur inconnue");}
  finally{btn.disabled=false;btn.textContent="Publier ↗";}
 });
