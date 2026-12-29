@@ -578,6 +578,30 @@ body.signup-pending-mode #app,body.signup-pending-mode footer{pointer-events:non
 @media(max-width:620px){#signupPending .pending-tour-invite{align-items:flex-start;flex-wrap:wrap}#startRchatTour{width:100%}.rchat-tour-card{border-radius:21px}.rchat-tour-top{padding:14px 16px}.rchat-tour-body{grid-template-columns:1fr;gap:17px;padding:19px}.rchat-tour-art{min-height:155px;border-radius:17px}.rchat-tour-art img{height:135px;width:150px}.rchat-tour-art:before{width:125px;height:125px}.rchat-tour-art:after{width:175px;height:175px}.rchat-tour-copy h2{font-size:27px}.rchat-tour-copy>p{font-size:12px}.rchat-tour-highlights{margin-top:12px}.rchat-tour-bottom{padding:13px 16px 16px}.rchat-tour-dots{display:none}#rchatTourBack,#rchatTourNext{min-height:42px;padding:0 14px}}
 @media(prefers-reduced-motion:reduce){.rchat-tour-art img{animation:none}.rchat-tour-progress span,.rchat-tour-dots span{transition:none}}
 </style>
+<style id="rchat-chat-viewport-stability">
+/* Le chat reste entièrement utilisable au-dessus du dock de l’application. */
+#app{min-height:0}
+.sidebar,.mainchat,#messages{min-height:0}
+#messages{overscroll-behavior:contain;overflow-anchor:auto;scrollbar-gutter:stable}
+#composer{flex-shrink:0;padding-bottom:max(8px,env(safe-area-inset-bottom,0px))}
+#messageInput{min-width:0;overflow-y:auto;overflow-wrap:anywhere}
+.msg,.msghead,.content{min-width:0;max-width:100%}
+.file-attachment{max-width:100%;overflow-wrap:anywhere}
+@media(max-width:900px){
+ body:not(.is-installed-app) #app{height:calc(100dvh - 90px - env(safe-area-inset-bottom,0px));min-height:0}
+ body.is-installed-app #app{height:calc(100dvh - 160px - env(safe-area-inset-bottom,0px));min-height:0}
+}
+@media(max-width:520px){
+ body:not(.is-installed-app) #app{height:calc(100dvh - 90px - env(safe-area-inset-bottom,0px));}
+ body.is-installed-app #app{height:calc(100dvh - 160px - env(safe-area-inset-bottom,0px));}
+ #composer{gap:4px}
+ #composer .attach-trigger{flex:0 0 auto}
+ #composer button[type="submit"]{flex:0 0 auto}
+ #messageInput{font-size:16px;min-height:44px}
+ .msg{max-width:98%;padding:10px 11px}
+}
+@media(prefers-reduced-motion:reduce){#messages{scroll-behavior:auto}}
+</style>
 </head>
 <body class="chat" data-rchat-page="chat">
 <header class="site-header">
