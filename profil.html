@@ -478,13 +478,13 @@ async function uploadProfileImage(kind,file){
   const {error:uploadError}=await db.storage.from("rchat3-media").upload(path,file,{cacheControl:"3600",upsert:false,contentType:file.type});
   if(uploadError)throw uploadError;
   const col=kind==="avatar"?"avatar_path":"banner_path";
-  const payload=kind==="avatar"?{avatar_path:path,avatar_url:null}:{banner_path:path,banner_url:null};
+  const payload=kind==="avatar"?{avatar_path:path,avatar_url:null,updated_at:new Date().toISOString()}:{banner_path:path,banner_url:null,updated_at:new Date().toISOString()};
   const {error:updateError}=await db.from("rchat3_profiles").update(payload).eq("id",user.id);
   if(updateError){await db.storage.from("rchat3-media").remove([path]);throw updateError;}
   if(oldPath)await db.storage.from("rchat3-media").remove([oldPath]);
   if(kind==="avatar"){avatarPath=path;avatarPreviewUrl=await signedMedia(path);$("avatarUrl").value="";}
   else{bannerPath=path;bannerPreviewUrl=await signedMedia(path);$("bannerUrl").value="";}
-  profile={...profile,...payload};refreshPreview();toast(kind==="avatar"?"Photo de profil mise à jour.":"Couverture mise à jour.");
+  profile={...profile,...payload};refreshPreview();if(kind==="avatar")window.RchatAppMissions?.sync("profile_completed");toast(kind==="avatar"?"Photo de profil mise à jour.":"Couverture mise à jour.");
  }catch(error){toast("Téléversement impossible : "+(error?.message||"erreur inconnue"));}
  finally{input.disabled=false;input.value="";}
 }
@@ -574,7 +574,7 @@ $("saveProfile").onclick=async()=>{
  if($("avatarUrl").value.trim()&&!avatar){toast("L'URL de l'avatar doit être une adresse HTTP ou HTTPS valide.");return}
  if($("bannerUrl").value.trim()&&!banner){toast("L'URL de couverture doit être une adresse HTTP ou HTTPS valide.");return}
  const oldAvatarPath=avatarPath,oldBannerPath=bannerPath;
- const payload={username,bio:$("bio").value.trim(),status_text:$("statusText").value.trim(),avatar_url:avatar||null,banner_url:banner||null,avatar_path:avatar?null:avatarPath,banner_path:banner?null:bannerPath,activity_public:$("activityPublic").checked,badges_public:$("badgesPublic").checked,profile_theme:$("profileTheme").value,name_color:currentColor};
+ const payload={username,bio:$("bio").value.trim(),status_text:$("statusText").value.trim(),avatar_url:avatar||null,banner_url:banner||null,avatar_path:avatar?null:avatarPath,banner_path:banner?null:bannerPath,activity_public:$("activityPublic").checked,badges_public:$("badgesPublic").checked,profile_theme:$("profileTheme").value,name_color:currentColor,updated_at:new Date().toISOString()};
  $("saveProfile").disabled=true;
  const {error}=await db.from("rchat3_profiles").update(payload).eq("id",user.id);
  $("saveProfile").disabled=false;
@@ -583,7 +583,7 @@ $("saveProfile").onclick=async()=>{
  if(banner&&oldBannerPath)await db.storage.from("rchat3-media").remove([oldBannerPath]);
  avatarPath=payload.avatar_path;bannerPath=payload.banner_path;
  avatarPreviewUrl=avatar||await signedMedia(avatarPath);bannerPreviewUrl=banner||await signedMedia(bannerPath);
- profile={...profile,...payload};refreshPreview();await loadProfileCommunity(user.id,profile);
+ profile={...profile,...payload};refreshPreview();window.RchatAppMissions?.sync("profile_completed");await loadProfileCommunity(user.id,profile);
  $("profileNotice").className="notice";$("profileNotice").textContent="Profil enregistré. Tes informations sont maintenant associées à ton compte Rchat.";toast("Profil mis à jour.");
 };
 $("resetProfile").onclick=async()=>{if(publicView)return;await fillForm(profile);toast("Modifications annulées.")};
