@@ -603,6 +603,26 @@ body.signup-pending-mode #app,body.signup-pending-mode footer{pointer-events:non
 @media(prefers-reduced-motion:reduce){#messages{scroll-behavior:auto}}
 
 .google-separator{display:flex;align-items:center;gap:12px;margin:17px 0 10px;color:#aab8d6;font-size:12px;font-weight:600}.google-separator:before,.google-separator:after{content:"";height:1px;flex:1;background:rgba(220,235,255,.18)}.google-auth-button{width:100%;min-height:48px;display:flex;align-items:center;justify-content:center;gap:11px;border:1px solid rgba(220,235,255,.24);border-radius:14px;background:rgba(255,255,255,.94)!important;color:#18233b!important;font:700 14px var(--body);box-shadow:0 5px 18px rgba(0,0,0,.12)!important}.google-auth-button:hover{background:#fff!important;transform:translateY(-1px)}.google-g{display:grid;place-items:center;width:22px;height:22px;border-radius:50%;background:#fff;color:#4285f4;font:800 17px Arial,sans-serif}#googleSignup{margin-top:10px}
+
+/* Rchat · cartes membres 3D */
+#members{gap:9px;padding:5px 5px 10px 3px;perspective:900px}
+#members .member{position:relative;isolation:isolate;display:flex;align-items:center;gap:10px;width:100%;min-height:54px;padding:8px 11px;overflow:hidden;border:1px solid rgba(147,180,255,.16);border-radius:16px;background:linear-gradient(135deg,rgba(36,58,108,.72),rgba(12,24,52,.9) 62%,rgba(19,31,66,.86));color:#dce8ff;text-align:left;box-shadow:0 7px 16px rgba(0,0,0,.2),inset 0 1px rgba(255,255,255,.09),inset 0 -1px rgba(4,10,28,.55);transform:translateZ(0);transition:transform .24s cubic-bezier(.2,.8,.2,1),border-color .24s,box-shadow .24s,background .24s}
+#members .member:before{content:"";position:absolute;inset:-1px;z-index:-1;opacity:0;background:radial-gradient(240px circle at var(--mx,50%) var(--my,50%),rgba(91,167,255,.25),transparent 65%);transition:opacity .25s}
+#members .member:after{content:"";position:absolute;left:12px;right:12px;top:0;height:1px;background:linear-gradient(90deg,transparent,rgba(206,232,255,.65),transparent);opacity:.65}
+#members .member:hover{transform:translateY(-3px) rotateX(2deg) scale(1.015);border-color:rgba(116,190,255,.5);background:linear-gradient(135deg,rgba(48,76,145,.88),rgba(14,29,64,.96));box-shadow:0 14px 26px rgba(0,0,0,.32),0 0 22px rgba(57,128,255,.16),inset 0 1px rgba(255,255,255,.15);color:#fff}
+#members .member:hover:before{opacity:1}
+#members .member:active{transform:translateY(0) scale(.985)}
+#members .member-avatar{position:relative;z-index:1;display:grid;place-items:center;flex:none;width:34px;height:34px;overflow:hidden;border:1px solid rgba(180,213,255,.48);border-radius:12px;background:linear-gradient(145deg,#7197ff,#6be4ed 55%,#a77cff);color:#07162e;font:800 13px var(--display);box-shadow:0 4px 12px rgba(0,0,0,.28),inset 0 1px rgba(255,255,255,.4)}
+#members .member-avatar img{width:100%;height:100%;object-fit:cover}
+#members .member .dot{position:relative;z-index:2;flex:none;width:8px;height:8px;margin-left:-3px;border:1px solid rgba(6,15,34,.9);border-radius:50%;background:#687b9c;box-shadow:0 0 0 2px rgba(120,145,190,.1)}
+#members .member.me .dot{background:#5ef0c5;box-shadow:0 0 0 3px rgba(94,240,197,.12),0 0 12px #5ef0c5}
+#members .member-name{position:relative;z-index:1;min-width:0;overflow:hidden;color:inherit;font-weight:700;text-overflow:ellipsis;white-space:nowrap;text-decoration:none}
+#members .member-name:hover{text-decoration:none}
+#members .member-premium{border-color:rgba(188,135,255,.32);background:linear-gradient(135deg,rgba(67,43,112,.78),rgba(19,24,59,.94) 70%)}
+#members .member-premium:hover{border-color:rgba(208,165,255,.7);box-shadow:0 14px 26px rgba(0,0,0,.32),0 0 24px rgba(173,112,255,.2)}
+#members .plus-badge{display:inline-grid;place-items:center;margin-left:6px;padding:1px 5px;border:1px solid rgba(211,174,255,.4);border-radius:7px;background:linear-gradient(135deg,#a878ff,#6c52d9);color:white;font-size:9px;line-height:1.5;vertical-align:middle}
+@media(hover:none){#members .member:hover{transform:none}#members .member:active{transform:scale(.98)}}
+@media(prefers-reduced-motion:reduce){#members .member,#members .member:before{transition:none!important}}
 </style>
 </head>
 <body class="chat" data-rchat-page="chat">
@@ -1082,7 +1102,7 @@ async function loadMembers(){
  }
  const ids=(data||[]).map(p=>p.id);plusIdentity={};plusUsers=new Set();
  if(ids.length){const [identities,premium]=await Promise.all([db.from("rchat3_plus_identity").select("user_id,name_color,avatar_frame,profile_effect,bubble_theme,signature").in("user_id",ids),db.from("rchat3_premium").select("user_id,status,expires_at").in("user_id",ids).eq("status","active").gt("expires_at",new Date().toISOString())]);(identities.data||[]).forEach(x=>plusIdentity[x.user_id]=x);(premium.data||[]).forEach(x=>plusUsers.add(x.user_id));}
- $("members").replaceChildren();(data||[]).forEach(p=>{const d=safeText("button","","member"+(p.id===user.id?" me status":""));d.type="button";d.title="Voir le profil de "+(p.username||"ce membre");d.onclick=()=>openPublicProfile(p.id);d.append(safeText("span","","dot"));const n=safeText("span",p.username||"Membre","member-name");if(plusUsers.has(p.id)){n.className+=" plus-name";n.style.setProperty("--name-color",plusIdentity[p.id]?.name_color||p.name_color||"#d9baff");const b=safeText("span","✦+","plus-badge");n.append(b)}d.append(n);$("members").append(d)});
+ $("members").replaceChildren();(data||[]).forEach(p=>{const d=safeText("button","","member"+(p.id===user.id?" me status":"")+(plusUsers.has(p.id)?" member-premium":""));d.type="button";d.title="Voir le profil de "+(p.username||"ce membre");d.setAttribute("aria-label","Voir le profil de "+(p.username||"ce membre"));d.onclick=()=>openPublicProfile(p.id);const avatar=safeText("span","","member-avatar");const avatarUrl=publicUrl(p.avatar_url);if(avatarUrl){const img=document.createElement("img");img.src=avatarUrl;img.alt="";img.loading="lazy";img.onerror=()=>{avatar.replaceChildren();avatar.textContent=(p.username||"M").slice(0,1).toUpperCase()};avatar.append(img)}else avatar.textContent=(p.username||"M").slice(0,1).toUpperCase();d.append(avatar,safeText("span","","dot"));const n=safeText("span",p.username||"Membre","member-name");if(plusUsers.has(p.id)){n.className+=" plus-name";n.style.setProperty("--name-color",plusIdentity[p.id]?.name_color||p.name_color||"#d9baff");const b=safeText("span","✦+","plus-badge");n.append(b)}d.append(n);$("members").append(d)});
  const attachLabel=document.querySelector(".attach-trigger");if(attachLabel)attachLabel.style.display=plusUsers.has(user.id)?"inline-flex":"none";
 }
 function safeText(tag,text,cls){const e=document.createElement(tag);e.textContent=text;if(cls)e.className=cls;return e}
