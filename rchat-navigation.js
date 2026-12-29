@@ -70,4 +70,11 @@
   document.addEventListener("pointerdown",event=>{if(!panel.contains(event.target)&&!toggle.contains(event.target))close();});
   document.addEventListener("keydown",event=>{if(event.key==="Escape"&&panel.classList.contains("open")){close();toggle.focus();}});
   window.addEventListener("resize",close,{passive:true});
+  if (!document.querySelector('script[data-rchat-notifications]')) {
+    const notificationScript = document.createElement("script");
+    notificationScript.src = new URL("rchat-notifications.js?v=1", document.currentScript?.src || location.href).href;
+    notificationScript.defer = true;
+    notificationScript.dataset.rchatNotifications = "true";
+    document.head.appendChild(notificationScript);
+  }
 })();
