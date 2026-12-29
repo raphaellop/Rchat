@@ -515,7 +515,7 @@ function activatePublicProfile(p){
  $("profileNotice").className="notice";
  $("profileNotice").textContent="Tu consultes ce profil en lecture seule. Seul son propriétaire peut le modifier.";
  ["username","statusText","bio","avatarUrl","bannerUrl"].forEach(id=>$(id).readOnly=true);
- $("avatarFile").disabled=true;$("bannerFile").disabled=true;$("activityPublic").disabled=true;$("badgesPublic").disabled=true;
+ $("avatarFile").disabled=true;$("bannerFile").disabled=true;document.querySelector(".avatar-generator").hidden=true;$("activityPublic").disabled=true;$("badgesPublic").disabled=true;
  $("profilePrivacyControls").hidden=true;
  $("avatarUrl").closest(".field").querySelector(".upload-row").hidden=true;$("bannerUrl").closest(".field").querySelector(".upload-row").hidden=true;
  $("profileTheme").disabled=true;
