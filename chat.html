@@ -823,9 +823,8 @@ $("rchatTourBack").addEventListener("click",()=>{if(rchatTourIndex>0){rchatTourI
 $("rchatTourNext").addEventListener("click",()=>{
  if(rchatTourIndex<rchatTourSteps.length-1){rchatTourIndex++;renderRchatTour();$("rchatTourNext").focus();return;}
  $("rchatWelcomeTour").hidden=true;
- document.body.classList.remove("rchat-tour-active");
- $("signupPending").inert=false;
- $("startRchatTour").textContent="Revoir la visite ↻";$("startRchatTour").focus();
+ // La visite est terminée : rétablir l'interface et revenir à la connexion.
+ $("backToLogin").onclick();
 });
 document.addEventListener("keydown",event=>{
  if($("rchatWelcomeTour").hidden)return;
