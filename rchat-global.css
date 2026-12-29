@@ -536,3 +536,81 @@ dialog,.modal,.modalbox,.popup,.popover{max-width:min(100vw - 24px, 760px)}
     transition:none!important;
   }
 }
+
+
+/* RCHAT 4.0.5 — pages secondaires traitées comme des espaces de premier plan */
+body.rchat-page-charte .wrap,body.rchat-page-conditions .layout,body.rchat-page-events .wrap,
+body.rchat-page-updates main,body.rchat-page-widget main,body.rchat-page-labyrinth .wrap,
+body.rchat-page-admin .app{isolation:isolate}
+body.rchat-page-charte .hero,body.rchat-page-conditions .hero,body.rchat-page-events .hero,
+body.rchat-page-updates main>h1,body.rchat-page-widget .hero,body.rchat-page-labyrinth .hero{
+  position:relative;overflow:hidden;
+  border:1px solid rgba(148,177,255,.2);
+  background:linear-gradient(135deg,rgba(23,39,78,.88),rgba(17,20,48,.78) 58%,rgba(53,34,91,.56));
+  box-shadow:0 24px 70px rgba(0,0,0,.24),inset 0 1px rgba(255,255,255,.07);
+  backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px)
+}
+body.rchat-page-charte .hero:after,body.rchat-page-conditions .hero:after,
+body.rchat-page-events .hero:after,body.rchat-page-widget .hero:after{
+  content:"";position:absolute;width:260px;height:260px;right:-115px;top:-150px;border-radius:50%;
+  background:radial-gradient(circle,rgba(112,151,255,.24),transparent 68%);pointer-events:none
+}
+body.rchat-page-charte .doc,body.rchat-page-conditions .article,
+body.rchat-page-conditions .toc,body.rchat-page-updates .release,
+body.rchat-page-widget .card,body.rchat-page-widget .install,
+body.rchat-page-events .panel,body.rchat-page-labyrinth .panel{
+  border:1px solid rgba(148,177,255,.17);
+  background:linear-gradient(145deg,rgba(24,32,63,.86),rgba(13,18,39,.84));
+  box-shadow:0 18px 48px rgba(0,0,0,.2),inset 0 1px rgba(255,255,255,.045);
+  border-radius:22px
+}
+body.rchat-page-charte .doc,body.rchat-page-conditions .article{padding:clamp(20px,3vw,38px)}
+body.rchat-page-charte .doc h2,body.rchat-page-conditions .article h2,
+body.rchat-page-updates .release h2{letter-spacing:-.025em}
+body.rchat-page-charte .doc h2,body.rchat-page-conditions .article h2{
+  padding-top:1.15em;border-top:1px solid rgba(148,177,255,.12)
+}
+body.rchat-page-charte .doc h2:first-child,body.rchat-page-conditions .article h2:first-child{border-top:0;padding-top:0}
+body.rchat-page-charte .doc a,body.rchat-page-conditions .article a,
+body.rchat-page-updates a{color:#9bc8ff;text-decoration-color:rgba(155,200,255,.4);text-underline-offset:3px}
+body.rchat-page-conditions .toc{position:sticky;top:18px;align-self:start;padding:18px}
+body.rchat-page-conditions .toc a{display:block;padding:9px 10px;margin:3px 0;border-radius:10px;transition:background .18s ease,color .18s ease}
+body.rchat-page-conditions .toc a:hover{background:rgba(113,151,255,.12);color:#fff}
+body.rchat-page-events .section{margin-top:24px}
+body.rchat-page-events .form-grid{gap:16px}
+body.rchat-page-events .field input,body.rchat-page-events .field textarea{min-height:46px;border-radius:13px}
+body.rchat-page-events .events{gap:16px}
+body.rchat-page-events .event{border-radius:18px;overflow:hidden}
+body.rchat-page-updates main{max-width:980px;margin:0 auto;padding:clamp(22px,5vw,64px) clamp(16px,3vw,30px)}
+body.rchat-page-updates main>h1{padding:clamp(22px,4vw,42px);border-radius:24px}
+body.rchat-page-updates .intro{max-width:760px;line-height:1.75;color:#c5d2ed}
+body.rchat-page-updates .release{padding:clamp(20px,3vw,30px);margin:18px 0;transition:transform .2s,border-color .2s}
+body.rchat-page-updates .release:hover{transform:translateY(-2px);border-color:rgba(139,174,255,.34)}
+body.rchat-page-updates .release-head{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap}
+body.rchat-page-updates .tag{display:inline-flex;padding:7px 11px;border:1px solid rgba(122,169,255,.25);border-radius:999px;background:rgba(88,126,235,.12);color:#b9d4ff}
+body.rchat-page-widget main{max-width:920px;padding:clamp(16px,4vw,42px)}
+body.rchat-page-widget .actions{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+body.rchat-page-widget .action{min-height:82px;display:flex;align-items:center;gap:12px;padding:16px;border:1px solid rgba(148,177,255,.2);border-radius:17px;background:rgba(91,117,190,.1);transition:transform .2s,border-color .2s,background .2s}
+body.rchat-page-widget .action:hover{transform:translateY(-3px);background:rgba(91,117,190,.18);border-color:rgba(151,187,255,.42)}
+body.rchat-page-widget .ico{width:42px;height:42px;display:grid;place-items:center;flex:0 0 42px;border-radius:13px;background:linear-gradient(145deg,rgba(105,157,255,.25),rgba(155,105,255,.2));font-size:21px}
+body.rchat-page-widget .section-title{margin:28px 0 12px}
+body.rchat-page-labyrinth .hero{gap:18px}
+body.rchat-page-labyrinth .intro,body.rchat-page-labyrinth .control{padding:clamp(18px,2.5vw,28px)}
+body.rchat-page-labyrinth .mode{border:1px solid rgba(148,177,255,.18);border-radius:15px;transition:transform .18s,border-color .18s,background .18s}
+body.rchat-page-labyrinth .mode.active{border-color:rgba(133,176,255,.62);background:linear-gradient(135deg,rgba(77,119,224,.23),rgba(132,82,210,.17));box-shadow:0 0 0 1px rgba(133,176,255,.12)}
+body.rchat-page-labyrinth .scene-panel{overflow:hidden}
+body.rchat-page-admin .topbar{border:1px solid rgba(148,177,255,.16);background:rgba(12,17,37,.82);backdrop-filter:blur(18px)}
+body.rchat-page-admin .sidebar{border:1px solid rgba(148,177,255,.16);border-radius:20px;background:linear-gradient(180deg,rgba(22,31,62,.94),rgba(12,17,36,.94))}
+body.rchat-page-admin .sidebar .nav button{border:1px solid transparent;border-radius:12px;transition:background .18s,border-color .18s,transform .18s}
+body.rchat-page-admin .sidebar .nav button:hover{background:rgba(111,151,255,.12);border-color:rgba(148,177,255,.2)}
+body.rchat-page-admin .sidebar .nav button.active{background:linear-gradient(110deg,rgba(73,125,255,.24),rgba(135,91,224,.18));border-color:rgba(145,179,255,.28)}
+body.rchat-page-admin #dashboard .panel{border-radius:18px}
+@media(max-width:760px){
+ body.rchat-page-conditions .layout{display:block}
+ body.rchat-page-conditions .toc{position:relative;top:auto;margin-bottom:16px;max-height:260px;overflow:auto}
+ body.rchat-page-widget .actions{grid-template-columns:repeat(2,minmax(0,1fr))}
+ body.rchat-page-events .form-grid{grid-template-columns:minmax(0,1fr)}
+ body.rchat-page-admin .topbar{gap:12px;flex-wrap:wrap}
+}
+@media(max-width:420px){body.rchat-page-widget .actions{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:reduce){body.rchat-page-updates .release,body.rchat-page-widget .action{transition:none}}
