@@ -992,25 +992,23 @@ let welcomeExpiryTimer=null;
 async function loadChannels(){
  const {data,error}=await db.from("rchat3_channels").select("*").order("created_at");
  if(error){toast("Salons : "+error.message);return}
- channels=(data||[]).sort((a,b)=>Number(b.slug==="bienvenue")-Number(a.slug==="bienvenue"));
- if(welcomeExpiryTimer)clearTimeout(welcomeExpiryTimer);
+ if(welcomeExpiryTimer){clearTimeout(welcomeExpiryTimer);welcomeExpiryTimer=null;}
  const createdAt=Date.parse(profile?.created_at||"");
  const remaining=createdAt?60*60*1000-(Date.now()-createdAt):0;
- if(remaining>0&&channels.some(c=>c.slug==="bienvenue")){
+ const welcomeAvailable=Number.isFinite(remaining)&&remaining>0;
+ channels=(data||[]).filter(c=>c.slug!=="bienvenue"||welcomeAvailable)
+  .sort((a,b)=>Number(b.slug==="bienvenue")-Number(a.slug==="bienvenue"));
+ if(welcomeAvailable&&channels.some(c=>c.slug==="bienvenue")){
   welcomeExpiryTimer=setTimeout(async()=>{
    const wasWelcome=channel?.slug==="bienvenue";
    await loadChannels();
-   if(wasWelcome&&channels.length){
-    channel=null;
-    await selectChannel(channels.find(c=>c.slug!=="bienvenue")||channels[0]);
-    toast("Ton heure de bienvenue est terminée. Tu peux continuer dans les salons Rchat.");
-   }
+   if(wasWelcome)toast("Ton heure de bienvenue est terminée. Tu peux continuer dans les salons Rchat.");
   },remaining+500);
  }
  if(channel&&!channels.some(c=>c.id===channel.id))channel=null;
  const box=$("channels");box.replaceChildren();
  channels.forEach(c=>{const b=document.createElement("button");b.className="channel"+(channel?.id===c.id?" active":"");b.dataset.channelId=c.id;b.append(safeText("span","# "+c.name,"channel-label"));b.onclick=()=>selectChannel(c);box.append(b)});
- if(!channel&&channels.length)selectChannel(channels[0]);else loadUnreadIndicators();
+ if(!channel&&channels.length)await selectChannel(channels[0]);else await loadUnreadIndicators();
 }
 async function selectChannel(c){
  const selection=++channelSelectToken;
