@@ -11,8 +11,6 @@
   const SUPABASE_URL = "https://iqqllfcwdisomsyypeuu.supabase.co";
   const SUPABASE_KEY = "sb_publishable_XE9etqdqqg7BmLronBNgTw_1tkHblfk";
   let client = null;
-  let syncing = false;
-  let interval = null;
 
   function loadSupabase() {
     if (window.supabase?.createClient) return Promise.resolve();
@@ -78,9 +76,8 @@
     showFallback(title, body, points);
   }
 
-  async function sync() {
-    if (syncing || document.visibilityState === "hidden" || !installed()) return;
-    syncing = true;
+  async function sync(missionKey) {
+    if (!installed() || !missionKey) return;
     try {
       if (!client) {
         await loadSupabase();
@@ -89,7 +86,10 @@
       }
       const { data: sessionData, error: sessionError } = await client.auth.getSession();
       if (sessionError || !sessionData?.session) return;
-      const { data, error } = await client.rpc("rchat_app_mission_sync", { p_is_installed: true });
+      const { data, error } = await client.rpc("rchat_app_mission_sync", {
+        p_is_installed: true,
+        p_mission_key: missionKey
+      });
       if (error) {
         console.warn("[Rchat missions] Synchronisation impossible:", error.message);
         return;
@@ -98,20 +98,11 @@
       for (const mission of missions) await celebrate(mission);
     } catch (error) {
       console.warn("[Rchat missions] Erreur:", error);
-    } finally {
-      syncing = false;
     }
   }
 
-  function start() {
-    sync();
-    interval = window.setInterval(sync, 30000);
-    document.addEventListener("visibilitychange", () => {
-      if (document.visibilityState === "visible") sync();
-    });
-    window.addEventListener("pageshow", sync);
-  }
-
+  window.RchatAppMissions = Object.freeze({ sync });
+  const start = () => sync("app_first_launch");
   if (document.readyState === "loading") {
     document.addEventListener("DOMContentLoaded", start, { once: true });
   } else {
