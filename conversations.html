@@ -514,7 +514,7 @@ async function loadRooms(){
    db.from("rchat3_conversation_members").select("conversation_id").in("conversation_id",valid.map(r=>r.id))
   ]);
   if(token!==ccRoomsToken||user!==activeUser)return;
-  recent=mr.data||[];allMembers=cr.data||[];
+  recent=mr.data||[];allMembers=cr.data||[];await fetchNames([...new Set(recent.map(m=>m.user_id))]);if(token!==ccRoomsToken||user!==activeUser)return;
  }
  const latest=new Map(),counts=new Map();
  recent.forEach(m=>{if(!latest.has(m.conversation_id))latest.set(m.conversation_id,m)});
@@ -567,6 +567,8 @@ async function openRoom(room,role){
  if(token===ccRoomToken&&currentRoom===room)live=channel;else db.removeChannel(channel);
 }
 $("search").oninput=()=>{const q=$("search").value.trim().toLocaleLowerCase("fr-FR");document.querySelectorAll("#rooms .room").forEach(c=>c.hidden=!c.querySelector("h3").textContent.toLocaleLowerCase("fr-FR").includes(q))};
+$("back").onclick=async()=>{ccRoomToken++;ccMessageToken++;groupPollLoadToken++;if(live){const old=live;live=null;await db.removeChannel(old)}currentRoom=null;setView("home");await loadRooms()};
+
 </script>
   <script src="rchat-community.js?v=4.1.0"></script>
 <script src="rchat-navigation.js?v=3" defer></script>
