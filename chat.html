@@ -549,7 +549,8 @@ body.signup-pending-mode #backToLogin{display:none!important}
 #signupPending .pending-tour-invite{display:flex;align-items:center;gap:12px;margin:17px 0 2px;padding:13px;border:1px solid #7e9bff55;border-radius:15px;background:linear-gradient(115deg,#3978f52b,#9b6cff20);box-shadow:inset 0 1px #ffffff12}
 .pending-tour-spark{display:grid;place-items:center;flex:0 0 38px;width:38px;height:38px;border-radius:12px;background:linear-gradient(145deg,#58d8ef,#8270ff);color:#07132e;font-size:19px;font-weight:950;box-shadow:0 7px 22px #5478ff55}
 .pending-tour-copy{flex:1;min-width:0}.pending-tour-copy strong{display:block;color:#f5f8ff;font-size:12px;line-height:1.35}.pending-tour-copy span{display:block;margin-top:3px;color:#b5c8e8;font-size:10px;line-height:1.45}
-#startRchatTour{flex:0 0 auto;min-height:39px;padding:0 13px;border:0;border-radius:11px;background:linear-gradient(110deg,#56d7ec,#8d7aff);color:#07152d;font-size:11px;font-weight:950;box-shadow:0 7px 20px #5d82ff38}
+#startRchatTour{flex:0 0 auto;position:relative;z-index:20;min-height:39px;padding:0 13px;border:0;border-radius:11px;background:linear-gradient(110deg,#56d7ec,#8d7aff);color:#07152d;font-size:11px;font-weight:950;box-shadow:0 7px 20px #5d82ff38;pointer-events:auto!important;cursor:pointer}
+body.signup-pending-mode #auth,body.signup-pending-mode #auth .auth-form-panel,body.signup-pending-mode #auth .auth-form-panel #signupPending,body.signup-pending-mode #auth .auth-form-panel #signupPending .pending-tour-invite{pointer-events:auto!important}
 #rchatWelcomeTour[hidden]{display:none!important}
 #rchatWelcomeTour{position:fixed;z-index:2147483000;inset:0;display:grid;place-items:center;padding:clamp(12px,3vw,30px);overflow-y:auto;background:radial-gradient(ellipse at 12% 12%,#2863a65c,transparent 42%),radial-gradient(ellipse at 90% 85%,#693d9a55,transparent 42%),rgba(2,6,18,.94);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);color:#f5f8ff}
 .rchat-tour-card{position:relative;width:min(760px,100%);overflow:hidden;border:1px solid #a9c5ff38;border-radius:27px;background:linear-gradient(145deg,#101d3a,#0a1229 72%);box-shadow:0 32px 110px #000b,inset 0 1px #ffffff16}
@@ -805,7 +806,9 @@ function renderRchatTour(){
  $("rchatTourDots").replaceChildren(...rchatTourSteps.map((_,i)=>{const dot=document.createElement("span");if(i===rchatTourIndex)dot.className="active";return dot}));
 }
 function openRchatTour(){rchatTourIndex=0;renderRchatTour();$("rchatWelcomeTour").hidden=false;$("rchatTourNext").focus()}
-$("startRchatTour").addEventListener("click",openRchatTour);
+window.RchatOpenWelcomeTour=openRchatTour;
+$("startRchatTour").onclick=openRchatTour;
+document.addEventListener("click",event=>{const trigger=event.target.closest("#startRchatTour");if(trigger){event.preventDefault();openRchatTour()}},true);
 $("rchatTourBack").addEventListener("click",()=>{if(rchatTourIndex>0){rchatTourIndex--;renderRchatTour();$("rchatTourNext").focus()}});
 $("rchatTourNext").addEventListener("click",()=>{
  if(rchatTourIndex<rchatTourSteps.length-1){rchatTourIndex++;renderRchatTour();$("rchatTourNext").focus();return;}
