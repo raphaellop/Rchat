@@ -215,7 +215,7 @@ const menu=document.getElementById('menu'),nav=document.getElementById('navlinks
 menu.addEventListener('click',()=>{const open=nav.classList.toggle('open');menu.setAttribute('aria-expanded',String(open));menu.textContent=open?'✕ Fermer':'☰ Menu'});
 nav.addEventListener('click',e=>{if(e.target.closest('a')){nav.classList.remove('open');menu.setAttribute('aria-expanded','false');menu.textContent='☰ Menu'}});
 const search=document.getElementById('search'),cards=[...document.querySelectorAll('.app')],empty=document.getElementById('empty');
-search.addEventListener('input',()=>{const q=search.value.trim().toLocaleLowerCase('fr');let count=0;cards.forEach(card=>{const show=!q||card.dataset.name.toLocaleLowerCase('fr').includes(q);card.hidden=!show;if(show)count++});empty.hidden=count!==0});
+function filterApps(){const q=search.value.trim().toLocaleLowerCase('fr');let count=0;cards.forEach(card=>{const show=!q||card.dataset.name.toLocaleLowerCase('fr').includes(q);card.hidden=!show;if(show)count++});empty.hidden=!q||count!==0;}search.addEventListener('input',filterApps);filterApps();
 document.getElementById('year').textContent=new Date().getFullYear();
 const PUSH_VAPID_PUBLIC_KEY='BIjMyknfQiIOqM1Hv-6fTwwRU29R9W856Vd7_FCBTFytBjelH1XDeNlwjc6r5dOGNFWcknHvedr9k3Q3Xslu5L0';
 const pushEnable=document.getElementById('pushEnable'),pushDisable=document.getElementById('pushDisable'),pushStatus=document.getElementById('pushStatus');
