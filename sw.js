@@ -27,7 +27,19 @@ const APP_SHELL = [
   "./rchat-hub-enhancements.js",
   "./rchat-icon.svg",
   "./rchat-icon-192.png",
-  "./rchat-icon-512.png"
+  "./rchat-icon-512.png",
+  "./assets/app-icons-3d/chat.webp",
+  "./assets/app-icons-3d/code-chat.webp",
+  "./assets/app-icons-3d/communaute.webp",
+  "./assets/app-icons-3d/defis.webp",
+  "./assets/app-icons-3d/echecs.webp",
+  "./assets/app-icons-3d/evenements.webp",
+  "./assets/app-icons-3d/jeu-billes.webp",
+  "./assets/app-icons-3d/jeu-labyrinthe.webp",
+  "./assets/app-icons-3d/parametres.webp",
+  "./assets/app-icons-3d/profil.webp",
+  "./assets/app-icons-3d/rchat-ia.webp",
+  "./assets/app-icons-3d/rchat-plus.webp"
 
 ];
 
