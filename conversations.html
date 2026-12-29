@@ -264,6 +264,16 @@ const COLORS=["#8fd6ff","#c3a9ff","#8ff0c0","#ffd08a","#ff9fc0"];
 function store(k,v){try{if(v===undefined)return localStorage.getItem(k);v?localStorage.setItem(k,v):localStorage.removeItem(k)}catch(e){return null}}
 function frError(m){if(/invalid login/i.test(m))return"E-mail ou mot de passe incorrect.";if(/already registered/i.test(m))return"Un compte existe déjà avec cet e-mail.";if(/not confirmed/i.test(m))return"Confirme d'abord ton e-mail.";if(/password should/i.test(m))return"Mot de passe trop court (6 caractères minimum).";return m}
 async function fetchNames(ids){const miss=ids.filter(i=>!names.has(i));if(!miss.length)return;const {data}=await db.from("rchat3_profiles").select("id,username").in("id",miss);(data||[]).forEach(p=>names.set(p.id,p.username))}
+function rchatStrictBlockReason(value){
+ const normalized=String(value||"").normalize("NFD").replace(/[\\u0300-\\u036f]/g,"").toLowerCase();
+ const compact=normalized.replace(/[^a-z0-9]/g,"");
+ const words=new Set(normalized.match(/[a-z0-9]+/g)||[]);
+ const blocked=["connard","connasse","encule","enculee","fdp","filsdepute","salope","salopard","batard","batarde","nique","ntm","tg","pd","tapette","pute","putain","abruti","debile","idiot","clochard","raciste","negro","negre","nazi","facho","pedophile","pedo","pornographie","pornographique","porno","viol","viole","violeur"];
+ const phrases=["va te faire foutre","je vais te tuer","je vais te frapper","je vais te retrouver","ferme ta gueule","nique ta mere","nique ta race","suicide toi"];
+ if(blocked.some(w=>words.has(w)||w.length>=5&&compact.includes(w))||phrases.some(p=>compact.includes(p.replace(/[^a-z0-9]/g,"")))) return "Message bloqué par le mode de sécurité strict : insultes, menaces et harcèlement ne sont pas autorisés.";
+ return null;
+}
+
 function nearBottom(){const x=$("messages");return x.scrollHeight-x.scrollTop-x.clientHeight<120}
 function toBottom(){const x=$("messages");x.scrollTop=x.scrollHeight;$("jump").style.display="none"}
 function dayLabel(d){const t=new Date(),y=new Date();y.setDate(y.getDate()-1);if(d.toDateString()===t.toDateString())return"Aujourd'hui";if(d.toDateString()===y.toDateString())return"Hier";return d.toLocaleDateString("fr-FR",{weekday:"long",day:"numeric",month:"long",year:"numeric"})}
@@ -358,7 +368,8 @@ $("messageInput").onkeydown=e=>{if(e.key==="Enter"&&!e.shiftKey&&!e.isComposing)
 $("sendForm").onsubmit=async e=>{
  e.preventDefault();const input=$("messageInput"),raw=input.value,content=raw.trim(),room=currentRoom;if(!content||!room||sending)return;
  sending=true;const btn=e.target.querySelector("button");btn.disabled=true;input.focus();
- const {data,error}=await db.from("rchat3_conversation_messages").insert({conversation_id:room.id,user_id:user.id,content}).select("id,user_id,content,created_at").single();
+ const blocked=rchatStrictBlockReason(content);if(blocked){sending=false;btn.disabled=false;toast(blocked);return}
+  const {data,error}=await db.from("rchat3_conversation_messages").insert({conversation_id:room.id,user_id:user.id,content}).select("id,user_id,content,created_at").single();
  sending=false;btn.disabled=false;
  if(error){toast("Envoi impossible : "+error.message);return}
  if(currentRoom!==room){store("cc-draft-"+room.id,"");return}
