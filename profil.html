@@ -115,6 +115,8 @@ body.is-rchat-app footer{margin-bottom:18px}
 .rchat-qr-frame span{position:absolute;inset:auto 10px 10px;text-align:center;color:#33415c;font-size:10px;font-weight:700}
 .rchat-share-actions{display:grid;gap:9px;justify-items:start}
 .rchat-share-actions .btn{width:100%;max-width:260px}
+.rchat-card-download{border-color:#9c8cff66!important;background:linear-gradient(115deg,#5b68d8,#874fba)!important;color:#fff!important}
+.rchat-card-hint{max-width:300px;color:#91a7ca;font-size:10px;line-height:1.5}
 .rchat-lottie-mark{width:42px;height:42px;flex:none}
 .rchat-scan-modal{position:fixed;z-index:10020;inset:0;display:none;place-items:center;padding:18px;background:#020817d9;backdrop-filter:blur(12px)}
 .rchat-scan-modal.open{display:grid}
@@ -159,6 +161,8 @@ body.is-rchat-app footer{margin-bottom:18px}
        <p class="sub">Scanne ce code avec l’appareil photo ou partage directement le lien du profil.</p>
        <button class="btn" type="button" id="shareProfileBtn">Partager le profil</button>
        <button class="btn secondary" type="button" id="copyProfileLinkBtn">Copier le lien</button>
+       <button class="btn rchat-card-download" type="button" id="downloadProfileCardBtn">✦ Télécharger ma carte de profil</button>
+       <span class="rchat-card-hint">Une image élégante à partager sur tes réseaux ou à envoyer à tes amis.</span>
        <button class="btn secondary" type="button" id="scanProfileQrBtn">⌗ Scanner un QR code</button>
        <span class="hint" id="qrStatus" role="status" aria-live="polite">Le QR code contient uniquement le lien public du profil.</span>
       </div>
@@ -285,6 +289,51 @@ function makeProfileQr(){
  img.src="https://api.qrserver.com/v1/create-qr-code/?size=360x360&format=png&margin=12&data="+encodeURIComponent(url);
  img.onload=()=>{placeholder.hidden=true;$("qrStatus").textContent="QR code prêt · lien du profil Rchat";};
  img.onerror=()=>{placeholder.hidden=false;placeholder.textContent="QR code indisponible. Utilise le partage ou la copie du lien.";$("qrStatus").textContent="Le service de QR code ne répond pas pour le moment."};
+}
+async function downloadProfileCard(){
+ const button=$("downloadProfileCardBtn");
+ if(!button)return;
+ button.disabled=true;button.textContent="Création de la carte…";
+ try{
+  const canvas=document.createElement("canvas");canvas.width=1200;canvas.height=675;
+  const ctx=canvas.getContext("2d");if(!ctx)throw new Error("Canvas indisponible");
+  const theme=themes[$("profileTheme")?.value]||themes.ocean;
+  const bg=ctx.createLinearGradient(0,0,1200,675);bg.addColorStop(0,theme[0]);bg.addColorStop(.55,"#151d48");bg.addColorStop(1,theme[1]);
+  ctx.fillStyle=bg;ctx.fillRect(0,0,1200,675);
+  const glow=ctx.createRadialGradient(1030,90,20,1030,90,470);glow.addColorStop(0,"rgba(116,225,255,.24)");glow.addColorStop(1,"rgba(116,225,255,0)");ctx.fillStyle=glow;ctx.fillRect(0,0,1200,675);
+  const rounded=(x,y,w,h,r,color)=>{ctx.beginPath();ctx.roundRect(x,y,w,h,r);ctx.fillStyle=color;ctx.fill()};
+  rounded(42,42,1116,591,34,"rgba(5,12,30,.34)");
+  ctx.strokeStyle="rgba(210,230,255,.24)";ctx.lineWidth=2;ctx.stroke();
+  ctx.fillStyle="#8cecff";ctx.font="800 22px Manrope,Arial,sans-serif";ctx.letterSpacing="5px";ctx.fillText("RCHAT  ·  PROFIL",88,112);
+  ctx.fillStyle="#fff";ctx.font="800 64px Manrope,Arial,sans-serif";
+  const name=($("username")?.value||profile.username||"Membre Rchat").trim().slice(0,24);
+  ctx.fillText(name,88,225,980);
+  const status=($("statusText")?.value||"").trim();
+  ctx.fillStyle="#b9c9e8";ctx.font="500 27px 'DM Sans',Arial,sans-serif";ctx.fillText(status||"Membre de la communauté Rchat",90,278,980);
+  const avatarUrl=safeUrl($("avatarUrl")?.value)||avatarPreviewUrl;
+  const initials=(name.trim()[0]||"R").toUpperCase();
+  ctx.save();ctx.beginPath();ctx.arc(990,365,104,0,Math.PI*2);ctx.clip();
+  const avatarGradient=ctx.createLinearGradient(870,260,1100,470);avatarGradient.addColorStop(0,"#78aaff");avatarGradient.addColorStop(1,"#55d9ed");ctx.fillStyle=avatarGradient;ctx.fillRect(870,245,240,240);
+  if(avatarUrl){
+   try{const img=new Image();img.crossOrigin="anonymous";await new Promise((resolve,reject)=>{img.onload=resolve;img.onerror=reject;img.src=avatarUrl});ctx.drawImage(img,886,261,208,208);}
+   catch{ctx.fillStyle="#fff";ctx.font="800 100px Manrope,Arial,sans-serif";ctx.textAlign="center";ctx.textBaseline="middle";ctx.fillText(initials,990,365);ctx.textAlign="start";ctx.textBaseline="alphabetic";}
+  }else{ctx.fillStyle="#fff";ctx.font="800 100px Manrope,Arial,sans-serif";ctx.textAlign="center";ctx.textBaseline="middle";ctx.fillText(initials,990,365);ctx.textAlign="start";ctx.textBaseline="alphabetic";}
+  ctx.restore();
+  const bio=($("bio")?.value||"").trim();
+  ctx.fillStyle="#eef4ff";ctx.font="500 25px 'DM Sans',Arial,sans-serif";
+  const words=(bio||"Retrouve-moi sur Rchat !").split(/\s+/);let line="",y=390;
+  for(const word of words){const test=line?line+" "+word:word;if(ctx.measureText(test).width>760&&line){ctx.fillText(line,90,y);line=word;y+=39;if(y>500)break}else line=test;}
+  if(line&&y<=500)ctx.fillText(line,90,y);
+  const badgeText=$("badgesPublic")?.checked===false?"":Array.from($("profileBadges")?.querySelectorAll(".badge-token")||[]).slice(0,3).map(n=>n.textContent.trim()).join("  ·  ");
+  if(badgeText){ctx.fillStyle="#d8d0ff";ctx.font="700 18px 'DM Sans',Arial,sans-serif";ctx.fillText(badgeText.slice(0,72),90,535,760);}
+  if(isPlus){rounded(88,555,150,38,19,"rgba(255,211,137,.16)");ctx.strokeStyle="rgba(255,211,137,.55)";ctx.stroke();ctx.fillStyle="#ffdfa0";ctx.font="800 16px Arial,sans-serif";ctx.fillText("✦ RCHAT+",108,581);}
+  ctx.fillStyle="rgba(225,237,255,.72)";ctx.font="500 15px Arial,sans-serif";ctx.fillText("Retrouve ce profil sur Rchat",88,602);
+  const blob=await new Promise(resolve=>canvas.toBlob(resolve,"image/png"));
+  if(!blob)throw new Error("Export de l’image impossible");
+  const url=URL.createObjectURL(blob),a=document.createElement("a");a.href=url;a.download="rchat-carte-"+name.toLowerCase().replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"")+".png";document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1500);
+  toast("Ta carte de profil est prête.");playQrLottie();
+ }catch(error){toast("Création de la carte impossible : "+(error?.message||"erreur inconnue"));}
+ finally{button.disabled=false;button.textContent="✦ Télécharger ma carte de profil";}
 }
 async function copyProfileLink(){
  const link=publicProfileUrl();
@@ -506,6 +555,7 @@ async function start(){
  await fillForm(p);await loadChessPoints(user.id);await loadProfileCommunity(user.id,p);await loadPlus();
 }
 $("shareProfileBtn").addEventListener("click",shareProfile);
+$("downloadProfileCardBtn").addEventListener("click",downloadProfileCard);
 $("copyProfileLinkBtn").addEventListener("click",copyProfileLink);
 $("scanProfileQrBtn").addEventListener("click",openQrScanner);
 $("closeQrScanner").addEventListener("click",stopQrScanner);
