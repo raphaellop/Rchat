@@ -13,6 +13,7 @@
       "body.is-installed-app>footer{display:none!important}",
       "body.is-installed-app #rchat-explorer-toggle{display:none!important}",
       "body.is-installed-app #rchat-explorer-panel{display:none!important}",
+      "body.is-installed-app .app-dock{position:fixed!important;inset:auto 12px calc(10px + env(safe-area-inset-bottom,0px)) 12px!important;top:auto!important;z-index:2147483000!important;transform:none!important;translate:none!important;will-change:auto!important}",
       "body.is-installed-app .site-header,body.is-installed-app .top,body.is-installed-app .topbar{padding-top:env(safe-area-inset-top)}",
       "#rchat-app-dock{position:fixed;z-index:9998;left:12px;right:12px;bottom:calc(9px + env(safe-area-inset-bottom));display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:5px;padding:8px;border:1px solid rgba(135,169,255,.35);border-radius:21px;background:rgba(5,12,39,.96);backdrop-filter:blur(24px);-webkit-backdrop-filter:blur(24px);box-shadow:0 12px 40px #0009}",
       "#rchat-app-dock a{min-width:0;min-height:51px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;padding:5px 2px;border-radius:14px;color:#aebde8;font:700 10px/1.2 system-ui,sans-serif;text-decoration:none;-webkit-tap-highlight-color:transparent}",
@@ -26,6 +27,8 @@
       "@media(prefers-reduced-motion:reduce){#rchat-app-dock a{transition:none}}"
     ].join("");
     document.head.appendChild(appStyle);
+    const existingHomeDock = document.querySelector(".app-dock");
+    if (existingHomeDock) document.documentElement.appendChild(existingHomeDock);
     const currentPage = location.pathname.split("/").pop() || "index.html";
     if (currentPage !== "index.html" && !document.getElementById("rchat-app-dock")) {
       const dock = document.createElement("nav");
