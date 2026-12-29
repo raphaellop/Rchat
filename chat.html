@@ -632,7 +632,7 @@ const $=id=>document.getElementById(id);
 let user=null,profile=null,channel=null,channels=[],subscription=null,profiles={},plusIdentity={},plusUsers=new Set(),activeDM=null,profileTargetId=null,pollLive=null,pollLoading=false,pollLoadToken=0;
 let presenceChannel=null,onlineWaveNotified=false;
 const CHAT_FILE_BUCKET="rchat3-chat-files";
-function toast(t){$("toast").textContent=t;$("toast").style.display="block";clearTimeout(toast.timer);toast.timer=setTimeout(()=>$("toast").style.display="none",3000)}
+function toast(t){if(window.RchatNotifications){window.RchatNotifications.show(t);return;}$("toast").textContent=t;$("toast").style.display="block";clearTimeout(toast.timer);toast.timer=setTimeout(()=>$("toast").style.display="none",3000)}
 function esc(s){return String(s??"")}
 const hm=d=>new Date(d).toLocaleTimeString("fr-FR",{hour:"2-digit",minute:"2-digit"});
 function daySep(box,iso){const d=new Date(iso),k=d.toDateString();if([...box.querySelectorAll(".day")].pop()?.dataset.d===k)return;const y=new Date();y.setDate(y.getDate()-1);const el=safeText("div",k===new Date().toDateString()?"Aujourd’hui":k===y.toDateString()?"Hier":d.toLocaleDateString("fr-FR",{weekday:"long",day:"numeric",month:"long",year:"numeric"}),"day");el.dataset.d=k;box.append(el)}
