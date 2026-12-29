@@ -148,6 +148,105 @@ body:before{opacity:.7;background-image:radial-gradient(1.5px 1.5px at 20% 30%,#
 @media(max-width:480px){#auth{margin:20px auto;padding:25px 20px;border-radius:23px}}
 </style>
 <link rel="stylesheet" href="rchat-global.css?v=4.0.3">
+<style>
+/* CODE CHAT — refonte d'expérience 4.1 */
+:root{--cc-glow:0 24px 70px rgba(0,0,0,.34)}
+html{scroll-behavior:smooth}
+body{overflow-x:hidden}
+.top{position:sticky;isolation:isolate}
+.brand{gap:12px}
+.brand-icon{width:42px;height:42px;object-fit:contain;padding:6px;border-radius:15px;background:linear-gradient(145deg,#65f1df,#a18aff 58%,#ff7ac8);box-shadow:0 7px 0 #30236b,0 13px 28px #5ef2e044}
+.nav a.active{box-shadow:0 5px 18px #9b7bff44}
+main#home{margin-top:34px}
+.hero{min-height:265px}
+.hero-copy{max-width:74%}
+.hero .pill{backdrop-filter:blur(8px)}
+.grid{gap:18px}
+.panel{position:relative;overflow:hidden;padding:25px}
+.panel:after{content:"";position:absolute;width:170px;height:170px;right:-90px;bottom:-110px;border-radius:50%;background:radial-gradient(circle,#8f7bff20,transparent 70%);pointer-events:none}
+.panel h2{font-size:21px}
+.sub{font-size:13px;max-width:420px}
+.formrow{position:relative;z-index:1}
+.formrow .field{min-height:49px}
+.formrow .btn{min-width:105px}
+.listhead{margin-top:38px}
+.listhead h2{font-size:24px}
+.count{font-weight:700}
+#search{max-width:440px;margin:0 0 15px}
+.cards{gap:15px}
+.room{padding:19px;min-height:130px;cursor:pointer}
+.room:focus-visible{outline:2px solid var(--cyan);outline-offset:3px}
+.room h3{font-size:20px;margin-top:15px}
+.room p{font-size:12px;line-height:1.45}
+.room .room-preview{display:block;color:#b9c9e6;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin-top:9px;max-width:100%}
+.room .room-foot{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-top:12px;color:#8f9dc3;font-size:10px}
+.room .room-people{color:#a7e8e4}
+.room .room-arrow{color:var(--cyan);font-weight:800}
+.empty{line-height:1.6}
+#chatView{width:min(1380px,calc(100% - 28px));margin:18px auto 30px}
+.chatwrap{grid-template-columns:300px minmax(0,1fr);height:calc(100dvh - 125px);min-height:500px;gap:17px}
+.chatinfo{padding:22px}
+.chatinfo .eyebrow{font-size:10px}
+.chatinfo h2{font-size:24px;line-height:1.2}
+.codebox{padding:16px}
+.codebox strong{font-size:25px;letter-spacing:3px}
+.chathead{min-height:62px;padding:14px 20px;font-size:14px}
+.messages{padding:22px;gap:5px}
+.msg{max-width:min(76%,650px);padding:12px 16px}
+.msgbody{line-height:1.6;overflow-wrap:anywhere}
+.msgtime{opacity:.72}
+.composer{padding:13px 16px calc(13px + env(safe-area-inset-bottom))}
+.composer textarea{min-height:46px;max-height:140px}
+.composer .btn{min-height:46px}
+.emojis{padding:5px 12px 0}
+.emojis button{border-radius:12px;transition:background .15s,transform .15s}
+.emojis button:hover{background:#ffffff12;transform:translateY(-2px)}
+.group-polls{max-height:210px}
+.group-poll-list{grid-template-columns:repeat(auto-fit,minmax(210px,1fr))}
+.group-poll-card{background:linear-gradient(145deg,#ffffff09,#ffffff04)}
+#auth{margin:7vh auto}
+#auth .field{min-height:49px}
+.show-pass{font-size:12px}
+.toast{bottom:calc(18px + env(safe-area-inset-bottom));z-index:30}
+@media(max-width:900px){.chatwrap{grid-template-columns:250px minmax(0,1fr)}.hero-copy{max-width:78%}}
+@media(max-width:760px){
+ main#home{margin-top:20px}
+ .hero{min-height:220px;padding:25px 20px}
+ .hero-copy{max-width:100%;padding-right:76px}
+ .hero-visual{right:4px;width:112px;opacity:.5}
+ .grid{gap:12px}.panel{padding:20px}
+ .listhead{margin-top:28px}
+ #chatView{width:calc(100% - 18px);margin:9px auto 20px}
+ .chatwrap{display:flex;flex-direction:column;height:auto;min-height:0;gap:10px}
+ .chatinfo{padding:14px 16px;min-height:0;display:grid;grid-template-columns:1fr auto;align-items:center;gap:7px 12px}
+ .chatinfo .back{grid-column:1/-1;padding:0 0 4px}
+ .chatinfo .eyebrow{grid-column:1}
+ .chatinfo h2{grid-column:1;margin:0;font-size:20px}
+ .codebox{grid-column:2;grid-row:2/4;margin:0;padding:9px 11px;min-width:125px}
+ .codebox small{font-size:8px}.codebox strong{font-size:16px;margin:3px 0}
+ .codebox .btn{font-size:9px!important;padding:7px!important}
+ .members{display:none}
+ #leaveRoom{grid-column:1/-1;margin:4px 0 0!important}
+ .chatmain{height:calc(100dvh - 265px);min-height:390px;max-height:760px}
+ .messages{padding:14px}
+ .msg{max-width:88%}
+ .group-polls{max-height:170px;padding:10px}
+ .group-poll-list{grid-template-columns:1fr}
+ .group-poll-card{padding:10px}
+ .composer{gap:7px;padding:9px}
+ .composer .btn{padding:10px 12px;font-size:12px}
+ .emojis button{min-width:37px}
+}
+@media(max-width:420px){
+ .formrow .btn{min-width:92px}
+ .room{padding:16px}
+ .chatinfo{grid-template-columns:minmax(0,1fr) auto}
+ .codebox{min-width:112px}
+ .chatmain{height:calc(100dvh - 245px)}
+ .msg{max-width:94%}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.room,.panel,.btn,.emojis button{transition:none!important}}
+</style>
 </head>
 <body>
 <header class="top"><a class="brand" href="index.html"><img class="mark brand-icon" src="rchat-icon.svg" alt=""><span>Rchat<small>COMMUNITY SPACE</small></span></a><nav class="nav"><a href="index.html">Accueil</a><a href="chat.html">Chat</a><a href="defis.html">Défis</a><a href="ia.html">IA</a><a class="active" href="conversations.html">CODE CHAT</a><a href="profil.html">Mon profil</a><a href="premium.html">Rchat+</a></nav><button id="logout" class="logout" style="display:none">Déconnexion</button></header>
@@ -385,6 +484,90 @@ document.addEventListener("visibilitychange",()=>{if(!document.hidden&&currentRo
 db.auth.onAuthStateChange((event,session)=>{if(event==="SIGNED_OUT"){user=null;currentRoom=null;lastCreatedCode="";if(live){db.removeChannel(live);live=null}$("password").value="";setView("auth")}});
 db.auth.getSession().then(async({data})=>{if(data.session){const access=await checkRchatApproval(data.session.user.id);if(access.ok)start(data.session.user);else{await db.auth.signOut();setView("auth");$("authError").textContent=access.message;}}else setView("auth")});
 </script>
-  <script src="rchat-community.js?v=4.0.1"></script>
+  <script>
+/* CODE CHAT 4.1 — chargements protégés contre les changements rapides de salon */
+let ccRoomToken=0,ccRoomsToken=0,ccMessageToken=0;
+function ccRelativeDate(value){
+ const d=new Date(value);if(!Number.isFinite(d.getTime()))return"";
+ const delta=Date.now()-d.getTime();
+ if(delta<60000)return"À l'instant";
+ if(delta<3600000)return"Il y a "+Math.floor(delta/60000)+" min";
+ if(delta<86400000)return"À "+d.toLocaleTimeString("fr-FR",{hour:"2-digit",minute:"2-digit"});
+ return d.toLocaleDateString("fr-FR",{day:"2-digit",month:"short"});
+}
+async function loadRooms(){
+ const token=++ccRoomsToken,activeUser=user;if(!activeUser)return;
+ $("rooms").innerHTML='<div class="empty"><strong>Chargement de tes espaces…</strong>Récupération des conversations.</div>';
+ const {data:members,error}=await db.from("rchat3_conversation_members").select("conversation_id,role,joined_at").eq("user_id",activeUser.id).order("joined_at",{ascending:false});
+ if(token!==ccRoomsToken||user!==activeUser)return;
+ if(error){$("rooms").innerHTML='<div class="empty"><strong>Chargement impossible.</strong>Réessaie dans quelques instants.</div>';toast("Impossible de charger tes conversations : "+error.message);return}
+ const ids=(members||[]).map(x=>x.conversation_id);
+ if(!ids.length){$("rooms").innerHTML='<div class="empty"><strong>Ton espace est prêt.</strong>Crée une conversation ou rejoins-en une avec un code.</div>';$("roomCount").textContent="0 espace";$("search").style.display="none";return}
+ const {data:rooms,error:e}=await db.from("rchat3_conversations").select("id,title,created_by,created_at").in("id",ids).order("created_at",{ascending:false});
+ if(token!==ccRoomsToken||user!==activeUser)return;
+ if(e){toast("Impossible de récupérer les espaces : "+e.message);return}
+ const valid=rooms||[],roles=new Map(members.map(m=>[m.conversation_id,m.role]));
+ let recent=[],allMembers=[];
+ if(valid.length){
+  const [mr,cr]=await Promise.all([
+   db.from("rchat3_conversation_messages").select("id,conversation_id,content,created_at,user_id").in("conversation_id",valid.map(r=>r.id)).order("created_at",{ascending:false}).limit(Math.min(100,valid.length*12)),
+   db.from("rchat3_conversation_members").select("conversation_id").in("conversation_id",valid.map(r=>r.id))
+  ]);
+  if(token!==ccRoomsToken||user!==activeUser)return;
+  recent=mr.data||[];allMembers=cr.data||[];
+ }
+ const latest=new Map(),counts=new Map();
+ recent.forEach(m=>{if(!latest.has(m.conversation_id))latest.set(m.conversation_id,m)});
+ allMembers.forEach(m=>counts.set(m.conversation_id,(counts.get(m.conversation_id)||0)+1));
+ $("roomCount").textContent=valid.length+" espace"+(valid.length>1?"s":"");
+ $("search").style.display=valid.length>2?"block":"none";
+ const box=$("rooms");box.replaceChildren();
+ if(!valid.length){box.innerHTML='<div class="empty"><strong>Aucun espace trouvé.</strong>Crée une conversation ou rejoins-en une avec un code.</div>';return}
+ valid.forEach(room=>{
+  const card=document.createElement("article");card.className="room";card.tabIndex=0;card.setAttribute("role","button");card.setAttribute("aria-label","Ouvrir "+room.title);
+  const top=node("div","roomtop"),ico=node("div","roomicon",Array.from((room.title||"").trim())[0]?.toUpperCase()||"✦"),role=node("span","role",roles.get(room.id)==="owner"?"Créateur":"Membre");
+  top.append(ico,role);const h=node("h3","",room.title||"Conversation sans titre");
+  const m=latest.get(room.id),preview=node("p","room-preview",m?(m.user_id===activeUser.id?"Toi : ":((names.get(m.user_id)||"Membre")+" : ")+(m.content||"").replace(/\s+/g," ").slice(0,105):"Aucun message pour le moment");
+  const foot=node("div","room-foot"),people=node("span","room-people","♧ "+(counts.get(room.id)||1)+" membre"+((counts.get(room.id)||1)>1?"s":"")),date=node("span","",m?ccRelativeDate(m.created_at):"Nouvel espace"),arrow=node("span","room-arrow","Ouvrir →");
+  foot.append(people,date,arrow);card.append(top,h,preview,foot);
+  card.onclick=()=>openRoom(room,roles.get(room.id));card.onkeydown=e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();card.click()}};box.append(card);
+ });
+ const q=$("search").value.trim().toLocaleLowerCase("fr-FR");if(q)box.querySelectorAll(".room").forEach(c=>c.hidden=!c.querySelector("h3").textContent.toLocaleLowerCase("fr-FR").includes(q));
+}
+async function loadMessages(){
+ const room=currentRoom;if(!room)return;const token=++ccMessageToken,box=$("messages");
+ box.setAttribute("aria-busy","true");
+ const {data,error}=await db.from("rchat3_conversation_messages").select("id,user_id,content,created_at").eq("conversation_id",room.id).order("created_at",{ascending:false}).limit(150);
+ if(token!==ccMessageToken||currentRoom!==room)return;
+ if(error){box.removeAttribute("aria-busy");box.replaceChildren(node("div","empty","Impossible de charger les messages. Vérifie ta connexion puis réessaie."));toast("Messages : "+error.message);return}
+ const rows=(data||[]).slice().reverse();await fetchNames([...new Set(rows.map(m=>m.user_id))]);
+ if(token!==ccMessageToken||currentRoom!==room)return;
+ box.removeAttribute("aria-busy");box.replaceChildren();
+ if(!rows.length){box.append(node("div","empty","La conversation commence ici. Envoie le premier message !"));return}
+ rows.forEach(appendMessage);toBottom();
+}
+async function openRoom(room,role){
+ const token=++ccRoomToken;
+ if(live){const old=live;live=null;await db.removeChannel(old)}
+ if(token!==ccRoomToken)return;
+ currentRoom=room;ccMessageToken++;groupPollLoadToken++;
+ setView("chat");$("rotateCode").style.display=role==="owner"?"block":"none";$("leaveRoom").style.display=role==="owner"?"none":"block";
+ $("roomTitle").textContent=room.title;$("roomCode").textContent="••••••••";
+ $("roomMeta").textContent=role==="owner"?"Tu es le créateur de cet espace.":"Tu participes à cet espace.";
+ $("shareCode").style.display="none";$("jump").style.display="none";$("messages").replaceChildren(node("div","empty","Chargement des messages…"));
+ $("messageInput").value=store("cc-draft-"+room.id)||"";grow();
+ await Promise.all([loadMessages(),loadGroupPolls()]);
+ if(token!==ccRoomToken||currentRoom!==room)return;
+ const channel=db.channel("cc-"+room.id)
+ .on("postgres_changes",{event:"INSERT",schema:"public",table:"rchat3_conversation_messages",filter:"conversation_id=eq."+room.id},async payload=>{
+  const m=payload.new;if(currentRoom!==room)return;await fetchNames([m.user_id]);if(currentRoom===room)appendMessage(m);
+ })
+ .on("postgres_changes",{event:"*",schema:"public",table:"rchat3_polls",filter:"conversation_id=eq."+room.id},()=>{if(currentRoom===room)loadGroupPolls()})
+ .subscribe(status=>{if(currentRoom!==room)return;if(status==="CHANNEL_ERROR"||status==="TIMED_OUT")toast("Connexion en direct interrompue. Actualise la conversation pour réessayer.")});
+ if(token===ccRoomToken&&currentRoom===room)live=channel;else db.removeChannel(channel);
+}
+$("search").oninput=()=>{const q=$("search").value.trim().toLocaleLowerCase("fr-FR");document.querySelectorAll("#rooms .room").forEach(c=>c.hidden=!c.querySelector("h3").textContent.toLocaleLowerCase("fr-FR").includes(q))};
+</script>
+  <script src="rchat-community.js?v=4.1.0"></script>
 <script src="rchat-navigation.js?v=3" defer></script>
 </body></html>
