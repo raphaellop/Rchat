@@ -1,6 +1,8 @@
 (() => {
 "use strict";
 const path=(()=>{try{return decodeURIComponent(location.pathname.split("/").pop()||"index.html")}catch{return"index.html"}})();
+// Pendant la maintenance, ne pas injecter de navigation, de fonds ou de bandeaux concurrents.
+if (window.__RCHAT_MAINTENANCE_ACTIVE) return;
 document.body.dataset.rchatPage=path==="evenements.html"?"labo":path==="ia.html"?"ia":path.replace(/\.html$/i,"");
 const landscapes=[
 "https://images.unsplash.com/photo-1470770841072-f978cf4d019e?auto=format&fit=crop&w=2400&q=85",
