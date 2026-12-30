@@ -34,7 +34,11 @@
     ].join("");
     document.head.appendChild(appStyle);
     const existingHomeDock = document.querySelector(".app-dock,.app-profile-dock");
-    if (existingHomeDock) document.documentElement.appendChild(existingHomeDock);
+    if (existingHomeDock) {
+      // Keep the dock inside <body>: its fixed-position rules are scoped to body.is-installed-app.
+      // Moving it to <html> breaks those selectors and makes the dock scroll with the page.
+      document.body.appendChild(existingHomeDock);
+    }
     const currentPage = location.pathname.split("/").pop() || "index.html";
     if (currentPage !== "index.html" && !document.getElementById("rchat-app-dock") && !document.querySelector(".app-dock,.app-profile-dock")) {
       const dock = document.createElement("nav");
