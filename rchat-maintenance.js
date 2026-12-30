@@ -2,7 +2,7 @@
   "use strict";
 
   // Maintenance remains enabled until this central switch is changed to false.
-  const MAINTENANCE_ENABLED = true;
+  const MAINTENANCE_ENABLED = false;
   const MAINTENANCE_VERSION = "2026-12-30-cleanup-1";
   if (!MAINTENANCE_ENABLED) return;
   if (window.__RCHAT_MAINTENANCE_RENDERED === MAINTENANCE_VERSION) return;
