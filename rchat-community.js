@@ -25,7 +25,7 @@ if(save){try{localStorage.setItem(key,JSON.stringify({date:today,url}))}catch{}}
 }
 applyWallpaper(wallpaper,true);
 const announcementKey="rchat-announcement-4.0-dismissed";
-if(path!=="evenements.html"&&path!=="RR_animations_premium(1).html"){
+if(path==="index.html"){
 let dismissed=false;try{dismissed=localStorage.getItem(announcementKey)==="1"}catch{}
 if(!dismissed){
 const banner=document.createElement("aside");banner.className="rchat-global-announcement";banner.setAttribute("role","status");
