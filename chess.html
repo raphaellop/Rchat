@@ -9,9 +9,24 @@
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script src="https://cdn.jsdelivr.net/npm/jszip@3.10.1/dist/jszip.min.js"></script>
 <script type="module">
-import { Chess } from "https://esm.sh/chess.js@1.4.0";
-window.RchatChessEngine = Chess;
-window.dispatchEvent(new Event("rchat-chess-engine-ready"));
+(async()=>{
+ const sources=[
+  "https://esm.sh/chess.js@1.4.0",
+  "https://cdn.jsdelivr.net/npm/chess.js@1.4.0/dist/esm/chess.js"
+ ];
+ let lastError=null;
+ for(const url of sources){
+  try{
+   const module=await import(url);
+   if(typeof module.Chess!=="function")throw new Error("Moteur d’échecs indisponible.");
+   window.RchatChessEngine=module.Chess;
+   window.dispatchEvent(new Event("rchat-chess-engine-ready"));
+   return;
+  }catch(error){lastError=error}
+ }
+ window.RchatChessEngineError=lastError||new Error("Impossible de charger le moteur d’échecs.");
+ window.dispatchEvent(new Event("rchat-chess-engine-error"));
+})();
 </script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700;800&family=Unbounded:wght@600;700;800&display=swap" rel="stylesheet">
@@ -717,16 +732,34 @@ function renderBoardPreview(){
  $("livePill").textContent="APERÇU";
 }
 async function boot(){
- await new Promise(resolve=>{if(window.RchatChessEngine)resolve();else window.addEventListener("rchat-chess-engine-ready",resolve,{once:true})});
- Chess=window.RchatChessEngine;
- // Le plateau reste visible même avant l’association avec un adversaire.
- renderBoardPreview();
- $("gameArea").style.display="grid";
- const {data,error}=await db.auth.getSession();
- if(error){$("authGate").style.display="block";$("queueCard").style.display="none";$("authError").textContent=friendlyError(error);return}
- if(data.session?.user){
-  try{await enter(data.session.user)}catch(e){$("authGate").style.display="block";$("queueCard").style.display="none";$("authError").textContent=friendlyError(e);await db.auth.signOut()}
- }else{$("authGate").style.display="block";$("queueCard").style.display="none";$("queueStatus").textContent="Connecte-toi pour rejoindre la file."}
+ try{
+  if(!window.RchatChessEngine){
+   await new Promise((resolve,reject)=>{
+    const timer=setTimeout(()=>reject(new Error("Le moteur d’échecs met trop de temps à charger. Actualise la page ou réessaie dans un instant.")),12000);
+    window.addEventListener("rchat-chess-engine-ready",()=>{clearTimeout(timer);resolve()},{once:true});
+    window.addEventListener("rchat-chess-engine-error",()=>{clearTimeout(timer);reject(window.RchatChessEngineError||new Error("Le moteur d’échecs n’a pas pu être chargé."))},{once:true});
+   });
+  }
+  Chess=window.RchatChessEngine;
+  renderBoardPreview();
+  $("gameArea").style.display="grid";
+  const {data,error}=await db.auth.getSession();
+  if(error){$("authGate").style.display="block";$("queueCard").style.display="none";$("authError").textContent=friendlyError(error);return}
+  if(data.session?.user){
+   try{await enter(data.session.user)}catch(e){$("authGate").style.display="block";$("queueCard").style.display="none";$("authError").textContent=friendlyError(e);await db.auth.signOut()}
+  }else{$("authGate").style.display="block";$("queueCard").style.display="none";$("queueStatus").textContent="Connecte-toi pour rejoindre la file."}
+ }catch(error){
+  $("gameArea").style.display="grid";
+  $("authGate").style.display="none";
+  $("queueCard").style.display="flex";
+  $("queueButton").disabled=true;
+  $("queueTitle").textContent="Jeu temporairement indisponible";
+  $("queueDescription").textContent="Le moteur d’échecs n’a pas pu être chargé. Réessaie dans quelques instants.";
+  $("queueStatus").textContent=error?.message||"Erreur de chargement du jeu.";
+  $("livePill").textContent="INDISPONIBLE";
+  $("turnText").textContent="Chargement impossible";
+  console.error("Rchat Échecs — initialisation impossible",error);
+ }
 }
 boot();
 </script>
