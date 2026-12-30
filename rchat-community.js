@@ -24,6 +24,15 @@ if(photo){let custom=false;try{custom=!!JSON.parse(localStorage.getItem("rchat-h
 if(save){try{localStorage.setItem(key,JSON.stringify({date:today,url}))}catch{}}
 }
 applyWallpaper(wallpaper,true);
+const maintenanceCompleteKey="rchat-maintenance-complete-2026-12-30";
+if(path==="index.html"&&!window.__RCHAT_MAINTENANCE_ACTIVE){
+let seen=false;try{seen=localStorage.getItem(maintenanceCompleteKey)==="1"}catch{}
+if(!seen){
+const banner=document.createElement("aside");banner.className="rchat-global-announcement";banner.setAttribute("role","status");
+banner.innerHTML='<span class="rchat-ann-dot" aria-hidden="true"></span><div class="rchat-ann-copy"><strong>Rchat est de retour !</strong> La maintenance est terminée. Les pages et fonctionnalités ont été vérifiées et améliorées. Merci pour ta patience.</div><button type="button" aria-label="Masquer cette annonce">×</button>';
+banner.querySelector("button").addEventListener("click",()=>{banner.remove();try{localStorage.setItem(maintenanceCompleteKey,"1")}catch{}});
+document.body.insertBefore(banner,document.body.firstChild);
+}}
 const announcementKey="rchat-announcement-4.0-dismissed";
 if(path==="index.html"){
 let dismissed=false;try{dismissed=localStorage.getItem(announcementKey)==="1"}catch{}
