@@ -1,21 +1,25 @@
-# Security Policy
+# Politique de sécurité
 
-## Supported Versions
+Rchat est un projet communautaire en évolution. Les corrections de sécurité sont appliquées en priorité à la branche `main`.
 
-Use this section to tell people about which versions of your project are
-currently being supported with security updates.
+## Versions prises en charge
 
-| Version | Supported          |
-| ------- | ------------------ |
-| 5.1.x   | :white_check_mark: |
-| 5.0.x   | :x:                |
-| 4.0.x   | :white_check_mark: |
-| < 4.0   | :x:                |
+| Version | Prise en charge |
+| --- | --- |
+| Branche `main` | Oui |
+| Anciennes copies et versions non maintenues | Non garantie |
 
-## Reporting a Vulnerability
+## Signaler une vulnérabilité
 
-Use this section to tell people how to report a vulnerability.
+Merci de **ne pas publier de détails exploitables dans une issue publique**.
 
-Tell them where to go, how often they can expect to get an update on a
-reported vulnerability, what to expect if the vulnerability is accepted or
-declined, etc.
+Pour signaler un problème de façon privée, contacte le mainteneur via son profil GitHub. Fournis si possible :
+
+- la page, la fonction ou le composant concerné ;
+- une description concise du comportement observé ;
+- les étapes minimales pour reproduire le problème sans accéder aux données d'autres personnes ;
+- l'impact potentiel et la version concernée.
+
+Ne joins jamais de mot de passe, de jeton, de clé secrète, d'adresse personnelle ou de données privées d'un membre.
+
+Le signalement sera examiné et le mainteneur pourra demander des précisions avant de préparer une correction.
