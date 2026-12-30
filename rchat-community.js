@@ -27,22 +27,20 @@ if(save){try{localStorage.setItem(key,JSON.stringify({date:today,url}))}catch{}}
 }
 applyWallpaper(wallpaper,true);
 const maintenanceCompleteKey="rchat-maintenance-complete-2026-12-30";
-if(path==="index.html"&&!window.__RCHAT_MAINTENANCE_ACTIVE){
-let seen=false;try{seen=localStorage.getItem(maintenanceCompleteKey)==="1"}catch{}
-if(!seen){
-const banner=document.createElement("aside");banner.className="rchat-global-announcement";banner.setAttribute("role","status");
-banner.innerHTML='<span class="rchat-ann-dot" aria-hidden="true"></span><div class="rchat-ann-copy"><strong>Rchat est de retour !</strong> La maintenance est terminée. Les pages et fonctionnalités ont été vérifiées et améliorées. Merci pour ta patience.</div><button type="button" aria-label="Masquer cette annonce">×</button>';
-banner.querySelector("button").addEventListener("click",()=>{banner.remove();try{localStorage.setItem(maintenanceCompleteKey,"1")}catch{}});
-document.body.insertBefore(banner,document.body.firstChild);
-}}
 const announcementKey="rchat-announcement-4.0-dismissed";
-if(path==="index.html"){
-let dismissed=false;try{dismissed=localStorage.getItem(announcementKey)==="1"}catch{}
-if(!dismissed){
+if(path==="index.html"&&!window.__RCHAT_MAINTENANCE_ACTIVE){
+let maintenanceSeen=false,announcementSeen=false;
+try{maintenanceSeen=localStorage.getItem(maintenanceCompleteKey)==="1";announcementSeen=localStorage.getItem(announcementKey)==="1"}catch{}
+if(!maintenanceSeen||!announcementSeen){
 const banner=document.createElement("aside");banner.className="rchat-global-announcement";banner.setAttribute("role","status");
-banner.innerHTML='<span class="rchat-ann-dot" aria-hidden="true"></span><div class="rchat-ann-copy"><strong>Rchat 4.0 est arrivé !</strong> Les espaces sont mieux organisés : publications, groupes privés, événements, sondages et profils enrichis.</div><a href="index.html#rchat40">Voir toutes les nouveautés</a><button type="button" aria-label="Masquer cette annonce">×</button>';
-banner.querySelector("button").addEventListener("click",()=>{banner.remove();try{localStorage.setItem(announcementKey,"1")}catch{}});
-document.body.insertBefore(banner,document.body.firstChild);
+const copy=document.createElement("div");copy.className="rchat-ann-copy";
+copy.innerHTML=(!maintenanceSeen?'<strong>Rchat est de retour !</strong> La maintenance est terminée. Les pages et fonctionnalités ont été vérifiées et améliorées. ':'')+(!announcementSeen?'<strong>Rchat 4.0</strong> Publications, groupes privés, événements, sondages et profils enrichis.': '');
+banner.innerHTML='<span class="rchat-ann-dot" aria-hidden="true"></span>';
+banner.append(copy);
+if(!announcementSeen){const more=document.createElement("a");more.href="index.html#rchat40";more.textContent="Voir les nouveautés";banner.append(more)}
+const close=document.createElement("button");close.type="button";close.setAttribute("aria-label","Masquer cette annonce");close.textContent="×";
+close.addEventListener("click",()=>{banner.remove();try{localStorage.setItem(maintenanceCompleteKey,"1");localStorage.setItem(announcementKey,"1")}catch{}});
+banner.append(close);document.body.insertBefore(banner,document.body.firstChild);
 }}
 function link(href,label){const active=path===href;return'<a href="'+href+'"'+(active?' class="active" aria-current="page"':"")+'>'+label+'</a>'}
 function group(label,items){const active=items.some(item=>item[0]===path);return'<details'+(active?' open':"")+'><summary>'+label+'</summary><div class="rchat-nav-menu">'+items.map(item=>link(item[0],item[1])).join("")+'</div></details>'}
