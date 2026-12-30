@@ -1,5 +1,5 @@
 (() => {
-  if (window.__rchatLoadingInstalled || typeof window.fetch !== "function") return;
+  if (window.__RCHAT_MAINTENANCE_ACTIVE || window.__rchatLoadingInstalled || typeof window.fetch !== "function") return;
   window.__rchatLoadingInstalled = true;
 
   const style = document.createElement("style");
