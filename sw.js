@@ -1,4 +1,4 @@
-const CACHE_NAME = "rchat-static-v40";
+const CACHE_NAME = "rchat-static-v41-maintenance";
 const APP_SHELL = [
   "./index.html",
   "./chat.html",
@@ -16,6 +16,7 @@ const APP_SHELL = [
   "./ia.html",
   "./widget.html",
   "./premium.html",
+  "./mises-a-jour.html",
   "./administrateur.html",
   "./RR_animations_premium(1).html",
   "./manifest.webmanifest",
@@ -24,7 +25,7 @@ const APP_SHELL = [
   "./rchat-loading.js",
   "./rchat-navigation.js",
   "./rchat-notifications.js",
-  "./rchat-maintenance.js?v=20261229-2",
+  "./rchat-maintenance.js?v=20261230-cleanup-1",
   "./rchat-app-missions.js",
   "./rchat-hub-enhancements.js",
   "./rchat-icon.svg",
