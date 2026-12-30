@@ -2,7 +2,7 @@
   "use strict";
   if (!document.querySelector('script[src*="rchat-maintenance.js"]')) {
     const maintenanceScript = document.createElement("script");
-    maintenanceScript.src = new URL("rchat-maintenance.js?v=20261230-1", document.currentScript?.src || location.href).href;
+    maintenanceScript.src = new URL("rchat-maintenance.js?v=20261230-cleanup-1", document.currentScript?.src || location.href).href;
     maintenanceScript.dataset.rchatMaintenance = "true";
     document.head.appendChild(maintenanceScript);
   }
