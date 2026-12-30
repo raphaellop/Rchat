@@ -28,7 +28,7 @@ panel.innerHTML='<div class="hub-fav-head"><strong>★ Mes favoris</strong><smal
 groups.parentNode.insertBefore(panel,groups);
 const list=panel.querySelector('.hub-fav-list');
 function renderFavorites(){
- const entries=favorites.map(name=>[...document.querySelectorAll('#groups .app-card')].find(a=>a.querySelector('h3')?.textContent.trim()===name)).filter(Boolean);
+ const entries=favorites.map(favorite=>[...document.querySelectorAll('#groups .app-card')].find(a=>a.querySelector('h3')?.textContent.trim()===favorite.name)).filter(Boolean);
  panel.hidden=favorites.length===0;
  list.replaceChildren();
  entries.forEach(a=>{const link=document.createElement('a');link.className='hub-fav-link';link.href=a.getAttribute('href');link.textContent='★ '+a.querySelector('h3').textContent;list.append(link)});
