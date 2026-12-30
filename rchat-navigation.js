@@ -29,7 +29,7 @@
       "#rchat-app-dock{position:fixed!important;inset:auto 12px calc(10px + env(safe-area-inset-bottom,0px)) 12px!important;top:auto!important;z-index:2147483000!important;transform:none!important;translate:none!important;will-change:auto!important;}",
       "#rchat-app-dock a{position:relative;z-index:1;}",
       "@supports(height:100dvh){#rchat-app-dock{bottom:calc(10px + env(safe-area-inset-bottom,0px))!important}}",
-      "@media(min-width:700px){#rchat-app-dock{left:50%;right:auto;width:min(520px,calc(100% - 32px));transform:translateX(-50%)}}",
+      "@media(min-width:700px){#rchat-app-dock{left:50%;right:auto;width:min(520px,calc(100% - 32px));transform:translateX(-50%)!important}}",
       "@media(prefers-reduced-motion:reduce){#rchat-app-dock a{transition:none}}"
     ].join("");
     document.head.appendChild(appStyle);
@@ -53,7 +53,7 @@
         const caption = document.createElement("span"); caption.textContent = label;
         link.append(glyph,caption); dock.appendChild(link);
       });
-      document.documentElement.appendChild(dock);
+      document.body.appendChild(dock);
     }
     const missionScript = document.createElement("script");
     missionScript.src = new URL("rchat-app-missions.js?v=1", location.href).href;
