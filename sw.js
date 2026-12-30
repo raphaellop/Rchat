@@ -1,4 +1,4 @@
-const CACHE_NAME = "rchat-static-v44-maintenance-announcement";
+const CACHE_NAME = "rchat-static-v45-safe-notification-links";
 const APP_SHELL = [
   "./index.html",
   "./chat.html",
@@ -93,17 +93,23 @@ self.addEventListener("push", (event) => {
 
 self.addEventListener("notificationclick", (event) => {
   event.notification.close();
-  const target = new URL(event.notification.data?.url || "./index.html", self.location.origin).href;
+  let target;
+  try {
+    target = new URL(event.notification.data?.url || "./index.html", self.location.origin);
+    if (target.origin !== self.location.origin) target = new URL("./index.html", self.location.origin);
+  } catch {
+    target = new URL("./index.html", self.location.origin);
+  }
   event.waitUntil((async () => {
     const windows = await self.clients.matchAll({ type: "window", includeUncontrolled: true });
     for (const client of windows) {
       if (client.url.startsWith(self.location.origin) && "focus" in client) {
         await client.focus();
-        if ("navigate" in client) await client.navigate(target);
+        if ("navigate" in client) await client.navigate(target.href);
         return;
       }
     }
-    if (self.clients.openWindow) await self.clients.openWindow(target);
+    if (self.clients.openWindow) await self.clients.openWindow(target.href);
   })());
 });
 self.addEventListener("fetch", (event) => {
