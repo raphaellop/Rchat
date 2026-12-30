@@ -1,7 +1,7 @@
 (() => {
   "use strict";
-  const END_AT = 1798554232000;
-  const KEY = "rchat-maintenance-20261229";
+  const END_AT = 1798621577652;
+  const KEY = "rchat-maintenance-20261230";
   window.__RCHAT_MAINTENANCE_ACTIVE = true;
   if (Date.now() >= END_AT) return;
   if (document.getElementById("rchat-maintenance-screen")) return;
@@ -30,7 +30,7 @@
   screen.setAttribute("role","dialog");
   screen.setAttribute("aria-modal","true");
   screen.setAttribute("aria-labelledby","rchat-maintenance-title");
-  screen.innerHTML = '<section class="rchat-maintenance-card"><div class="rchat-maintenance-mark" aria-hidden="true">R</div><div class="rchat-maintenance-kicker">RCHAT · INTERRUPTION TEMPORAIRE</div><h1 id="rchat-maintenance-title">Maintenance en cours</h1><p>Nous effectuons quelques ajustements techniques pour améliorer votre expérience sur Rchat. Le site est temporairement indisponible pendant cette intervention.</p><div class="rchat-maintenance-count" id="rchat-maintenance-count" aria-live="off">15:00</div><div class="rchat-maintenance-progress" aria-hidden="true"><span id="rchat-maintenance-progress"></span></div><small class="rchat-maintenance-foot">Merci de votre patience. Rchat sera de nouveau accessible automatiquement à la fin de la maintenance.</small></section>';
+  screen.innerHTML = '<section class="rchat-maintenance-card"><div class="rchat-maintenance-mark" aria-hidden="true">R</div><div class="rchat-maintenance-kicker">RCHAT · MAINTENANCE TECHNIQUE</div><h1 id="rchat-maintenance-title">Maintenance en cours</h1><p>Nous corrigeons des problèmes techniques pour que les jeux et les espaces Rchat fonctionnent correctement. Le site est temporairement indisponible pendant cette intervention.</p><div class="rchat-maintenance-count" id="rchat-maintenance-count" aria-live="off">05:00</div><div class="rchat-maintenance-progress" aria-hidden="true"><span id="rchat-maintenance-progress"></span></div><small class="rchat-maintenance-foot">Merci de votre patience. Rchat sera de nouveau accessible automatiquement à la fin de la maintenance.</small></section>';
   (document.body || document.documentElement).appendChild(screen);
 
   const count = screen.querySelector("#rchat-maintenance-count");
@@ -39,7 +39,7 @@
     const remaining = Math.max(0, END_AT - Date.now());
     const seconds = Math.ceil(remaining / 1000);
     count.textContent = String(Math.floor(seconds / 60)).padStart(2,"0") + ":" + String(seconds % 60).padStart(2,"0");
-    progress.style.transform = "scaleX(" + Math.max(0,Math.min(1,remaining / (15 * 60 * 1000))) + ")";
+    progress.style.transform = "scaleX(" + Math.max(0,Math.min(1,remaining / (5 * 60 * 1000))) + ")";
     if (remaining <= 0) {
       screen.remove();
       document.documentElement.classList.remove("rchat-maintenance-active");
