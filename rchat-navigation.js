@@ -1,5 +1,11 @@
 (() => {
   "use strict";
+  if (!document.querySelector('script[src*="rchat-maintenance.js"]')) {
+    const maintenanceScript = document.createElement("script");
+    maintenanceScript.src = new URL("rchat-maintenance.js?v=20261230-1", document.currentScript?.src || location.href).href;
+    maintenanceScript.dataset.rchatMaintenance = "true";
+    document.head.appendChild(maintenanceScript);
+  }
   if (window.__rchatExplorerReady) return;
   window.__rchatExplorerReady = true;
   const isInstalledApp = () => window.matchMedia("(display-mode: standalone)").matches || window.matchMedia("(display-mode: fullscreen)").matches || window.navigator.standalone === true;
