@@ -2,8 +2,11 @@
   "use strict";
   const END_AT = 1798621577652;
   const KEY = "rchat-maintenance-20261230";
+  if (Date.now() >= END_AT) {
+    window.__RCHAT_MAINTENANCE_ACTIVE = false;
+    return;
+  }
   window.__RCHAT_MAINTENANCE_ACTIVE = true;
-  if (Date.now() >= END_AT) return;
   if (document.getElementById("rchat-maintenance-screen")) return;
 
   const style = document.createElement("style");
