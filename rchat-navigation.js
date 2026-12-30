@@ -33,10 +33,10 @@
       "@media(prefers-reduced-motion:reduce){#rchat-app-dock a{transition:none}}"
     ].join("");
     document.head.appendChild(appStyle);
-    const existingHomeDock = document.querySelector(".app-dock");
+    const existingHomeDock = document.querySelector(".app-dock,.app-profile-dock");
     if (existingHomeDock) document.documentElement.appendChild(existingHomeDock);
     const currentPage = location.pathname.split("/").pop() || "index.html";
-    if (currentPage !== "index.html" && !document.getElementById("rchat-app-dock")) {
+    if (currentPage !== "index.html" && !document.getElementById("rchat-app-dock") && !document.querySelector(".app-dock,.app-profile-dock")) {
       const dock = document.createElement("nav");
       dock.id = "rchat-app-dock";
       dock.setAttribute("aria-label", "Navigation de l’application Rchat");
