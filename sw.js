@@ -1,4 +1,4 @@
-const CACHE_NAME = "rchat-static-v53-community-fixes-2026-12-31";
+const CACHE_NAME = "rchat-static-v54-private-push-2026-12-31";
 const APP_SHELL = [
   "./index.html",
   "./chat.html",
