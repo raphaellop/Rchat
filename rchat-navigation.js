@@ -6,6 +6,10 @@
     maintenanceScript.dataset.rchatMaintenance = "true";
     document.head.appendChild(maintenanceScript);
   }
+  const festivalScript = document.createElement("script");
+  festivalScript.src = new URL("rchat-newyear.js?v=2027-festival-1", document.currentScript?.src || location.href).href;
+  festivalScript.dataset.rchatNewYear = "true";
+  document.head.appendChild(festivalScript);
   if (window.__rchatExplorerReady) return;
   window.__rchatExplorerReady = true;
   const isInstalledApp = () => window.matchMedia("(display-mode: standalone)").matches || window.matchMedia("(display-mode: fullscreen)").matches || window.navigator.standalone === true;
