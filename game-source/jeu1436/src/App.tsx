@@ -69,7 +69,7 @@ export default function App() {
       }));
       engineRef.current?.setRecords(next.bestScore, next.bestHeight);
 
-      // Emit score event for seamless embedding inside Rchat (chat.html)
+      // Emit the score only to the same-origin Rchat wrapper.
       if (typeof window !== 'undefined' && window.parent && window.parent !== window) {
         window.parent.postMessage(
           {
