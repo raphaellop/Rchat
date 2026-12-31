@@ -1,4 +1,4 @@
-name: Build and publish Jeu1436 # build trigger
+name: Build and publish Jeu1436 # rebuild after publishing-order fix
 on:
   push:
     branches: [main]
