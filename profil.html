@@ -157,7 +157,7 @@ body.is-rchat-app footer{margin-bottom:18px}
     <section class="panel rchat-share-panel" id="rchatSharePanel" aria-labelledby="shareTitle">
      <div class="panel-head"><div><h2 id="shareTitle">Partager ce profil</h2><p class="sub">Un QR code pour retrouver rapidement ce profil Rchat.</p></div><div id="shareLottie" class="rchat-lottie-mark" aria-hidden="true"></div></div>
      <div class="rchat-share-layout">
-      <div class="rchat-qr-frame"><img id="profileQr" alt="QR code du profil Rchat" width="220" height="220" loading="lazy"><span id="qrPlaceholder">Préparation du QR code…</span></div>
+      <div class="rchat-qr-frame"><img id="profileQr" alt="QR code du profil Rchat" width="220" height="220" loading="eager" decoding="async"><span id="qrPlaceholder">Préparation du QR code…</span></div>
       <div class="rchat-share-actions">
        <p class="sub">Scanne ce code avec l’appareil photo ou partage directement le lien du profil.</p>
        <button class="btn" type="button" id="shareProfileBtn">Partager le profil</button>
@@ -285,11 +285,36 @@ function toast(s){$("toast").textContent=s;$("toast").style.display="block";clea
 let qrScannerControls=null,qrLottie=null,qrLibPromise=null;
 function publicProfileUrl(){const id=profileTargetId||user?.id;if(!id)return location.href;const u=new URL("profil.html",location.href);u.searchParams.set("id",id);return u.href}
 function makeProfileQr(){
- const img=$("profileQr"),placeholder=$("qrPlaceholder");if(!img)return;
+ const img=$("profileQr"),placeholder=$("qrPlaceholder"),status=$("qrStatus");if(!img)return;
  const url=publicProfileUrl();
- img.src="https://api.qrserver.com/v1/create-qr-code/?size=360x360&format=png&margin=12&data="+encodeURIComponent(url);
- img.onload=()=>{placeholder.hidden=true;$("qrStatus").textContent="QR code prêt · lien du profil Rchat";};
- img.onerror=()=>{placeholder.hidden=false;placeholder.textContent="QR code indisponible. Utilise le partage ou la copie du lien.";$("qrStatus").textContent="Le service de QR code ne répond pas pour le moment."};
+ const encoded=encodeURIComponent(url);
+ const sources=[
+  "https://api.qrserver.com/v1/create-qr-code/?size=420x420&format=png&margin=16&data="+encoded,
+  "https://quickchart.io/qr?size=420&margin=2&text="+encoded
+ ];
+ let attempt=0;
+ img.onload=null;img.onerror=null;img.removeAttribute("src");
+ img.alt="QR code du profil Rchat";
+ img.style.background="#fff";
+ img.style.visibility="visible";
+ if(placeholder){placeholder.hidden=false;placeholder.textContent="Génération du QR code…";}
+ if(status)status.textContent="Préparation du lien de partage…";
+ const showSource=()=>{
+  if(attempt>=sources.length){
+   img.removeAttribute("src");
+   if(placeholder){placeholder.hidden=false;placeholder.textContent="QR code indisponible. Tu peux toujours partager ou copier le lien du profil.";}
+   if(status)status.textContent="Les deux services de génération sont indisponibles. Réessaie dans quelques instants.";
+   return;
+  }
+  img.src=sources[attempt++];
+ };
+ img.onload=()=>{
+  if(!img.naturalWidth||!img.naturalHeight){showSource();return;}
+  if(placeholder)placeholder.hidden=true;
+  if(status)status.textContent="QR code prêt · lien du profil Rchat";
+ };
+ img.onerror=showSource;
+ showSource();
 }
 async function downloadProfileCard(){
  const button=$("downloadProfileCardBtn");
