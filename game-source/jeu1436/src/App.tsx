@@ -79,7 +79,7 @@ export default function App() {
             bestCombo,
             perfectCount,
           },
-          '*'
+          window.location.origin
         );
       }
     },
