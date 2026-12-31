@@ -1,4 +1,4 @@
-const CACHE_NAME = "rchat-static-v47-profile-qr-fix";
+const CACHE_NAME = "rchat-static-v48-cache-resilience";
 const APP_SHELL = [
   "./index.html",
   "./chat.html",
@@ -121,18 +121,34 @@ self.addEventListener("fetch", (event) => {
 
   event.respondWith((async () => {
     const cache = await caches.open(CACHE_NAME);
+    let response;
+
+    // A successful network response must not be discarded if Cache Storage
+    // is full, unavailable, or rejects a write.
     try {
-      const response = await fetch(request);
-      if (response.ok && response.type === "basic") await cache.put(request, response.clone());
-      return response;
-    } catch {
+      response = await fetch(request);
+    } catch (_) {
       const cached = await cache.match(request);
       if (cached) return cached;
+
       if (request.mode === "navigate") {
-        const fallback = await cache.match(new URL("./index.html", self.registration.scope));
-        if (fallback) return fallback;
+        const pageFallback = await cache.match(request, { ignoreSearch: true });
+        if (pageFallback) return pageFallback;
+
+        const homeFallback = await cache.match(new URL("./index.html", self.registration.scope));
+        if (homeFallback) return homeFallback;
       }
       return Response.error();
     }
+
+    if (response && response.ok && response.type === "basic") {
+      try {
+        await cache.put(request, response.clone());
+      } catch (_) {
+        // Keep serving the live response even when the offline cache cannot update.
+      }
+    }
+
+    return response;
   })());
 });
