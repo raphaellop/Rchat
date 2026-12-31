@@ -36,6 +36,7 @@ h1{font:800 clamp(34px,6vw,58px)/1.08 Manrope,sans-serif;letter-spacing:-.05em;m
 .note{margin-top:28px;padding:17px 19px;border:1px solid #9bb9ff24;border-radius:17px;background:#0d1730;color:#b8c6e1}
 footer{padding:24px 16px;border-top:1px solid var(--line);color:#8798ba;text-align:center;font-size:13px}
 @media(max-width:720px){.tools{grid-template-columns:1fr;top:62px}.top{align-items:flex-start;flex-direction:column}.release{padding:19px;border-radius:18px}main{margin-top:30px}}
+@media(min-width:900px){.release{transition:transform .22s ease,border-color .22s ease,box-shadow .22s ease}.release:hover{transform:translateY(-2px);border-color:#86baff55;box-shadow:0 22px 58px #0005}}.tools input:focus-visible,.filters button:focus-visible,.topnav a:focus-visible{outline:3px solid #76eaff;outline-offset:3px}.release h2{line-height:1.3}.stats .stat{flex:1 1 190px}@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.release{transition:none!important}}
 </style>
 </head>
 <body class="rchat-page-updates">
@@ -62,6 +63,16 @@ footer{padding:24px 16px;border-top:1px solid var(--line);color:#8798ba;text-ali
 </div>
 </section>
 <section class="timeline" id="timeline" aria-label="Historique chronologique">
+<article class="release" data-category="improve" data-search="31 décembre 2026 optimisation supabase index messages privés notifications push message privé interface historique">
+<div class="release-head"><h2>Amélioration des notifications et des performances</h2><span class="date">31 décembre 2026</span></div><span class="tag">AMÉLIORATION · SUPABASE · NOTIFICATIONS</span>
+<ul>
+<li>Ajout d'une notification push ciblée lorsqu'un nouveau message privé est envoyé, uniquement vers le destinataire et selon ses préférences.</li>
+<li>Renforcement de la vérification côté serveur pour empêcher les notifications privées d'être diffusées à toute la communauté.</li>
+<li>Ajout d'un index partiel Supabase pour accélérer la recherche des messages privés non lus.</li>
+<li>Amélioration de la lisibilité et de l'utilisation du journal des mises à jour sur mobile et ordinateur.</li>
+</ul><span class="commit">Rchat · 31-12-2026</span>
+</article>
+
 <article class="release" data-category="fix" data-search="31 décembre lien nouveautés navigation page mises à jour correction ancre">
 <div class="release-head"><h2>Navigation vers le journal réparée</h2><span class="date">31 décembre 2026</span></div><span class="tag">CORRECTION · NAVIGATION</span>
 <p>Le lien « Voir les nouveautés » a été redirigé vers la véritable page du journal, au lieu d'une ancre qui n'existait pas sur l'accueil.</p><span class="commit">22d4360</span>
