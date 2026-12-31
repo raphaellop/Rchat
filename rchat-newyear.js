@@ -75,14 +75,16 @@
       if(particles.length>900)particles.splice(0,particles.length-900);
       raf=requestAnimationFrame(frame);
     };
+    const onEscape=(e)=>{if(e.key==="Escape"&&overlay.isConnected)close();};
     const close=()=>{
+      document.removeEventListener("keydown",onEscape);
       cancelAnimationFrame(raf);
       window.removeEventListener("resize",resize);
       overlay.remove();
       document.getElementById("rchat-newyear-style")?.remove();
     };
     overlay.querySelector("#rchat-newyear-close").addEventListener("click",close);
-    document.addEventListener("keydown",function esc(e){if(e.key==="Escape"&&overlay.isConnected){close();document.removeEventListener("keydown",esc);}});
+    document.addEventListener("keydown",onEscape);
     resize();window.addEventListener("resize",resize,{passive:true});
     if(!reduced){launchRandom();launchRandom();raf=requestAnimationFrame(frame);}
   };
