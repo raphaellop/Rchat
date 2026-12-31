@@ -1,0 +1,6 @@
+{
+  "name": "Rchat Pile",
+  "description": "Mini-jeu d'adresse simple et addictif pour Rchat : empile les bulles de discussion avec précision pour battre ton record.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

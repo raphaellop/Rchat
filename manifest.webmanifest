@@ -54,6 +54,13 @@
     },
 
     {
+      "name": "Jouer à Jeu1436 — Rchat Pile",
+      "short_name": "Jeu1436",
+      "description": "Empiler les bulles en 3D et battre son record.",
+      "url": "./jeu1436.html",
+      "icons": [{"src":"./rchat-icon-192.png","sizes":"192x192","type":"image/png"}]
+    },
+    {
       "name": "Ouvrir les discussions Rchat",
       "short_name": "Discussions",
       "description": "Rejoindre les salons communautaires Rchat.",

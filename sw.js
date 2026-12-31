@@ -1,4 +1,4 @@
-const CACHE_NAME = "rchat-static-v49-seo-metadata-refresh";
+const CACHE_NAME = "rchat-static-v50-jeu1436";
 const APP_SHELL = [
   "./index.html",
   "./chat.html",
@@ -6,6 +6,8 @@ const APP_SHELL = [
   "./conditions.html",
   "./charte.html",
   "./chess.html",
+  "./jeu1436.html",
+  "./jeu1436/index.html",
   "./labyrinthe.html",
   "./profil.html",
   "./conversations.html",

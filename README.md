@@ -37,6 +37,7 @@ Rchat est une plateforme communautaire indépendante, conçue pour le web et le 
 | [Rchat Hub](index.html) | Accueil interactif 3D, accès aux modules, recherche, règlement et aide |
 | [Discussions](chat.html) | Salons communautaires, membres et messages en temps réel |
 | [Échecs](chess.html) | Matchmaking automatique et parties multijoueurs synchronisées en direct |
+| [Jeu1436 — Rchat Pile](jeu1436.html) | Jeu d’empilement 3D, records personnels et petites récompenses RP |
 | [Profils](profil.html) | Identité, préférences et personnalisation du compte |
 | [Communauté](communaute.html) | Publications, commentaires et réactions communautaires |
 | [Événements communautaires](evenements-communautaires.html) | Agenda et inscriptions aux événements |
@@ -59,7 +60,7 @@ Sur les appareils compatibles, un appui prolongé sur l’icône Rchat donne aus
 
 ## Aperçu local
 
-Le projet est un site statique en HTML, CSS et JavaScript, sans framework ni étape de compilation.
+Le Hub et les pages principales restent statiques en HTML, CSS et JavaScript. Le mini-jeu Jeu1436 est conservé dans `game-source/jeu1436` et compilé automatiquement par GitHub Actions dans `jeu1436/` pour rester compatible avec l’hébergement GitHub Pages.
 
 ```bash
 git clone https://github.com/raphaellop/Rchat.git
