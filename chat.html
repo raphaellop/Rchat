@@ -1293,6 +1293,15 @@ $("composer").onsubmit=async e=>{
    if(file)throw new Error("Les pièces jointes privées ne sont pas encore activées.");
    const {error}=await db.from("rchat3_private_messages").insert({sender_id:user.id,recipient_id:targetDM,content});
    if(error)throw error;
+   // Push ciblé : l'envoi du message reste prioritaire si le service push est indisponible.
+   try {
+    const {data:{session}}=await db.auth.getSession();
+    if(session?.access_token) await fetch(SUPABASE_URL+"/functions/v1/rchat-push-send",{
+     method:"POST",
+     headers:{"Content-Type":"application/json","Authorization":"Bearer "+session.access_token},
+     body:JSON.stringify({event:"private_message",recipient_id:targetDM})
+    });
+   } catch(pushError) { console.warn("Notification du message privé :",pushError); }
    if($("messageInput").value.trim()===content)$("messageInput").value="";
    if(activeDM===targetDM){$("messages").dataset.key="";await loadPrivateMessages();}
    await loadPrivateChats();
