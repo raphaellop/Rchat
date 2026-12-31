@@ -1,4 +1,4 @@
-const CACHE_NAME = "rchat-static-v48-cache-resilience";
+const CACHE_NAME = "rchat-static-v49-seo-metadata-refresh";
 const APP_SHELL = [
   "./index.html",
   "./chat.html",
