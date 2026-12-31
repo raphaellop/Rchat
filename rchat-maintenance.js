@@ -2,7 +2,7 @@
   "use strict";
 
   const festivalScript = document.createElement("script");
-  festivalScript.src = new URL("rchat-newyear.js?v=2027-festival-1", document.currentScript?.src || location.href).href;
+  festivalScript.src = new URL("rchat-newyear.js?v=2027-festival-2", document.currentScript?.src || location.href).href;
   festivalScript.dataset.rchatNewYear = "true";
   document.head.appendChild(festivalScript);
 
