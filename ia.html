@@ -143,14 +143,13 @@
 
     <p>
       Ton assistant intelligent t'attend.
-      Tu vas être redirigé vers le nouvel espace
-      RchatIA.
+      Ouvre le nouvel espace RchatIA lorsque tu es prêt. La redirection n’est plus automatique.
     </p>
 
-    <div class="loading"></div>
+    <div class="loading" aria-hidden="true"></div>
 
     <div class="status">
-      Connexion à RchatIA en cours...
+      Prêt à ouvrir le service externe.
     </div>
 
     <a
@@ -167,12 +166,24 @@
   </main>
 
   <script>
-    const destination =
-      "https://rchatia.raphaelgonthier.workers.dev/";
-
-    if (!window.__RCHAT_MAINTENANCE_ACTIVE) {
-      setTimeout(() => { window.location.replace(destination); }, 2000);
-    }
+    const destination = "https://rchatia.raphaelgonthier.workers.dev/";
+    const access = document.querySelector(".button");
+    const status = document.querySelector(".status");
+    access.addEventListener("click", async event => {
+      event.preventDefault();
+      access.setAttribute("aria-disabled","true");
+      access.textContent = "Connexion en cours…";
+      status.textContent = "Vérification de la disponibilité de RchatIA…";
+      try {
+        const check = await fetch(destination,{mode:"no-cors",cache:"no-store",signal:AbortSignal.timeout(7000)});
+        status.textContent = "Ouverture de RchatIA…";
+        window.location.assign(destination);
+      } catch {
+        status.textContent = "RchatIA ne répond pas pour le moment. Vérifie ta connexion ou réessaie plus tard.";
+        access.removeAttribute("aria-disabled");
+        access.textContent = "Réessayer d’ouvrir RchatIA →";
+      }
+    });
   </script>
 <script src="rchat-community.js?v=4.0.1"></script>
 </body>
