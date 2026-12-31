@@ -37,7 +37,7 @@ const copy=document.createElement("div");copy.className="rchat-ann-copy";
 copy.innerHTML=(!maintenanceSeen?'<strong>Rchat est de retour !</strong> La maintenance est terminée. Les pages et fonctionnalités ont été vérifiées et améliorées. ':'')+(!announcementSeen?'<strong>Rchat 4.0</strong> Publications, groupes privés, événements, sondages et profils enrichis.': '');
 banner.innerHTML='<span class="rchat-ann-dot" aria-hidden="true"></span>';
 banner.append(copy);
-if(!announcementSeen){const more=document.createElement("a");more.href="index.html#rchat40";more.textContent="Voir les nouveautés";banner.append(more)}
+if(!announcementSeen){const more=document.createElement("a");more.href="mises-a-jour.html";more.textContent="Voir les nouveautés";banner.append(more)}
 const close=document.createElement("button");close.type="button";close.setAttribute("aria-label","Masquer cette annonce");close.textContent="×";
 close.addEventListener("click",()=>{banner.remove();try{localStorage.setItem(maintenanceCompleteKey,"1");localStorage.setItem(announcementKey,"1")}catch{}});
 banner.append(close);document.body.insertBefore(banner,document.body.firstChild);
