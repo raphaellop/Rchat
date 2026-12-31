@@ -1,69 +1,184 @@
 <!doctype html>
 <html lang="fr">
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#080d20">
-<meta name="description" content="Historique des mises à jour de Rchat : nouveautés, améliorations et corrections.">
-<title>Mises à jour — Rchat</title>
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<meta name="description" content="Historique détaillé des nouveautés, améliorations, corrections et évolutions de sécurité de Rchat.">
+<title>Historique complet — Rchat</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Manrope:wght@600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="rchat-global.css?v=4.0.5">
+<link rel="canonical" href="https://raphaellop.github.io/Rchat/mises-a-jour.html">
 <style>
 :root{color-scheme:dark;--bg:#080d20;--panel:#111b38;--line:#a9c5ff24;--text:#f4f7ff;--muted:#a9b8d7;--blue:#79aaff;--cyan:#76eaff;--violet:#a88cff}
 *{box-sizing:border-box}html{min-height:100%;scroll-behavior:smooth}body{margin:0;min-height:100vh;background:radial-gradient(ellipse at 10% 0,#294b8a55,transparent 38%),radial-gradient(ellipse at 90% 15%,#573a9250,transparent 34%),linear-gradient(145deg,#070b19,#0b1530 62%,#070b19);color:var(--text);font:15px/1.7 "DM Sans",system-ui,sans-serif}
 a{color:#a9d2ff;text-decoration:none}a:hover{color:#fff;text-decoration:underline}
-.top{position:sticky;top:0;z-index:5;display:flex;align-items:center;justify-content:space-between;gap:14px;padding:12px max(18px,calc((100% - 1080px)/2));border-bottom:1px solid var(--line);background:#070d20ed;backdrop-filter:blur(16px)}
+.top{position:sticky;top:0;z-index:5;display:flex;align-items:center;justify-content:space-between;gap:14px;padding:12px max(18px,calc((100% - 1120px)/2));border-bottom:1px solid var(--line);background:#070d20ed;backdrop-filter:blur(16px)}
 .brand{display:flex;align-items:center;gap:10px;color:#fff;font:800 19px Manrope,sans-serif}.mark{width:39px;height:39px;display:grid;place-items:center;border-radius:13px;background:linear-gradient(140deg,#438fff,#8b70ff);font-weight:900}
 .topnav{display:flex;gap:8px;flex-wrap:wrap}.topnav a{padding:8px 12px;border:1px solid var(--line);border-radius:999px;font-size:13px}
-main{width:min(920px,calc(100% - 32px));margin:46px auto 80px}
+main{width:min(1040px,calc(100% - 32px));margin:42px auto 80px}
 .eyebrow{display:inline-flex;align-items:center;gap:8px;padding:7px 11px;border:1px solid #78aaff35;border-radius:999px;background:#78aaff12;color:#b9d8ff;font-size:12px;font-weight:800;letter-spacing:.1em;text-transform:uppercase}
 h1{font:800 clamp(34px,6vw,58px)/1.08 Manrope,sans-serif;letter-spacing:-.05em;margin:18px 0 12px}
-.intro{max-width:680px;color:var(--muted);font-size:16px}
-.release{position:relative;margin:28px 0;padding:24px 26px;border:1px solid var(--line);border-radius:23px;background:linear-gradient(145deg,#172448d9,#101a35e8);box-shadow:0 18px 50px #0003}
-.release-head{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
-.release h2{margin:0;font:800 22px Manrope,sans-serif}.date{color:#9eafd0;font-size:13px}
-.tag{display:inline-flex;padding:5px 9px;border-radius:999px;background:#76eaff16;color:#9beaff;font-size:11px;font-weight:800;letter-spacing:.04em}
-.release p{color:#c3cee7;margin:12px 0}
-.release ul{padding-left:22px;margin:12px 0 0;color:#d9e2f5}.release li{padding:4px 0}
-.release li::marker{color:#85baff}
-.note{margin-top:30px;padding:17px 19px;border:1px solid #9bb9ff24;border-radius:17px;background:#0d1730;color:#b8c6e1}
+.intro{max-width:760px;color:var(--muted);font-size:16px}
+.stats{display:flex;gap:10px;flex-wrap:wrap;margin:24px 0}.stat{padding:11px 15px;border:1px solid var(--line);border-radius:15px;background:#111b38b8;color:#c5d3ed}.stat strong{display:block;color:#fff;font:800 22px Manrope,sans-serif}
+.tools{position:sticky;top:68px;z-index:4;display:grid;grid-template-columns:minmax(180px,1fr) auto;gap:10px;margin:25px 0;padding:13px;border:1px solid var(--line);border-radius:18px;background:#0b1530ed;backdrop-filter:blur(14px)}
+.tools input{width:100%;min-width:0;padding:12px 14px;border:1px solid #a9c5ff35;border-radius:12px;background:#101d3b;color:#fff;font:inherit;outline:none}
+.filters{display:flex;gap:7px;flex-wrap:wrap;align-items:center}.filters button{padding:9px 11px;border:1px solid #a9c5ff35;border-radius:999px;background:#142345;color:#c6d7f4;font:700 12px "DM Sans";cursor:pointer}.filters button[aria-pressed=true]{background:linear-gradient(120deg,#397bdc,#795be0);border-color:transparent;color:#fff}
+.timeline{display:grid;gap:17px}.release{position:relative;padding:23px 25px;border:1px solid var(--line);border-radius:21px;background:linear-gradient(145deg,#172448d9,#101a35e8);box-shadow:0 18px 50px #0003}
+.release-head{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}.release h2{margin:0;font:800 21px Manrope,sans-serif}.date{color:#9eafd0;font-size:13px}
+.tag{display:inline-flex;margin-top:10px;padding:5px 9px;border-radius:999px;background:#76eaff16;color:#9beaff;font-size:11px;font-weight:800;letter-spacing:.04em}
+.release p{color:#c3cee7;margin:12px 0}.release ul{padding-left:22px;margin:10px 0 0;color:#d9e2f5}.release li{padding:4px 0}.release li::marker{color:#85baff}
+.commit{display:inline-block;margin:7px 6px 0 0;padding:3px 7px;border:1px solid #a9c5ff24;border-radius:7px;color:#9dbbe9;font:11px ui-monospace,monospace}
+.archive{margin-top:30px;padding:22px 24px;border:1px dashed #8ca9df55;border-radius:20px;background:#0c1730b8}.archive h2{margin:0 0 8px;font:800 21px Manrope}.archive p{color:#bac8e3}.archive ul{color:#d9e2f5;padding-left:22px}
+.empty{display:none;padding:25px;text-align:center;color:#b7c8e8;border:1px dashed var(--line);border-radius:16px}
+.note{margin-top:28px;padding:17px 19px;border:1px solid #9bb9ff24;border-radius:17px;background:#0d1730;color:#b8c6e1}
 footer{padding:24px 16px;border-top:1px solid var(--line);color:#8798ba;text-align:center;font-size:13px}
-@media(max-width:560px){.top{align-items:flex-start;flex-direction:column}.topnav a{font-size:12px}main{margin-top:32px}.release{padding:19px;border-radius:18px}}
+@media(max-width:720px){.tools{grid-template-columns:1fr;top:62px}.top{align-items:flex-start;flex-direction:column}.release{padding:19px;border-radius:18px}main{margin-top:30px}}
 </style>
-<link rel="stylesheet" href="rchat-global.css?v=4.0.5">
-<link rel="canonical" href="https://raphaellop.github.io/Rchat/mises-a-jour.html">
 </head>
 <body class="rchat-page-updates">
 <script src="./rchat-maintenance.js?v=20261230-cleanup-1"></script>
 <header class="top"><a class="brand" href="index.html"><span class="mark">R</span><span>Rchat <span style="color:#76eaff">Hub</span></span></a><nav class="topnav" aria-label="Navigation"><a href="index.html">Accueil</a><a href="conditions.html">Conditions</a><a href="confidentialite.html">Confidentialité</a><a href="charte.html">Charte</a></nav></header>
 <main>
 <span class="eyebrow">Journal officiel du projet</span>
-<h1>Les mises à jour <span style="color:#91baff">Rchat.</span></h1>
-<p class="intro">Retrouve ici les nouveautés, améliorations et corrections publiées sur Rchat. Chaque entrée résume ce qui a changé pour les membres.</p>
-
-<article class="release">
-<div class="release-head"><h2>Refonte de Rchat Hub</h2><span class="date">28 décembre 2026</span></div>
-<span class="tag">NOUVEAUTÉ · INTERFACE</span>
-<p>L'accueil devient un lanceur d'applications : les différents espaces Rchat sont présentés sous forme d'icônes avec leur nom et une courte description.</p>
-<ul>
-<li>Nouvelle grille d'applications adaptée aux ordinateurs, tablettes et téléphones.</li>
-<li>Ajout d'un guide « Comment utiliser Rchat ? » pour expliquer les principaux espaces.</li>
-<li>Conservation du fond graphique Rchat, séparé du contenu interactif.</li>
-</ul>
+<h1>L'histoire de <span style="color:#91baff">Rchat.</span></h1>
+<p class="intro">Un journal détaillé des nouveautés, améliorations, corrections et travaux techniques. Les entrées datées sont recoupées avec les commits GitHub disponibles ; les évolutions plus anciennes dont la date exacte n'est pas reconstituable sont regroupées dans les archives historiques.</p>
+<div class="stats">
+<div class="stat"><strong>Nov. → déc. 2026</strong><span>Période documentée dans GitHub</span></div>
+<div class="stat"><strong>4 familles</strong><span>Nouveautés · améliorations · correctifs · sécurité</span></div>
+<div class="stat"><strong>Enrichi</strong><span>Historique complété progressivement</span></div>
+</div>
+<section class="tools" aria-label="Recherche dans l'historique">
+<input id="search" type="search" placeholder="Rechercher une modification, un module, un bug…" aria-label="Rechercher dans l'historique">
+<div class="filters" role="group" aria-label="Filtrer par catégorie">
+<button type="button" data-filter="all" aria-pressed="true">Tout</button>
+<button type="button" data-filter="feature" aria-pressed="false">Nouveautés</button>
+<button type="button" data-filter="improve" aria-pressed="false">Améliorations</button>
+<button type="button" data-filter="fix" aria-pressed="false">Corrections</button>
+<button type="button" data-filter="security" aria-pressed="false">Sécurité</button>
+<button type="button" data-filter="seo" aria-pressed="false">Référencement</button>
+</div>
+</section>
+<section class="timeline" id="timeline" aria-label="Historique chronologique">
+<article class="release" data-category="fix" data-search="31 décembre lien nouveautés navigation page mises à jour correction ancre">
+<div class="release-head"><h2>Navigation vers le journal réparée</h2><span class="date">31 décembre 2026</span></div><span class="tag">CORRECTION · NAVIGATION</span>
+<p>Le lien « Voir les nouveautés » a été redirigé vers la véritable page du journal, au lieu d'une ancre qui n'existait pas sur l'accueil.</p><span class="commit">22d4360</span>
 </article>
-
-<article class="release">
-<div class="release-head"><h2>Améliorations techniques du Hub</h2><span class="date">27 décembre 2026</span></div>
-<span class="tag">CORRECTIF · COMPATIBILITÉ</span>
-<p>Plusieurs ajustements ont été apportés à l'affichage du Hub, notamment sur Safari et iPad.</p>
-<ul>
-<li>Correction de styles susceptibles de rendre les cartes et leurs textes difficiles à lire.</li>
-<li>Réorganisation des catégories d'applications et correction de destinations de navigation.</li>
-<li>Amélioration du renouvellement du cache de l'application web.</li>
-</ul>
+<article class="release" data-category="feature" data-search="31 décembre jeu1436 intégration hub explorer dock application points RP record score">
+<div class="release-head"><h2>Arrivée de Jeu1436 dans Rchat</h2><span class="date">31 décembre 2026</span></div><span class="tag">NOUVEAUTÉ · JEU · RÉCOMPENSES</span>
+<p>Jeu1436 est intégré à l'écosystème Rchat et accessible depuis les espaces de navigation.</p><ul>
+<li>Ajout du jeu dans l'Explorer et dans le dock de l'application installée.</li>
+<li>Chargement de la navigation Rchat partagée depuis la page du jeu.</li>
+<li>Connexion du jeu au système de points Rchat : une récompense est prévue lorsqu'un record est battu.</li>
+<li>Validation renforcée des événements de score et des récompenses pour éviter les attributions non valides.</li>
+</ul><span class="commit">a19de54</span><span class="commit">b89920e</span><span class="commit">6777c11</span><span class="commit">a43da25</span><span class="commit">80f8ace</span>
 </article>
-
-<div class="note"><strong>À propos de cet historique :</strong> seules les mises à jour consignées dans le journal sont présentées ici. Les changements peuvent être déployés progressivement selon le cache du navigateur. Recharge la page si une nouveauté n'apparaît pas encore.</div>
+<article class="release" data-category="fix" data-search="31 décembre jeu1436 compilation publication bundle synchronisation concurrence dépendances Vite esbuild">
+<div class="release-head"><h2>Stabilisation de la publication de Jeu1436</h2><span class="date">31 décembre 2026</span></div><span class="tag">CORRECTIF · BUILD · PUBLICATION</span>
+<ul><li>Alignement de la compilation esbuild avec Vite 8.</li><li>Correction de la synchronisation des fichiers générés afin de préserver les ressources fraîchement compilées.</li><li>Publication rendue plus robuste face aux exécutions concurrentes.</li><li>Relance et reconstruction du bundle statique après correction des dépendances.</li><li>Actualisation du cache de l'application après les changements de navigation.</li></ul>
+<span class="commit">bc9ac4c</span><span class="commit">aa3b030</span><span class="commit">c50ac6f</span><span class="commit">bc7c72e</span><span class="commit">1f0441e</span>
+</article>
+<article class="release" data-category="seo" data-search="31 décembre référencement SEO canonical sitemap indexation description pages privées chat R.R">
+<div class="release-head"><h2>Grand nettoyage du référencement et des URL</h2><span class="date">31 décembre 2026</span></div><span class="tag">RÉFÉRENCEMENT · SEO</span>
+<ul><li>Ajout ou normalisation des URL canoniques sur les pages publiques principales : accueil, chat, conversations, communauté, échecs, défis, événements, IA, labyrinthe, premium, charte, conditions, confidentialité, administration et journal.</li><li>Ajout de descriptions manquantes sur plusieurs pages.</li><li>Nettoyage du sitemap pour ne conserver que les URL publiques et cohérentes.</li><li>Exclusion de l'application de chat en direct et des pages privées profil/widget de l'indexation lorsque nécessaire.</li><li>Harmonisation de l'encodage des URL canoniques et du sitemap, notamment pour R.R.</li><li>Actualisation du cache après les changements SEO.</li></ul>
+<span class="commit">f31a2fb</span><span class="commit">c0d0477</span><span class="commit">91d573b</span><span class="commit">81a5ab6</span><span class="commit">9158846</span><span class="commit">cef9bd1</span>
+</article>
+<article class="release" data-category="fix" data-search="31 décembre profil QR code affichage génération secours fallback cache service worker">
+<div class="release-head"><h2>Correction du QR code de profil</h2><span class="date">31 décembre 2026</span></div><span class="tag">CORRECTION · PROFIL</span><p>Ajout d'un mécanisme de secours pour fiabiliser l'affichage du QR code du profil, puis actualisation du cache de l'application.</p><span class="commit">3f6361a</span><span class="commit">b57d072</span>
+</article>
+<article class="release" data-category="improve" data-search="30 décembre maintenance réouverture bannière chargement script cache">
+<div class="release-head"><h2>Maintenance générale et réouverture de Rchat</h2><span class="date">30 décembre 2026</span></div><span class="tag">MAINTENANCE · FIABILITÉ</span>
+<ul><li>Mise en place d'un contrôle de maintenance global pendant la stabilisation du site.</li><li>Réouverture de Rchat après les opérations de maintenance.</li><li>Ajout d'une bannière de fin de maintenance affichée une seule fois.</li><li>Correction du repli de version du script de maintenance et désactivation de l'overlay de chargement pendant la maintenance.</li><li>Empêchement du lancement de certains scripts communautaires pendant la maintenance.</li></ul>
+<span class="commit">216e073</span><span class="commit">343cd00</span><span class="commit">572eb92</span><span class="commit">be2b873</span>
+</article>
+<article class="release" data-category="fix" data-search="30 décembre service worker PWA cache hors ligne résilience écriture app shell">
+<div class="release-head"><h2>Fiabilisation du cache et du démarrage de l'application</h2><span class="date">30–31 décembre 2026</span></div><span class="tag">CORRECTION · PWA · HORS LIGNE</span><ul><li>Préchargement de scripts versionnés pour améliorer le démarrage hors ligne.</li><li>Correction de la résilience d'écriture du cache du service worker.</li><li>Actualisation du shell de l'application après les changements de maintenance, navigation, SEO et Jeu1436.</li><li>Correction du positionnement du dock de navigation et prévention de l'apparition de docks en double.</li></ul>
+<span class="commit">6fbefad</span><span class="commit">6c10a4e</span><span class="commit">a3a7ff7</span><span class="commit">a832086</span>
+</article>
+<article class="release" data-category="security" data-search="30 décembre sécurité notification push clic origine rchat politique signalement">
+<div class="release-head"><h2>Renforcement de la sécurité des notifications</h2><span class="date">30 décembre 2026</span></div><span class="tag">SÉCURITÉ · NOTIFICATIONS</span><ul><li>Les clics sur les notifications push sont maintenus dans l'origine Rchat.</li><li>Remplacement d'un texte de politique de sécurité provisoire par des indications de signalement privé.</li><li>Clarification de la gestion des erreurs de récompense push et du nettoyage des abonnements.</li></ul><span class="commit">20cdb6d</span><span class="commit">f954e59</span><span class="commit">2ae2496</span>
+</article>
+<article class="release" data-category="improve" data-search="30 décembre accueil annonces communauté fond écran favoris annonces fusionnées">
+<div class="release-head"><h2>Améliorations de l'accueil et de la communauté</h2><span class="date">30 décembre 2026</span></div><span class="tag">AMÉLIORATION · ACCUEIL</span><ul><li>Chargement des annonces communautaires et du fond d'écran sur l'accueil Rchat.</li><li>Correction de l'affichage des favoris enregistrés dans le Hub.</li><li>Fusion des annonces d'accueil qui se chevauchaient dans une bannière unique.</li><li>Conservation de l'annonce historique de lancement sur la page d'accueil uniquement.</li><li>Mise à jour de la navigation partagée sur l'accueil et dans le chat.</li></ul><span class="commit">855070f</span><span class="commit">bed970d</span><span class="commit">7c3d724</span><span class="commit">fa06676</span>
+</article>
+<article class="release" data-category="feature" data-search="29 décembre missions secrètes application installée actions récompenses notifications">
+<div class="release-head"><h2>Missions secrètes dans l'application installée</h2><span class="date">29 décembre 2026</span></div><span class="tag">NOUVEAUTÉ · MISSIONS</span><p>Ajout de missions réservées à l'application installée. Les missions sont déclenchées par des actions réelles, prévues pour ne se valider qu'une seule fois, avec notifications de récompense.</p><span class="commit">25c6a42</span><span class="commit">13de4e7</span><span class="commit">07940b6</span>
+</article>
+<article class="release" data-category="improve" data-search="29 décembre CODE CHAT conversations aperçu interface fiabilité avatars navigation chargement">
+<div class="release-head"><h2>Refonte et stabilisation de CODE CHAT</h2><span class="date">29 décembre 2026</span></div><span class="tag">AMÉLIORATION · MESSAGERIE</span><ul><li>Modernisation de l'interface et amélioration de la fiabilité des conversations.</li><li>Amélioration des aperçus de salons et de la gestion des chargements concurrents.</li><li>Affichage des avatars des membres dans les conversations CODE CHAT.</li><li>Correction de l'affichage des aperçus de salons.</li><li>Amélioration des états de chargement, d'erreur et de l'envoi des messages du chat.</li><li>Adaptations de l'affichage mobile et des notifications animées.</li></ul><span class="commit">e4020d3</span><span class="commit">6499257</span><span class="commit">236fbc2</span><span class="commit">792db41</span><span class="commit">8794469</span>
+</article>
+<article class="release" data-category="feature" data-search="29 décembre profil carte QR scanner caméra partage avatar généré téléchargement">
+<div class="release-head"><h2>Enrichissement des profils et du partage</h2><span class="date">29 décembre 2026</span></div><span class="tag">NOUVEAUTÉ · PROFILS</span><ul><li>Ajout du partage de profil par QR code et d'un scanner utilisant la caméra.</li><li>Ajout de cartes de profil Rchat téléchargeables.</li><li>Création d'avatars générés et personnalisables pour les membres sans photo.</li><li>Affichage des avatars dans les espaces de conversation et ajustement de leur style.</li><li>Application des cadres de profil et thèmes de message Rchat+.</li></ul><span class="commit">b9f3236</span><span class="commit">bd88053</span><span class="commit">b072c80</span><span class="commit">986e68e</span>
+</article>
+<article class="release" data-category="improve" data-search="29 décembre notifications animées Lottie préférences push panneau mobile présence">
+<div class="release-head"><h2>Système de notifications modernisé</h2><span class="date">28–29 décembre 2026</span></div><span class="tag">AMÉLIORATION · NOTIFICATIONS</span><ul><li>Création d'un système partagé de notifications animées avec Lottie.</li><li>Amélioration de l'affichage responsive des notifications et du panneau mobile.</li><li>Ajout de préférences de notifications push et de contrôles d'activation.</li><li>Ajout d'une notification de première arrivée et d'une présence en ligne partagée.</li><li>Clarification de la règle de notification de présence et fiabilisation du bonus d'activation.</li></ul><span class="commit">50adddb</span><span class="commit">0c155d7</span><span class="commit">918492e</span><span class="commit">bae5580</span><span class="commit">b22fd70</span>
+</article>
+<article class="release" data-category="feature" data-search="28 décembre accueil application launcher explorer 12 applications icônes 3D guide">
+<div class="release-head"><h2>Rchat Hub devient un lanceur d'applications</h2><span class="date">27–28 décembre 2026</span></div><span class="tag">NOUVEAUTÉ · INTERFACE</span><ul><li>Refonte de l'accueil sous forme de lanceur d'applications.</li><li>Organisation des modules en catégories et ajout d'un guide d'utilisation intégré.</li><li>Création d'icônes 3D individuelles pour les différents modules : chat, CODE CHAT, communauté, événements, défis, échecs, labyrinthe, labo des billes, RchatIA, profil, Rchat+ et administration.</li><li>Ajout d'une expérience d'accueil distincte pour l'application installée.</li><li>Amélioration de la navigation unifiée Explorer et du dock natif.</li></ul><span class="commit">7b0268e</span><span class="commit">f7b27e3</span><span class="commit">0a6d05a</span><span class="commit">46407ec</span><span class="commit">9eadd00</span>
+</article>
+<article class="release" data-category="feature" data-search="27 décembre échecs multijoueur classement podium points Rchat+ avatars abandon historique">
+<div class="release-head"><h2>Création de l'arène d'échecs multijoueur</h2><span class="date">27–30 décembre 2026</span></div><span class="tag">NOUVEAUTÉ · JEU</span><ul><li>Ajout d'une arène d'échecs multijoueur et de ses accès depuis le Hub, le menu et le chat.</li><li>Ajout d'un classement, d'un podium et de récompenses en points.</li><li>Affichage des points d'échecs et du cube royal dans les profils.</li><li>Amélioration du rendu des pièces néon, des avatars et de l'animation des déplacements.</li><li>Ajout de l'abandon de partie et restauration de l'historique des coups après récupération de file.</li><li>Correction du chargement du moteur, des erreurs de file et du calcul des points en cas de match nul.</li></ul><span class="commit">a1e230a</span><span class="commit">1d77e85</span><span class="commit">e1834c9</span><span class="commit">50bccf0</span><span class="commit">0ef2bba</span>
+</article>
+<article class="release" data-category="fix" data-search="27 décembre iPad tablette mobile responsive catégories destinations overflow scripts javascript">
+<div class="release-head"><h2>Corrections de compatibilité et de navigation</h2><span class="date">26–28 décembre 2026</span></div><span class="tag">CORRECTIF · RESPONSIVE</span><ul><li>Correction du rendu du Hub sur iPad et réparation des catégories et destinations d'applications.</li><li>Corrections de débordements horizontaux, de typographie et de mise en page sur mobile et tablette.</li><li>Correction de plusieurs erreurs JavaScript sur l'accueil, le chat, le labyrinthe et le service worker.</li><li>Correction des icônes d'applications, des compteurs et de sections d'accueil masquées.</li><li>Correction de la normalisation des accents dans l'éditeur de termes de modération.</li><li>Amélioration des commandes tactiles continues sur tablette et mobile.</li></ul><span class="commit">eddc836</span><span class="commit">bb213c0</span><span class="commit">e3db8ae</span><span class="commit">c52c6ec</span><span class="commit">81adc99</span>
+</article>
+<article class="release" data-category="improve" data-search="26 décembre Rchat 4.0 refonte communautaire navigation paysages design">
+<div class="release-head"><h2>Rchat 4.0 : refonte communautaire et visuelle</h2><span class="date">26 décembre 2026</span></div><span class="tag">ÉVOLUTION MAJEURE · RCHAT 4.0</span><p>Évolution de l'identité visuelle, de la navigation et de l'expérience communautaire, avec une présentation plus immersive et des paysages en arrière-plan.</p><span class="commit">9434138</span>
+</article>
+<article class="release" data-category="security" data-search="24 27 décembre sécurité charte communauté signalement politique confidentialité">
+<div class="release-head"><h2>Clarification des règles et de la sécurité communautaire</h2><span class="date">22–27 décembre 2026</span></div><span class="tag">SÉCURITÉ · COMMUNAUTÉ</span><ul><li>Création d'une charte de sécurité communautaire.</li><li>Ajout d'une politique de sécurité et d'indications de signalement.</li><li>Développement des clauses relatives à la communauté et aux responsabilités dans les conditions d'utilisation.</li><li>Amélioration de la navigation dans les pages légales.</li><li>Ajout d'un filtrage de sécurité strict dans CODE CHAT et d'une salle d'accueil temporaire encadrée.</li></ul><span class="commit">9014da9</span><span class="commit">a70c0fd</span><span class="commit">a3a8921</span><span class="commit">0b0ba05</span><span class="commit">5870caa</span>
+</article>
+<article class="release" data-category="feature" data-search="30 novembre R.R moteur recherche carte accès accueil">
+<div class="release-head"><h2>Ajout du raccourci vers R.R</h2><span class="date">30 novembre 2026</span></div><span class="tag">NOUVEAUTÉ · MODULE</span><p>Ajout d'une carte d'accès au moteur de recherche R.R depuis la page d'accueil de Rchat.</p><span class="commit">e0e69e4</span>
+</article>
+</section>
+<div class="empty" id="empty">Aucune modification ne correspond à cette recherche.</div>
+<section class="archive">
+<h2>Archives des évolutions antérieures et fonctionnalités historiques</h2>
+<p>Ces éléments font partie de l'historique de conception et des fonctionnalités décrites au fil de nos échanges. Leur date de première mise en service n'est pas toujours vérifiable à partir des commits actuellement retrouvés ; ils ne sont donc pas artificiellement datés.</p>
+<ul>
+<li><strong>Messagerie :</strong> chat général, conversations et messages privés, salons, CODE CHAT, aperçu des salons, présence en ligne, avatars et outils de modération.</li>
+<li><strong>Profils :</strong> profils membres, biographies, avatars personnalisés, informations de compte et éléments de personnalisation.</li>
+<li><strong>Communauté :</strong> publications, commentaires, réactions, annonces et espaces communautaires.</li>
+<li><strong>Événements et défis :</strong> événements communautaires, inscriptions, défis et suivi des participations.</li>
+<li><strong>Rchat+ :</strong> formule mensuelle attribuée manuellement par l'administration, avec avantages de personnalisation, badge, effets et options de profil ou de messages.</li>
+<li><strong>RchatIA :</strong> espace IA distinct, avec accès et quotas prévus selon le statut du compte ; les secrets de service restent côté serveur.</li>
+<li><strong>Jeux et activités :</strong> labyrinthe, échecs, labo des billes et autres modules de jeu intégrés progressivement au Hub.</li>
+<li><strong>Administration :</strong> espace de gestion, rôles du personnel, modération et contrôle des accès.</li>
+</ul>
+</section>
+<div class="note"><strong>Comment lire cet historique :</strong> les références courtes affichées sous certaines entrées correspondent aux commits GitHub qui documentent les changements. Plusieurs commits techniques rapprochés (cache, compilation ou publication) sont regroupés sous une même évolution fonctionnelle pour garder le journal lisible. Cet historique sera complété au fil des prochains changements ; il ne prétend pas reconstituer des dates anciennes qui ne sont pas établies.</div>
 </main>
 <footer>© <span id="year"></span> Rchat · <a href="index.html">Retour à l'accueil</a> · <a href="confidentialite.html">Confidentialité</a> · <a href="conditions.html">Conditions d'utilisation</a></footer>
-<script>document.getElementById('year').textContent=new Date().getFullYear()</script>
-</body></html>
+<script>
+document.getElementById('year').textContent=new Date().getFullYear();
+const search=document.getElementById('search');
+const buttons=[...document.querySelectorAll('[data-filter]')];
+const cards=[...document.querySelectorAll('.release')];
+const empty=document.getElementById('empty');
+let active='all';
+function applyFilters(){
+ const q=search.value.trim().toLocaleLowerCase('fr');
+ let visible=0;
+ cards.forEach(card=>{
+  const category=card.dataset.category||'';
+  const hay=(card.innerText+' '+(card.dataset.search||'')).toLocaleLowerCase('fr');
+  const matchCategory=active==='all'||category===active;
+  const matchText=!q||hay.includes(q);
+  const show=matchCategory&&matchText;
+  card.hidden=!show;
+  if(show)visible++;
+ });
+ empty.style.display=visible?'none':'block';
+}
+buttons.forEach(button=>button.addEventListener('click',()=>{
+ active=button.dataset.filter;
+ buttons.forEach(b=>b.setAttribute('aria-pressed',String(b===button)));
+ applyFilters();
+}));
+search.addEventListener('input',applyFilters);
+</script>
+</body>
+</html>
