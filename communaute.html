@@ -74,9 +74,9 @@ function makePostCard(post,comments,reactions){
  const ownReaction=reactions.find(r=>r.post_id===post.id&&r.user_id===user.id);
  const actions=el("div",undefined,"post-actions"),like=el("button",undefined,"like-button"+(ownReaction?" active":""));like.type="button";like.setAttribute("aria-pressed",ownReaction?"true":"false");like.setAttribute("aria-label",ownReaction?"Retirer ton J’aime":"Aimer cette publication");const heart=el("span",ownReaction?"♥":"♡","heart");heart.setAttribute("aria-hidden","true");like.append(heart,el("span","J’aime"),el("span",String(reactions.length)));like.addEventListener("click",async()=>{if(like.disabled)return;like.disabled=true;await toggleReaction(post.id,ownReaction);like.disabled=false;});actions.append(like,el("span",comments.length+" commentaire"+(comments.length>1?"s":""),"sub"));card.append(actions);
  const commentBox=el("div",undefined,"comments");
- for(const comment of comments.slice(-4)){
-  const c=el("div",undefined,"comment"),p=profileCache[comment.author_id]||{};c.append(el("strong",p.username||"Membre"),el("p",comment.content));commentBox.append(c);
- }
+ const visibleComments=comments.slice(-4),olderComments=comments.slice(0,-4),commentNodes=[];
+ for(const comment of comments){const node=el("div",undefined,"comment"),p=profileCache[comment.author_id]||{};node.append(el("strong",p.username||"Membre"),el("p",comment.content));if(olderComments.includes(comment))node.hidden=true;commentNodes.push(node);commentBox.append(node);}
+ if(olderComments.length){const more=el("button","Afficher les "+olderComments.length+" commentaires précédents","btn secondary");more.type="button";more.addEventListener("click",()=>{commentNodes.forEach(node=>node.hidden=false);more.remove();});commentBox.insertBefore(more,commentNodes[0]);}
  const form=el("form",undefined,"comment-form"),input=el("input");input.type="text";input.maxLength=700;input.placeholder="Écrire un commentaire…";input.required=true;const send=el("button","Répondre");send.type="submit";form.append(input,send);form.addEventListener("submit",async e=>{e.preventDefault();const content=input.value.trim();if(!content)return;send.disabled=true;const {error}=await db.from("rchat3_post_comments").insert({post_id:post.id,author_id:user.id,content});send.disabled=false;if(error){toast("Commentaire impossible : "+error.message);return;}input.value="";await loadFeed();});commentBox.append(form);card.append(commentBox);return card;
 }
 async function loadFeed(){
@@ -124,7 +124,7 @@ async function start(){
  const access=await verifyAccess(session.user.id);if(!access.ok){$("gateText").textContent=access.message;return;}
  user=session.user;const {data:staff}=await db.from("rchat3_staff").select("role").eq("user_id",user.id).maybeSingle();staffRole=["admin","moderator","moderateur"].includes(String(staff?.role||"").toLowerCase());
  $("gate").hidden=true;$("app").hidden=false;await loadFeed();
- if(live)await db.removeChannel(live);live=db.channel("rchat4-community-feed").on("postgres_changes",{event:"*",schema:"public",table:"rchat3_posts"},loadFeed).on("postgres_changes",{event:"*",schema:"public",table:"rchat3_post_comments"},loadFeed).on("postgres_changes",{event:"*",schema:"public",table:"rchat3_post_reactions"},loadFeed).on("postgres_changes",{event:"*",schema:"public",table:"rchat3_post_reactions"},loadFeed).subscribe();
+ if(live)await db.removeChannel(live);live=db.channel("rchat4-community-feed").on("postgres_changes",{event:"*",schema:"public",table:"rchat3_posts"},loadFeed).on("postgres_changes",{event:"*",schema:"public",table:"rchat3_post_comments"},loadFeed).on("postgres_changes",{event:"*",schema:"public",table:"rchat3_post_reactions"},loadFeed).subscribe();
 }
 db.auth.onAuthStateChange((event)=>{if(event==="SIGNED_OUT"){if(live)db.removeChannel(live);location.href="chat.html"}});
 start();
