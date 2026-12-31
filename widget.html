@@ -27,7 +27,7 @@ main{width:min(100%,520px);margin:0 auto;padding:24px 0 34px}.top{display:flex;a
 <section class="hero">
 <div class="eyebrow">Ton espace, en un geste</div>
 <h1>Tout Rchat.<br><span style="background:linear-gradient(90deg,#91c8ff,#c1a3ff,#75e8e4);background-clip:text;color:transparent">À portée de main.</span></h1>
-<p>Retrouve tes espaces préférés depuis ce tableau de bord compact, pensé pour l’iPhone.</p>
+<p>Retrouve tes espaces préférés depuis ce tableau de bord compact, pensé pour le mobile et Android.</p>
 <div class="actions">
 <a class="action" href="./chat.html"><span class="ico">💬</span>Discussions</a>
 <a class="action" href="./evenements-communautaires.html"><span class="ico">🎉</span>Évènements</a>
@@ -38,20 +38,20 @@ main{width:min(100%,520px);margin:0 auto;padding:24px 0 34px}.top{display:flex;a
 </div>
 </section>
 <div class="section-title">Accès rapide</div>
-<section class="card">
-<div class="status"><span class="dot"></span><div><strong>Ton tableau de bord est prêt</strong><small>Les raccourcis ouvrent les pages Rchat.</small></div><button class="refresh" id="refresh" type="button">Actualiser</button></div>
-<p class="note" id="updated">Aucune statistique inventée : les informations de présence et les messages privés restent dans les espaces sécurisés de Rchat.</p>
-</section>
-<section class="install" id="install">
-<h2>Ajouter Rchat à l’écran d’accueil</h2>
-<p>Dans Safari, touche <b>Partager</b>, puis <b>Sur l’écran d’accueil</b>, et enfin <b>Ajouter</b>. Cette page s’ouvrira alors comme un raccourci indépendant.</p>
-</section>
+<section class="card"><div class="status"><span class="dot"></span><div><strong>Ton tableau de bord est prêt</strong><small>Les raccourcis ouvrent les pages Rchat.</small></div></div><p class="note">Les informations de présence et les messages privés restent dans les espaces sécurisés de Rchat.</p></section>
+<div class="section-title">Tes favoris</div><section class="card" id="favorites"><p class="note">Ajoute tes pages préférées avec ☆ depuis les raccourcis.</p></section>
+<section class="install" id="install"><h2>Installer Rchat sur ton téléphone</h2><p id="installHelp">Android : ouvre le menu ⋮ de Chrome, puis choisis <b>Installer l’application</b> ou <b>Ajouter à l’écran d’accueil</b>. Confirme l’installation. Sur iPhone : touche <b>Partager</b>, puis <b>Sur l’écran d’accueil</b>.</p></section>
 <footer class="bottom"><span>Rchat · Hub communautaire</span><a href="./index.html">Retour à l’accueil ↗</a></footer>
 </main>
 <script>
-const ua=navigator.userAgent.toLowerCase(),ios=/iphone|ipad|ipod/.test(ua)||(navigator.platform==="MacIntel"&&navigator.maxTouchPoints>1),standalone=matchMedia("(display-mode:standalone)").matches||navigator.standalone===true;
-if(ios&&!standalone)document.getElementById("install").style.display="block";
-document.getElementById("refresh").addEventListener("click",()=>{document.getElementById("updated").textContent="Tableau de bord actualisé · "+new Intl.DateTimeFormat("fr-FR",{hour:"2-digit",minute:"2-digit"}).format(new Date())});
+const ua=navigator.userAgent.toLowerCase(),ios=/iphone|ipad|ipod/.test(ua)||(navigator.platform==="MacIntel"&&navigator.maxTouchPoints>1),android=/android/.test(ua),standalone=matchMedia("(display-mode:standalone)").matches||navigator.standalone===true;
+if((ios||android)&&!standalone)document.getElementById("install").style.display="block";
+const links=[...document.querySelectorAll(".actions .action")].map(a=>({href:a.getAttribute("href"),label:a.textContent.trim(),icon:a.querySelector(".ico")?.textContent||"☆"}));
+const favKey="rchat-widget-favorites-v1";let favorites=[];try{favorites=JSON.parse(localStorage.getItem(favKey)||"[]").filter(x=>links.some(l=>l.href===x));}catch{favorites=[];}
+function saveFavorites(){localStorage.setItem(favKey,JSON.stringify(favorites));renderFavorites();}
+function renderFavorites(){const box=document.getElementById("favorites");box.replaceChildren();if(!favorites.length){const p=document.createElement("p");p.className="note";p.textContent="Aucun favori pour le moment. Utilise ☆ sur un raccourci pour l’ajouter ici.";box.append(p);return;}const list=document.createElement("div");list.className="actions";for(const href of favorites){const item=links.find(x=>x.href===href);if(!item)continue;const a=document.createElement("a");a.className="action";a.href=item.href;const ico=document.createElement("span");ico.className="ico";ico.textContent=item.icon;a.append(ico,document.createTextNode(item.label));list.append(a);}box.append(list);}
+for(const a of document.querySelectorAll(".actions .action")){const b=document.createElement("button");b.type="button";b.className="refresh";b.textContent=favorites.includes(a.getAttribute("href"))?"★":"☆";b.setAttribute("aria-label","Ajouter ou retirer des favoris : "+a.textContent.trim());b.addEventListener("click",()=>{const href=a.getAttribute("href");favorites=favorites.includes(href)?favorites.filter(x=>x!==href):[...favorites,href];saveFavorites();b.textContent=favorites.includes(href)?"★":"☆";});a.append(b);}
+renderFavorites();
 if("serviceWorker"in navigator&&location.protocol.startsWith("http"))addEventListener("load",()=>navigator.serviceWorker.register("./sw.js").catch(()=>{}));
 </script>
 <script src="rchat-navigation.js" defer></script>
