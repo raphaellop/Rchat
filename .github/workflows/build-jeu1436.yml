@@ -23,13 +23,13 @@ jobs:
           npm run build
       - name: Publish into GitHub Pages root
         run: |
-          mkdir -p jeu1436
-          rm -rf jeu1436/*
-          cp -R game-source/jeu1436/dist/. jeu1436/
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git fetch --no-tags origin main
           git reset --hard origin/main
+          mkdir -p jeu1436
+          rm -rf jeu1436/*
+          cp -R game-source/jeu1436/dist/. jeu1436/
           git add jeu1436/ game-source/jeu1436/package-lock.json
           if git diff --cached --quiet; then exit 0; fi
           git commit -m "build: publish Jeu1436 game bundle"
