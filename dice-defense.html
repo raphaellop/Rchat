@@ -271,6 +271,140 @@ button:focus-visible,a:focus-visible{outline:3px solid #ffe2a1;outline-offset:3p
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{transition:none!important;animation:none!important}}
 </style>
 
+
+<style id="dice-defense-ultimate-theme">
+/* ROYAUME ARC-EN-CIEL — refonte visuelle globale */
+:root{
+ --realm-a:#27d7d0;--realm-b:#a76bff;--realm-c:#ffbd62;
+ --ui-ink:#f7f8ff;--ui-muted:#b8c5e8;--ui-panel:rgba(15,22,51,.88);
+ --ui-edge:rgba(132,157,255,.38);
+}
+html{background:#080b20}
+body{
+ color:var(--ui-ink);
+ background:
+  radial-gradient(ellipse at 12% 5%,color-mix(in srgb,var(--realm-a) 28%,transparent),transparent 34%),
+  radial-gradient(ellipse at 88% 12%,color-mix(in srgb,var(--realm-b) 30%,transparent),transparent 36%),
+  radial-gradient(ellipse at 52% 100%,color-mix(in srgb,var(--realm-c) 15%,transparent),transparent 38%),
+  linear-gradient(145deg,#080b20 0%,#111334 48%,#071c2b 100%);
+ background-attachment:fixed;
+}
+body:before{
+ content:"";position:fixed;inset:-35%;pointer-events:none;z-index:-1;
+ background:conic-gradient(from 30deg,transparent 0 24%,#3b55a522 30%,transparent 38% 58%,#13b8a522 66%,transparent 74%);
+ filter:blur(75px);animation:realmDrift 28s linear infinite;
+}
+@keyframes realmDrift{to{transform:rotate(360deg)}}
+.topbar{
+ border:1px solid #9daaff55!important;border-radius:22px!important;
+ background:linear-gradient(115deg,#18254beF,#352052eF 52%,#124353eF)!important;
+ box-shadow:0 18px 48px #02051588,inset 0 1px #ffffff2b!important;
+ backdrop-filter:blur(18px);
+}
+.logo{
+ background:linear-gradient(145deg,#35d9db,#6868ed 52%,#c16bff)!important;
+ border:2px solid #e8f4ff!important;border-radius:17px!important;
+ box-shadow:0 0 0 5px #7b8cff20,0 8px 26px #4e8dff66!important;
+}
+h1{color:#fff!important;text-shadow:0 2px 18px #8e9cff88!important}
+.subtitle{color:#c8d8ff!important}
+.main-panel,.side-panel{
+ background:linear-gradient(145deg,rgba(23,31,69,.94),rgba(12,20,47,.96) 58%,rgba(24,18,57,.94))!important;
+ border:1px solid var(--ui-edge)!important;border-radius:24px!important;
+ box-shadow:0 22px 65px #02051499,inset 0 1px #ffffff1b!important;
+ backdrop-filter:blur(16px);
+}
+.game-head{background:linear-gradient(110deg,#182c51,#30204e 55%,#124451)!important;border-color:#8194ed44!important}
+.stat{
+ position:relative;overflow:hidden;border:1px solid #7e91df55!important;
+ border-radius:15px!important;background:linear-gradient(145deg,#253a66dd,#25204cdd)!important;
+ box-shadow:inset 0 1px #ffffff20,0 5px 15px #02071955!important;
+}
+.stat:before{content:"";position:absolute;inset:0 0 auto;height:2px;background:linear-gradient(90deg,var(--realm-a),var(--realm-b),var(--realm-c));opacity:.9}
+.stat-label{color:#c5d4fa!important}
+.stat-value{color:#fff!important;text-shadow:0 2px 12px #a5baff44}
+.stat:nth-child(1){background:linear-gradient(145deg,#582b53,#382044)!important}
+.stat:nth-child(2){background:linear-gradient(145deg,#665027,#342a4b)!important}
+.stat:nth-child(3){background:linear-gradient(145deg,#214d70,#27244e)!important}
+.stat:nth-child(4){background:linear-gradient(145deg,#69334b,#342044)!important}
+.stat:nth-child(5){background:linear-gradient(145deg,#245a62,#22264e)!important}
+.stat:nth-child(6){background:linear-gradient(145deg,#4c3b78,#25214c)!important}
+#hud{padding:10px 12px;margin-top:10px;border:1px solid #7e91df55;border-radius:15px;background:linear-gradient(110deg,#162d4cbb,#30204abb)}
+#hud .wave-row{color:#e1e9ff!important}
+#hud .progress{height:11px!important;background:#090f2a!important;border:1px solid #8295dc55}
+#hud .progress span{background:linear-gradient(90deg,#21d6c6,#438cff,#a66cff,#ffb75e)!important;box-shadow:0 0 12px #62aaff99}
+#perkChips span{background:linear-gradient(110deg,#124d56,#44306c)!important;border:1px solid #6be4dc88!important;color:#eaffff!important}
+.board-wrap{background:linear-gradient(145deg,#102d48,#202052 55%,#45234f)!important;border-color:#8b9cf055!important}
+canvas{
+ border:3px solid #8298ed!important;border-radius:20px!important;
+ background:#102344!important;
+ box-shadow:0 0 0 5px #9d7aff18,0 0 35px #438dff30,0 16px 36px #0008!important;
+}
+.board-hint{color:#d6e2ff!important}
+.controls{background:linear-gradient(100deg,#111b3a,#281d48)!important;border-color:#8290d044!important}
+.action,.action.primary,.action.gold{
+ min-height:56px;border:1px solid #ffffff35!important;border-radius:15px!important;
+ color:#fff!important;font-weight:800!important;
+ box-shadow:0 5px 0 #070b20aa,inset 0 1px #ffffff42,0 7px 18px #0004!important;
+ text-shadow:0 1px 3px #0008;
+}
+.action:hover:not(:disabled){filter:brightness(1.18) saturate(1.2)!important;transform:translateY(-3px)!important;box-shadow:0 8px 0 #070b20aa,inset 0 1px #ffffff55,0 12px 25px #0006!important}
+.action:active:not(:disabled){transform:translateY(2px)!important;box-shadow:0 2px 0 #070b20aa!important}
+.action.primary,#summon{background:linear-gradient(130deg,#08aebc,#3979e8 55%,#7951cf)!important}
+.action.gold,#upgrade{background:linear-gradient(130deg,#e59b35,#d65c68 55%,#8d4eb0)!important}
+#reroll{background:linear-gradient(130deg,#087d77,#277bc0 55%,#5548aa)!important}
+#pause{background:linear-gradient(130deg,#4c5d89,#6652a2)!important}
+#speed{background:linear-gradient(130deg,#3b67a9,#367db4,#594eaa)!important}
+#restart{background:linear-gradient(130deg,#873e67,#a34864,#5c3d89)!important}
+#freeze{background:linear-gradient(130deg,#147fba,#4e6fdf,#8659c8)!important}
+#sell{background:linear-gradient(130deg,#c17b2e,#b94e62,#784c9c)!important}
+#mine{background:linear-gradient(130deg,#287f5d,#9a8b37,#b86a36)!important}
+#meteor{background:linear-gradient(130deg,#f36c35,#ce3e78,#7845bd)!important}
+.action:disabled{filter:saturate(.45)!important;opacity:.48!important}
+.message{background:linear-gradient(90deg,#123b50,#30204e,#4b2948)!important;color:#f4f4ff!important;border-top:1px solid #8e8ce655!important}
+.side-panel{padding:16px!important}
+#tabs{gap:8px!important}
+#tabs button,.meta-tab{
+ border:1px solid #8797df66!important;border-radius:12px!important;
+ background:linear-gradient(135deg,#1d3158,#35234f)!important;color:#e6eaff!important;
+}
+#tabs button[aria-pressed=true],.meta-tab.active{
+ background:linear-gradient(120deg,#0db5b7,#526ce1 55%,#a14fc1)!important;
+ border-color:#a9f5ff!important;box-shadow:0 0 20px #5ad7ff44!important;
+}
+.section{background:linear-gradient(145deg,#172b4caa,#291d48aa)!important;border:1px solid #7284ce44!important;border-radius:16px!important;padding:12px!important}
+.section h2{color:#ffe09a!important;text-shadow:0 2px 12px #ffb84b33}
+.element-card,.meta-card{
+ border:1px solid #8195dc66!important;border-radius:14px!important;
+ box-shadow:inset 0 1px #ffffff20,0 6px 16px #02071944!important;
+ transition:transform .18s ease,border-color .18s ease,filter .18s ease;
+}
+.element-card:hover,.meta-card:hover{transform:translateY(-2px);border-color:#b7c9ff!important;filter:brightness(1.12)}
+.element-card:nth-child(4n+1){background:linear-gradient(145deg,#164f70,#27366c)!important}
+.element-card:nth-child(4n+2){background:linear-gradient(145deg,#713d52,#38285e)!important}
+.element-card:nth-child(4n+3){background:linear-gradient(145deg,#58417e,#263c70)!important}
+.element-card:nth-child(4n){background:linear-gradient(145deg,#176354,#25436c)!important}
+.element-card.locked{filter:saturate(.55) brightness(.78)}
+.element-card button,.meta-card button{border:1px solid #ffffff45!important;border-radius:10px!important;background:linear-gradient(110deg,#276c9b,#604b9d)!important}
+.element-card button.equipped{background:linear-gradient(110deg,#12856e,#2c9b83)!important;border-color:#75f0c4!important}
+.tip,.dice-info{background:linear-gradient(130deg,#153b50,#2c2452)!important;border:1px solid #7893d766!important;border-radius:13px!important}
+.progress span,.meta-bar span{background:linear-gradient(90deg,#20dbc3,#478dff,#bd69ff,#ffc45e)!important}
+.toast{background:linear-gradient(120deg,#183c59,#3a245d)!important;border:1px solid #9db2ff!important;box-shadow:0 12px 35px #0009,0 0 25px #7d72ff33!important}
+.modal{background:linear-gradient(145deg,#1c3760,#39234f 65%,#153d4b)!important;border:2px solid #b5a2ff!important}
+#realmBadge{
+ display:inline-flex;align-items:center;gap:6px;padding:8px 11px;border-radius:12px;
+ border:1px solid #9bafff77;background:linear-gradient(110deg,#1c4760,#49316c);
+ color:#fff;font-size:11px;font-weight:800;letter-spacing:.25px;box-shadow:inset 0 1px #ffffff22;
+}
+@media(max-width:820px){.section{margin-bottom:10px!important}.side-panel{gap:10px}}
+@media(max-width:520px){.topbar{padding:10px!important}.logo{width:44px!important;height:44px!important}.section{padding:10px!important}.action{min-height:54px!important}}
+@media(prefers-reduced-motion:no-preference){
+ .stat:before{background-size:200% 100%;animation:statRainbow 5s linear infinite}
+ @keyframes statRainbow{to{background-position:200% 0}}
+ .element-card:hover{box-shadow:0 0 22px #8caaff33!important}
+}
+</style>
+
 </head>
 <body>
 <main class="app">
@@ -4197,6 +4331,26 @@ const _r2=reset;reset=function(){let s=null;if(firstRun){try{s=JSON.parse(localS
  mines=[];placing=false;ev=null;hero=null;_r2();
  if(s&&Array.isArray(s.dice)&&s.hero){({dice,wave,hp,coins,kills,power,summonCost,upgradeCost,rerollCost,perks,meteor,mines,hero}=s);remaining=spawnTotal=7+wave;banner={t:2,s:`REPRISE · VAGUE ${wave}`};say('Partie reprise au début de la vague.');updateUI()}
  else chooseHero()};
+
+/* ═══ RÉALM DYNAMIQUE + MICRO-INTERACTIONS ═══ */
+const realmBadge=document.createElement('span');
+realmBadge.id='realmBadge';
+realmBadge.textContent='🌿 Tapis vert';
+$('sound').before(realmBadge);
+let lastRealm='';
+const _ultimateTick=tick;
+tick=function(dt){
+ _ultimateTick(dt);
+ const current=world();
+ if(current[0]!==lastRealm){
+  lastRealm=current[0];
+  realmBadge.textContent=({ 'Tapis vert':'🌿','Nuit étoilée':'🌌','Terre de lave':'🌋','Banquise':'❄️'}[current[0]]||'✨')+' '+current[0];
+  document.documentElement.style.setProperty('--realm-a',current[1]);
+  document.documentElement.style.setProperty('--realm-b',current[2]);
+  toast('Nouveau royaume : '+current[0]);
+ }
+};
+
 loadMeta();
 
 attachMetaTabs();grantDailyReward();renderDice();renderCollection();renderMeta();reset();
