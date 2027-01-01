@@ -1,0 +1,4088 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#090f20">
+<title>Dice Defense — Royaume des dés</title>
+<style>
+:root{color-scheme:dark;--bg:#080e1d;--panel:#111b31;--panel2:#17243d;--line:#2b3c5d;--muted:#9aabc9;--text:#f4f7ff;--cyan:#69d7ff;--violet:#9b83ff;--gold:#ffd36b;--green:#65e6ad;--danger:#ff718c}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;padding:clamp(10px,2.5vw,28px);font-family:Inter,ui-sans-serif,system-ui,-apple-system,Segoe UI,sans-serif;color:var(--text);background:radial-gradient(ellipse at 15% 0%,#263b70 0,transparent 38%),radial-gradient(ellipse at 100% 30%,#34245e 0,transparent 32%),linear-gradient(145deg,#080e1d,#0b1327 55%,#090f20)}
+button{font:inherit}
+.app{width:min(1120px,100%);margin:auto}
+.topbar{display:flex;align-items:center;justify-content:space-between;gap:14px;margin:0 0 16px}
+.brand{display:flex;align-items:center;gap:12px}
+.logo{width:48px;height:48px;border-radius:16px;display:grid;place-items:center;font-size:26px;background:linear-gradient(145deg,#6e82ff,#a45dff);box-shadow:0 8px 30px #776cff55}
+h1{font-size:clamp(21px,4vw,30px);margin:0;letter-spacing:-.7px}
+.subtitle{font-size:12px;color:var(--muted);margin-top:3px}
+.top-actions{display:flex;gap:8px;flex-wrap:wrap}
+.icon-btn,.small-btn{border:1px solid var(--line);background:#17243dcc;color:var(--text);border-radius:12px;padding:9px 12px;cursor:pointer}
+.icon-btn:hover,.small-btn:hover{border-color:#7188c4;background:#203253}
+.layout{display:grid;grid-template-columns:minmax(0,1fr) 290px;gap:16px;align-items:start}
+.main-panel,.side-panel{background:linear-gradient(160deg,#14213aee,#0e182cee);border:1px solid #2c3e60;border-radius:22px;box-shadow:0 18px 55px #0005;overflow:hidden}
+.game-head{padding:15px 16px 12px;border-bottom:1px solid #293957}
+.stats{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:8px}
+.stat{background:#1b2a46;border:1px solid #304464;border-radius:13px;padding:9px 10px;min-width:0}
+.stat-label{font-size:10px;text-transform:uppercase;letter-spacing:.8px;color:#aab9d5}
+.stat-value{font-size:20px;font-weight:800;margin-top:2px;white-space:nowrap}
+.stat-value small{font-size:11px;color:var(--muted);font-weight:600}
+.board-wrap{padding:12px;position:relative}
+canvas{display:block;width:100%;height:auto;max-height: min(72vh,720px);object-fit:contain;background:#111d34;border:1px solid #304565;border-radius:16px;touch-action:manipulation}
+.board-hint{display:flex;justify-content:space-between;gap:10px;color:var(--muted);font-size:11px;padding:0 4px 2px}
+.controls{padding:12px 14px 15px;border-top:1px solid #293957;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.action{border:1px solid #5069a2;border-radius:13px;padding:11px 8px;color:white;font-size:13px;font-weight:800;background:linear-gradient(145deg,#365ba7,#293f79);cursor:pointer;transition:transform .15s,border-color .15s,filter .15s}
+.action:hover:not(:disabled){filter:brightness(1.15);transform:translateY(-1px);border-color:#9bb4ff}
+.action:active:not(:disabled){transform:translateY(1px)}
+.action.primary{background:linear-gradient(145deg,#8965ee,#5a48bd);border-color:#a48aff}
+.action.gold{background:linear-gradient(145deg,#a87835,#73502b);border-color:#d6a957}
+.action:disabled{opacity:.42;cursor:not-allowed;filter:grayscale(.4)}
+.message{margin:0;padding:11px 15px;min-height:43px;background:#0d172b;color:#c5d3ed;font-size:12px;border-top:1px solid #253653}
+.side-panel{padding:15px}
+.side-panel h2{font-size:15px;margin:0 0 10px}
+.section{padding-bottom:14px;margin-bottom:14px;border-bottom:1px solid #2a3b59}
+.section:last-child{border:0;margin:0;padding:0}
+.dice-list{display:grid;grid-template-columns:1fr 1fr;gap:7px}
+.collection{display:grid;grid-template-columns:1fr 1fr;gap:7px}
+.element-card{border:1px solid #344967;background:#172640;border-radius:12px;padding:8px;min-width:0}
+.element-card.locked{opacity:.72;background:#111c30}
+.element-top{display:flex;align-items:center;gap:7px;margin-bottom:5px}
+.element-top .dice-icon{width:27px;height:27px;font-size:15px}
+.element-card b{font-size:11px;display:block}
+.element-card small{font-size:9px;color:#aabbd8;display:block;line-height:1.35;min-height:25px}
+.element-card button{width:100%;margin-top:7px;border:1px solid #536c9c;background:#2c4777;color:#fff;border-radius:8px;padding:6px 4px;font-size:10px;font-weight:800;cursor:pointer}
+.element-card button:disabled{opacity:.4;cursor:not-allowed}
+.element-card button.equipped{background:#23664e;border-color:#4bc69a}
+.dice-info{background:#1a2944;border:1px solid #304363;border-radius:12px;padding:9px;display:flex;gap:8px;align-items:center;font-size:11px}
+.dice-icon{width:30px;height:30px;border-radius:9px;display:grid;place-items:center;font-size:17px;flex:none}
+.dice-info b{display:block;font-size:12px;margin-bottom:2px}
+.muted{color:var(--muted)}
+.tip{font-size:11px;color:#b8c8e5;line-height:1.55;background:#172640;border:1px solid #2d4366;border-radius:12px;padding:10px}
+.progress{height:7px;background:#263653;border-radius:10px;overflow:hidden;margin:7px 0}
+.progress span{display:block;height:100%;width:0;background:linear-gradient(90deg,#61d7ff,#9d83ff);border-radius:10px;transition:width .2s}
+.wave-row{display:flex;justify-content:space-between;align-items:center;font-size:11px;color:var(--muted)}
+.toast{position:fixed;left:50%;bottom:22px;transform:translate(-50%,20px);opacity:0;pointer-events:none;background:#172744;border:1px solid #5b75a7;color:white;padding:11px 16px;border-radius:13px;box-shadow:0 10px 35px #0008;font-size:13px;transition:.22s;z-index:5;max-width:90vw;text-align:center}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+.modal-backdrop{position:fixed;inset:0;background:#030713c9;display:none;place-items:center;padding:18px;z-index:10;backdrop-filter:blur(8px)}
+.modal-backdrop.open{display:grid}
+.modal{width:min(420px,100%);background:linear-gradient(150deg,#1a2a49,#101a30);border:1px solid #50658e;border-radius:20px;padding:22px;text-align:center;box-shadow:0 25px 80px #0009}
+.modal h2{margin:0 0 8px;font-size:24px}.modal p{color:#bdcbe5;font-size:13px;line-height:1.5}
+.modal-actions{display:flex;gap:8px;margin-top:16px}.modal-actions button{flex:1}
+button:focus-visible{outline:3px solid #9edfff;outline-offset:3px}
+@media(max-width:820px){.layout{grid-template-columns:1fr}.side-panel{display:grid;grid-template-columns:1fr 1fr;gap:14px}.section{margin:0;padding:0;border:0}.section:last-child{grid-column:1/-1}.board-wrap{padding:9px}}
+@media(max-width:520px){.stats{grid-template-columns:repeat(3,1fr)}body{padding:9px}.topbar{align-items:flex-start}.subtitle{max-width:190px}.stats{grid-template-columns:repeat(2,1fr)}.stat-value{font-size:18px}.controls{grid-template-columns:repeat(2,minmax(0,1fr))}.action{padding:12px 7px}.side-panel{display:block}.section{padding-bottom:13px;margin-bottom:13px;border-bottom:1px solid #2a3b59}.board-hint{font-size:10px}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;transition:none!important;animation:none!important}}
+
+/* ──────────────────────────────────────────────────────────────────────────
+   DICE DEFENSE: interface des systèmes de progression étendus
+   ────────────────────────────────────────────────────────────────────────── */
+.meta-tabs{display:flex;gap:6px;flex-wrap:wrap;margin:0 0 10px}
+.meta-tab{border:1px solid #3a5074;background:#14223a;color:#c9d8f2;border-radius:9px;padding:7px 9px;font-size:10px;font-weight:800;cursor:pointer}
+.meta-tab.active{background:linear-gradient(130deg,#5b68bd,#7652b8);border-color:#a8a4ff;color:#fff}
+.meta-view{display:none}.meta-view.active{display:block}
+.meta-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}
+.meta-card{background:#172640;border:1px solid #304767;border-radius:11px;padding:9px;min-width:0}
+.meta-card h3{font-size:11px;margin:0 0 4px;color:#f3f6ff}
+.meta-card p{font-size:10px;line-height:1.4;color:#aebfdd;margin:0 0 7px}
+.meta-card .meta-foot{display:flex;justify-content:space-between;align-items:center;gap:5px;font-size:9px;color:#aabbd8}
+.meta-card button{border:1px solid #506b9c;background:#2c4777;color:#fff;border-radius:8px;padding:6px 8px;font-size:10px;font-weight:800;cursor:pointer}
+.meta-card button:disabled{opacity:.42;cursor:not-allowed}
+.meta-card.done{border-color:#3e9b7c;background:#142d34}
+.meta-bar{height:5px;background:#293b59;border-radius:9px;overflow:hidden;margin:6px 0}
+.meta-bar span{display:block;height:100%;background:linear-gradient(90deg,#61d7ff,#9d83ff);border-radius:9px}
+.meta-statline{display:flex;justify-content:space-between;font-size:10px;color:#aebfdd;margin:4px 0}
+.relic-rarity{font-size:9px;font-weight:900;text-transform:uppercase;letter-spacing:.6px}
+.collection{max-height:420px;overflow:auto;padding-right:2px}
+.meta-grid .meta-card button{width:100%;margin-top:5px}
+@media(max-width:520px){.meta-grid{grid-template-columns:1fr 1fr}.meta-card{padding:7px}.meta-card p{font-size:9px}}
+
+@media(max-width:820px),(min-height:901px){.controls,.controls{grid-template-columns:repeat(5,1fr)}#meteor,#freeze,#sell,#mine{grid-column:auto!important}}
+</style>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--line:#6d5232;--muted:#cdb99a;--text:#fff4dc;--brass:#e0b25c}
+body{font-family:Fredoka,ui-rounded,system-ui,sans-serif;background:radial-gradient(ellipse at top,#4a2c22,#1a100e 70%) fixed;padding:12px}
+.app{width:min(1180px,100%)}.logo{background:var(--brass);border-radius:12px;transform:rotate(-8deg);box-shadow:0 5px 0 #8a6428}h1{color:var(--brass);letter-spacing:0;text-shadow:0 3px 0 #0008}
+.layout{grid-template-columns:minmax(0,1fr) 320px}
+.main-panel,.side-panel{background:#2a1b16;border:2px solid var(--line);box-shadow:inset 0 1px #ffffff18,0 18px 40px #0007}
+.game-head,.controls{border-color:#523a26}.game-head{padding:10px}
+.stats,.stats{grid-template-columns:repeat(6,minmax(0,1fr));gap:6px}
+.stat{background:#1a100d;border:1px solid #523a26;text-align:center;padding:6px 4px;position:relative;overflow:hidden}
+.stat-label{text-transform:none;letter-spacing:0;font-size:11px;color:var(--muted)}.stat-value{font-size:22px;font-variant-numeric:tabular-nums}
+.stat:first-child::after{content:'';position:absolute;left:0;bottom:0;height:4px;width:calc(var(--hp,1)*100%);background:#ff6f61;transition:width .3s}
+#hud{margin-top:8px}#hud .progress{height:10px;background:#140c0a}#hud .progress span{background:linear-gradient(90deg,#e0b25c,#ff6f61)}
+#perkChips{display:flex;gap:5px;flex-wrap:wrap}#perkChips span{background:#124a3f;border:1px solid #3c8a76;border-radius:20px;padding:2px 9px;font-size:12px}
+canvas{width:auto;max-width:100%;max-height:max(420px,calc(100dvh - 300px));margin:auto;border:6px solid #6b4428;border-radius:22px;background:#124a3f;box-shadow:0 0 0 2px var(--brass),0 12px 24px #0008}
+.board-hint{padding-top:8px}
+.controls,.controls{grid-template-columns:repeat(4,1fr);gap:9px}
+.action,.action.primary,.action.gold{border:0;border-radius:14px;min-height:62px;background:#6a4a36;box-shadow:0 5px 0 #3a2619,inset 0 1px #ffffff40;font-weight:600;font-size:14px;color:var(--text)}
+.action.primary{background:#d9534a;box-shadow:0 5px 0 #8c2f29,inset 0 1px #ffffff50}
+.action.gold{background:#b9862f;box-shadow:0 5px 0 #6f4e18,inset 0 1px #ffffff50}
+.action:active:not(:disabled){transform:translateY(4px);box-shadow:0 1px 0 #3a2619}
+.action i{display:block;font-style:normal;font-size:22px;line-height:1.1}.action b{display:inline-block;margin-left:6px;background:#0005;border-radius:10px;padding:0 7px;color:#ffe29a}
+#meteor{background:linear-gradient(90deg,#d9632f var(--m,0%),#3a2619 var(--m,0%));opacity:1;font-size:16px}
+#meteor:not(:disabled){animation:ready 1s infinite alternate}@keyframes ready{to{box-shadow:0 0 22px 5px #ff9d42}}
+.message{background:#124a3f;color:#fff4dc;border:0;text-align:center;font-size:13px}
+#tabs{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-bottom:12px}#tabs button{background:#1a100d;color:var(--muted);border:1px solid #523a26;border-radius:10px;padding:10px 2px;font-weight:600}#tabs button[aria-pressed=true]{background:var(--brass);color:#2a1b16}
+.side-panel .section[hidden]{display:none}
+.element-card,.dice-info,.tip,.meta-card,.icon-btn,.meta-tab{background:#1a100d;border-color:#523a26}.meta-card.done{background:#143a31;border-color:#3c8a76}
+.element-card small,.meta-card p{font-size:11px;color:var(--muted)}.element-card button,.meta-card button{background:#6a4a36;border:0;padding:9px;font-family:inherit}.element-card button.equipped{background:#23775f}.meta-tab.active{background:#124a3f;border-color:#3c8a76}
+.modal{background:#2a1b16;border:3px solid var(--brass);animation:pop .3s cubic-bezier(.3,1.6,.6,1)}@keyframes pop{from{transform:scale(.7);opacity:0}}
+#perkList button{padding:14px;background:#124a3f;box-shadow:0 5px 0 #08251f;font-size:18px}
+@media(max-width:820px){.layout{grid-template-columns:1fr}.side-panel{display:block}.side-panel .section{border:0;padding:0;margin:0 0 12px}}
+@media(max-width:520px){.stats,.stats{grid-template-columns:repeat(3,minmax(0,1fr))}.stat-value{font-size:16px}.stat-label{font-size:9px}.stat-value small{display:none}}
+@media(prefers-reduced-motion:reduce){#meteor:not(:disabled),.modal{animation:none}}
+
+.collection{max-height:none}
+@media(min-width:821px) and (max-height:900px){body{padding:8px}.topbar{margin-bottom:6px}.subtitle{display:none}.logo{width:34px;height:34px;font-size:20px}
+.game-head{padding:6px 8px}.stat{padding:2px}.stat-value{font-size:18px}#hud{margin-top:3px}.board-wrap{padding:8px}.board-hint{display:none}
+canvas{max-height:calc(100dvh - 265px)}.controls,.controls{grid-template-columns:repeat(8,1fr);gap:6px;padding:6px 8px 10px}
+.action,.action.primary,.action.gold{min-height:52px;font-size:12px;padding:4px 2px}.action i{font-size:18px}.action b{margin-left:2px;padding:0 4px}#meteor{font-size:12px}}
+#freeze,#sell{grid-column:span 2}#freeze{background:#2f7595}
+@media(min-width:821px) and (max-height:900px){.controls,.controls{grid-template-columns:repeat(9,1fr)}#meteor,#freeze,#sell{grid-column:auto!important}}
+#mine{grid-column:span 2;order:1}#freeze,#sell{order:2}#meteor{order:3;grid-column:span 4!important}
+@media(min-width:821px) and (max-height:900px){.controls,.controls{grid-template-columns:repeat(10,1fr)}#meteor,#freeze,#sell,#mine{grid-column:auto!important}}
+@media(max-width:820px),(min-height:901px){.controls,.controls{grid-template-columns:repeat(5,1fr)}#meteor,#freeze,#sell,#mine{grid-column:auto!important}}
+</style>
+</head>
+<body>
+<main class="app">
+<header class="topbar">
+  <div class="brand"><div class="logo" aria-hidden="true">🎲</div><div><h1>Dice Defense</h1><div class="subtitle">Le royaume des dés · Défends le portail !</div></div></div>
+  <div class="top-actions"><a class="icon-btn" href="index.html" title="Retour à l’accueil Rchat" style="text-decoration:none">⌂ Rchat</a><button class="icon-btn" id="sound" aria-label="Activer ou couper le son" title="Son">🔊</button><button class="icon-btn" id="help" title="Règles du jeu">ⓘ Règles</button></div>
+</header>
+<div class="layout">
+<section class="main-panel" aria-label="Zone de jeu">
+  <div class="game-head">
+    <div class="stats">
+      <div class="stat"><div class="stat-label">❤️ Portail</div><div class="stat-value" id="hp">20 <small>/ 20</small></div></div>
+      <div class="stat"><div class="stat-label">🪙 Pièces</div><div class="stat-value" id="coins">100</div></div>
+      <div class="stat"><div class="stat-label">🌊 Vague</div><div class="stat-value" id="wave">1</div></div>
+      <div class="stat"><div class="stat-label">⚔️ Éliminés</div><div class="stat-value" id="kills">0</div></div>
+      <div class="stat"><div class="stat-label">⭐ Points Rchat</div><div class="stat-value" id="points">0</div></div>
+      <div class="stat"><div class="stat-label">💎 Cristaux</div><div class="stat-value" id="shards">0</div></div>
+    </div>
+  </div>
+  <div class="board-wrap">
+    <canvas id="board" width="600" height="700" aria-label="Plateau de Dice Defense. Sélectionne deux dés identiques pour les fusionner."></canvas>
+    <div class="board-hint"><span id="waveInfo">Prépare-toi à défendre.</span><span id="speedInfo">Vitesse ×1</span></div>
+  </div>
+  <div class="controls">
+    <button class="action primary" id="summon">🎲 Invoquer · 20</button>
+    <button class="action gold" id="upgrade">⬆ Puissance · 60</button>
+    <button class="action" id="pause">Ⅱ Pause</button>
+    <button class="action" id="speed">⏩ Vitesse ×1</button>
+    <button class="action" id="reroll">🔀 Réorganiser · 15</button>
+    <button class="action" id="restart">↻ Nouvelle partie</button>
+  </div>
+  <p class="message" id="msg" aria-live="polite">Place tes dés, puis fusionne deux dés du même type et du même niveau. Les dés attaquent automatiquement les ennemis à portée.</p>
+</section>
+<aside class="side-panel">
+  <section class="section">
+    <h2>✨ Les quatre éléments</h2>
+    <div class="dice-list" id="diceList"></div>
+  </section>
+  <section class="section">
+    <h2>🧬 Collection & équipe</h2>
+    <p class="muted" style="font-size:11px;line-height:1.45;margin:0 0 9px">Débloque de nouveaux éléments avec des cristaux, puis équipe jusqu'à 4 éléments avant de les invoquer.</p>
+    <div id="collection" class="collection"></div>
+    <div class="tip" id="teamBonus" style="margin-top:9px">Bonus d'équipe : —</div>
+  </section>
+  <section class="section">
+    <h2>🌊 Progression</h2>
+    <div class="wave-row"><span id="waveCount">Ennemis restants</span><b id="enemyCount">0</b></div>
+    <div class="progress"><span id="waveProgress"></span></div>
+    <div class="tip" id="tip">Astuce : les dés de glace ralentissent les ennemis. Place-les près des virages pour profiter plus longtemps de leur portée.</div>
+  </section>
+
+  <section class="section">
+    <h2>🏛️ Centre de progression</h2>
+    <div class="meta-tabs" role="tablist" aria-label="Progression">
+      <button class="meta-tab active" data-tab="missions" role="tab" aria-selected="true">Missions</button>
+      <button class="meta-tab" data-tab="relics" role="tab" aria-selected="false">Reliques</button>
+      <button class="meta-tab" data-tab="achievements" role="tab" aria-selected="false">Succès</button>
+      <button class="meta-tab" data-tab="mastery" role="tab" aria-selected="false">Maîtrise</button>
+    </div>
+    <div class="meta-view active" id="view-missions"><div class="meta-grid" id="missionGrid"></div></div>
+    <div class="meta-view" id="view-relics"><div class="meta-grid" id="relicGrid"></div></div>
+    <div class="meta-view" id="view-achievements"><div class="meta-grid" id="achievementGrid"></div></div>
+    <div class="meta-view" id="view-mastery"><div id="masteryGrid"></div></div>
+  </section>
+  <section class="section">
+    <h2>📜 Comment jouer</h2>
+    <div class="tip">• Invoque un dé sur une case libre.<br>• Sélectionne deux dés identiques pour les fusionner.<br>• Chaque fusion augmente le niveau et les dégâts.<br>• Améliore la puissance pour renforcer toute ton équipe.<br>• Survis le plus longtemps possible !</div>
+  </section>
+</aside>
+</div>
+</main>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<div class="modal-backdrop" id="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+  <div class="modal"><h2 id="modalTitle">Dice Defense</h2><p id="modalText"></p><div class="modal-actions"><button class="action" id="modalClose">Fermer</button><button class="action primary" id="modalPrimary">Jouer</button></div></div>
+</div>
+<script>
+(()=>{
+'use strict';
+const $=id=>document.getElementById(id), canvas=$('board'),ctx=canvas.getContext('2d');
+const W=600,H=700,ROWS=5,COLS=4,CELL=92,START_X=162,START_Y=156;
+const TYPES=[
+ {name:'Glace',icon:'❄',color:'#61caff',damage:10,rate:.82,slow:true,desc:'Ralentit les ennemis.',bonus:'Ralentissement puissant',cost:0},
+ {name:'Feu',icon:'♨',color:'#ff806d',damage:16,rate:1.08,burn:true,desc:'Brûlure sur la durée.',bonus:'Brûlure persistante',cost:0},
+ {name:'Énergie',icon:'ϟ',color:'#b69aff',damage:12,rate:.58,chain:true,desc:'Éclairs en chaîne.',bonus:'Chaîne vers une cible proche',cost:0},
+ {name:'Poison',icon:'☠',color:'#62e5a5',damage:11,rate:.95,poison:true,desc:'Affaiblit sur la durée.',bonus:'Dégâts toxiques continus',cost:0},
+ {name:'Vent',icon:'➶',color:'#8de6df',damage:9,rate:.43,haste:true,desc:'Tire à toute vitesse.',bonus:'Cadence de tir extrême',cost:5},
+ {name:'Terre',icon:'◆',color:'#d9ae75',damage:20,rate:1.35,splash:true,desc:'Frappe en zone.',bonus:'Onde de choc autour de la cible',cost:7},
+ {name:'Lumière',icon:'✦',color:'#ffe58b',damage:14,rate:1.0,crit:true,desc:'Coups critiques lumineux.',bonus:'Chance de coup critique x2',cost:9},
+ {name:'Ombre',icon:'◈',color:'#c18aff',damage:13,rate:1.12,mark:true,desc:'Marque les ennemis.',bonus:'Les cibles marquées subissent plus',cost:12}
+];
+const PATH=[{x:42,y:54},{x:548,y:54},{x:548,y:626},{x:42,y:626},{x:42,y:54}];
+const SEG=[506,572,506,572],PATH_LEN=SEG.reduce((a,b)=>a+b,0);
+let dice=[],enemies=[],shots=[],particles=[],floating=[],hp=20,coins=100,wave=1,kills=0,power=1,summonCost=20,upgradeCost=60,rerollCost=15,selected=-1,paused=false,over=false,spawnTimer=0,remaining=0,spawnTotal=0,clock=0,last=0,speed=1,soundOn=false,audio=null,toastTimer=0,raf=0;
+const SAVE_KEY='dice-defense-deluxe-v2';
+let shards=0,unlocked=[0,1,2,3],equipped=[0,1,2,3];
+try{const saved=JSON.parse(localStorage.getItem(SAVE_KEY)||'null');if(saved){shards=Math.max(0,Number(saved.shards)||0);unlocked=Array.isArray(saved.unlocked)?[0,1,2,3,...saved.unlocked].filter((v,i,a)=>v>=0&&v<TYPES.length&&a.indexOf(v)===i):unlocked;equipped=Array.isArray(saved.equipped)?saved.equipped.filter(v=>unlocked.includes(v)).slice(0,4):equipped;if(!equipped.length)equipped=[0,1,2,3]}}catch{}
+function saveCollection(){try{localStorage.setItem(SAVE_KEY,JSON.stringify({shards,unlocked,equipped}))}catch{}}
+function addShards(n){shards+=n;saveCollection();renderCollection();}
+const rand=n=>Math.floor(Math.random()*n),clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
+function cellPos(i){return{x:START_X+(i%COLS)*CELL,y:START_Y+Math.floor(i/COLS)*CELL}}
+function pathPoint(p){p=clamp(p,0,PATH_LEN);for(let i=0;i<SEG.length;i++){if(p<=SEG[i]){let t=p/SEG[i],a=PATH[i],b=PATH[i+1];return{x:a.x+(b.x-a.x)*t,y:a.y+(b.y-a.y)*t}}p-=SEG[i]}return{x:42,y:54}}
+function toast(s){const el=$('toast');el.textContent=s;el.classList.add('show');clearTimeout(toastTimer);toastTimer=setTimeout(()=>el.classList.remove('show'),1900)}
+function say(s){$('msg').textContent=s}
+function beep(freq=520,duration=.06){if(!soundOn)return;try{audio??=new(window.AudioContext||window.webkitAudioContext)();const o=audio.createOscillator(),gain=audio.createGain();o.frequency.value=freq;o.type='sine';gain.gain.setValueAtTime(.035,audio.currentTime);gain.gain.exponentialRampToValueAtTime(.001,audio.currentTime+duration);o.connect(gain);gain.connect(audio.destination);o.start();o.stop(audio.currentTime+duration)}catch{}}
+function modal(title,text,primary='Jouer',onPrimary=()=>closeModal()){ $('modalTitle').textContent=title;$('modalText').textContent=text;$('modalPrimary').textContent=primary;$('modal').classList.add('open');$('modalPrimary').onclick=onPrimary}
+function closeModal(){$('modal').classList.remove('open')}
+function showHelp(){modal('Comment jouer','Invoque des dés sur les cases libres. Sélectionne ensuite deux dés du même élément et du même niveau pour les fusionner. Les dés tirent automatiquement sur les ennemis qui passent à portée. La glace ralentit, le feu brûle, l’énergie attaque vite et le poison inflige des dégâts continus. Protège le portail !','Compris',closeModal)}
+function reset(){cancelAnimationFrame(raf);meta.runs++;persistMeta();dice=Array(ROWS*COLS).fill(null);dice[5]=makeDie(1);dice[14]=makeDie(0);enemies=[];shots=[];particles=[];floating=[];hp=20;coins=100;wave=1;kills=0;power=1;summonCost=20;upgradeCost=60;rerollCost=15;selected=-1;paused=false;over=false;spawnTimer=.6;remaining=8;spawnTotal=8;clock=0;last=0;speed=1;say('Fusionne deux dés identiques pour créer un dé plus puissant.');updateUI();raf=requestAnimationFrame(frame)}
+function makeDie(t,l=1){return{t,l,cd:Math.random()*.4,flash:0}}
+function renderCollection(){
+ $('shards').textContent=shards;
+ $('collection').innerHTML=TYPES.map((t,i)=>{const own=unlocked.includes(i),on=equipped.includes(i),canEquip=own&&!on&&equipped.length<4;return `<div class="element-card ${own?'':'locked'}"><div class="element-top"><span class="dice-icon" style="background:${t.color}22;color:${t.color}">${own?t.icon:'🔒'}</span><b>${t.name}</b></div><small>${own?t.bonus:`À débloquer · ${t.cost} 💎`}</small><button data-element="${i}" class="${on?'equipped':''}" ${(!own&&shards<t.cost)||(!on&&own&&!canEquip)?'disabled':''}>${on?'✓ Équipé':own?'Équiper':`Débloquer · ${t.cost} 💎`}</button></div>`}).join('');
+ $('collection').querySelectorAll('button[data-element]').forEach(btn=>btn.addEventListener('click',()=>elementAction(Number(btn.dataset.element))));
+ $('teamBonus').textContent=`Équipe ${equipped.length}/4 · Record vague ${meta.bestWave} · ${equipped.map(i=>TYPES[i].name).join(' · ')}. ${equipped.includes(4)?'Vent : cadence accélérée. ':''}${equipped.includes(5)?'Terre : dégâts de zone. ':''}${equipped.includes(6)?'Lumière : critiques. ':''}${equipped.includes(7)?'Ombre : ennemis marqués.':''}`;
+}
+function elementAction(i){
+ const t=TYPES[i];
+ if(!unlocked.includes(i)){if(shards<t.cost)return;shards-=t.cost;unlocked.push(i);if(equipped.length<4)equipped.push(i);saveCollection();renderCollection();say(`${t.name} débloqué ! ${equipped.includes(i)?'Il rejoint ton équipe.':'Tu peux maintenant l’équiper.'}`);toast(`${t.name} débloqué`);beep(820);return}
+ if(equipped.includes(i)){if(equipped.length===1){toast('Garde au moins un élément équipé');return}equipped=equipped.filter(x=>x!==i);say(`${t.name} retiré de ton équipe.`)}
+ else if(equipped.length<4){equipped.push(i);say(`${t.name} ajouté à ton équipe.`)}
+ else{toast('Ton équipe est complète : retire un élément avant d’en choisir un autre.');return}
+ saveCollection();renderCollection();renderMeta();updateUI();
+}
+function updateUI(){
+ $('hp').innerHTML=`${hp} <small>/ 20</small>`;$('coins').textContent=coins;$('wave').textContent=wave;$('kills').textContent=kills;$('points').textContent=Number(meta.points)||0;
+ for(const[k,v]of[['summon',summonCost],['upgrade',upgradeCost],['reroll',rerollCost]]){const b=$(k).querySelector('b');if(b)b.textContent=v}
+ $('summon').disabled=over||paused||coins<summonCost||dice.every(Boolean);$('upgrade').disabled=over||paused||coins<upgradeCost;$('reroll').disabled=over||paused||coins<rerollCost||dice.filter(Boolean).length<2;
+ const pz=$('pause');if(pz.dataset.p!==String(paused)){pz.dataset.p=paused;pz.innerHTML=paused?'<i>▶️</i>Reprendre':'<i>⏸️</i>Pause'}const sb=$('speed').querySelector('b');if(sb)sb.textContent='×'+speed;$('speedInfo').textContent=`Vitesse ×${speed}`;
+ $('enemyCount').textContent=enemies.length+remaining;$('waveCount').textContent=`${remaining} à apparaître · ${enemies.length} sur le terrain`;
+ $('waveProgress').style.width=`${spawnTotal?Math.max(0,100*(spawnTotal-remaining-enemies.length)/spawnTotal):100}%`;
+ $('waveInfo').textContent=over?'Portail tombé':paused?'Partie en pause':`Vague ${wave} · ${remaining} ennemis à venir`;
+}
+function summon(){const free=dice.map((d,i)=>d? -1:i).filter(i=>i>=0);if(!free.length||coins<summonCost||paused||over)return;const i=free[rand(free.length)],t=equipped[rand(equipped.length)];dice[i]=makeDie(t);coins-=summonCost;summonCost+=5;say(`Nouveau dé ${TYPES[t].name} posé !`);beep(640);updateUI()}
+function upgrade(){if(coins<upgradeCost||paused||over)return;coins-=upgradeCost;power++;upgradeCost+=45;refreshMetaAfterEvent();say(`Puissance générale améliorée au niveau ${power} !`);toast('Toute ton équipe est plus puissante');beep(760);updateUI()}
+function reroll(){if(coins<rerollCost||paused||over)return;const occupied=dice.map((d,i)=>d?i:-1).filter(i=>i>=0);if(occupied.length<2)return;coins-=rerollCost;const values=occupied.map(i=>dice[i]);for(const i of occupied)dice[i]=null;for(const d of values){const free=dice.map((v,i)=>v? -1:i).filter(i=>i>=0);dice[free[rand(free.length)]]=d}selected=-1;say('Tes dés ont été réorganisés.');beep(420);updateUI()}
+function selectAt(e){if(paused||over)return;const r=canvas.getBoundingClientRect(),x=(e.clientX-r.left-canvas.clientLeft)*W/canvas.clientWidth,y=(e.clientY-r.top-canvas.clientTop)*H/canvas.clientHeight;let found=-1;for(let i=0;i<dice.length;i++){const p=cellPos(i);if(Math.abs(x-p.x)<37&&Math.abs(y-p.y)<35){found=i;break}}
+ if(found<0||!dice[found]){selected=-1;updateUI();return}
+ if(selected===found){selected=-1;updateUI();return}
+ if(selected>=0&&dice[selected]&&same(dice[selected],dice[found])&&dice[found].l<6){
+  const a=cellPos(found),d=dice[found].joker?dice[selected]:dice[found];dice[found]=makeDie(d.t,d.l+1);addMastery(d.t,25*d.l);meta.merges++;dice[selected]=null;refreshMetaAfterEvent();selected=-1;burst(a.x,a.y,TYPES[d.t].color,18);floating.push({x:a.x,y:a.y-22,text:`NIVEAU ${d.l+1}`,life:.9,color:'#fff'});say(`Fusion réussie : ${TYPES[d.t].name} niveau ${d.l+1} !`);beep(880,.12)
+ }else{selected=found;say(dice[found].l>=6?'Niveau maximum atteint.':'Choisis un dé du même élément et du même niveau.');beep(360)}
+ updateUI()
+}
+function burst(x,y,color,n=8){for(let i=0;i<n;i++){const a=Math.random()*Math.PI*2,v=35+Math.random()*125;particles.push({x,y,vx:Math.cos(a)*v,vy:Math.sin(a)*v,life:.35+Math.random()*.4,max:.75,color,r:2+Math.random()*3})}}
+function damage(e,amount,kind){e.hp-=amount;if(kind==='slow')e.slow=Math.max(e.slow,1.35);if(kind==='burn')e.burn=Math.max(e.burn,2.2);if(kind==='poison')e.poison=Math.max(e.poison,3);if(kind==='mark')e.mark=Math.max(e.mark,4);if(e.hp<=0&&!e.dead){e.dead=true;kills++;meta.totalKills++;const reward=e.boss?45:8+Math.floor(wave/3);coins+=reward;meta.earned+=reward;if(e.boss)meta.bosses++;floating.push({x:e.x,y:e.y-18,text:`+${reward} 🪙`,life:1,color:'#ffe08a'});burst(e.x,e.y,e.boss?'#ffd36b':'#ff829c',e.boss?30:10);beep(310,.04)}}
+function spawnEnemy(){const boss=wave%5===0&&remaining===spawnTotal;const base=45+wave*13;const max=base*(boss?8:1)*(1+Math.min(wave*.025,.5));enemies.push({p:0,hp:max,max,x:PATH[0].x,y:PATH[0].y,slow:0,burn:0,poison:0,mark:0,boss,dead:false,r:boss?17:10});if(boss)say('⚠️ Un gardien colossal arrive !')}
+function tick(dt){clock+=dt;spawnTimer-=dt;if(remaining>0&&spawnTimer<=0){spawnEnemy();remaining--;spawnTimer=Math.max(.42,1.12-wave*.018)}
+ for(const e of enemies){if(e.dead)continue;e.slow=Math.max(0,e.slow-dt);e.burn=Math.max(0,e.burn-dt);e.poison=Math.max(0,e.poison-dt);e.mark=Math.max(0,e.mark-dt);if(e.burn>0)damage(e,dt*(5+wave*.5),'');if(e.poison>0)damage(e,dt*(4+wave*.4),'');e.p+=dt*(34+Math.min(wave*1.6,42))*(e.slow>0?.48:1)*(e.spd||1)*(freeze>0?0:1);const p=pathPoint(e.p);e.x=p.x;e.y=p.y;if(e.p>=PATH_LEN&&!e.dead){e.dead=true;hp-=e.boss?5:1;floating.push({x:e.x,y:e.y-20,text:e.boss?'-5 ❤️':'-1 ❤️',life:1,color:'#ff8197'});burst(e.x,e.y,'#ff718c',12);if(hp<=0)endGame()}}
+ enemies=enemies.filter(e=>!e.dead);
+ for(let i=0;i<dice.length;i++){const d=dice[i];if(!d)continue;d.cd-=dt;d.flash=Math.max(0,d.flash-dt);if(d.cd>0)continue;const pos=cellPos(i),type=TYPES[d.t],range=(type.chain?285:265)+22*(perks.range||0);let target=null;for(const e of enemies){if(e.dead)continue;const dist=Math.hypot(e.x-pos.x,e.y-pos.y);if(dist<=range&&(!target||e.p>target.p))target=e}
+ if(target){const crit=type.crit&&Math.random()<.24?2:1;const marked=target.mark>0?1.35:1;const dmg=type.damage*d.l*(1+(power-1)*.22)*(1+(d.l-1)*.35)*crit*marked*relicMultiplier()*(1+(masteryLevel(d.t)-1)*.025);damage(target,dmg,type.slow?'slow':type.burn?'burn':type.poison?'poison':type.mark?'mark':'');if(type.splash){for(const other of enemies){if(other!==target&&!other.dead&&Math.hypot(other.x-target.x,other.y-target.y)<72)damage(other,dmg*.48,'')}}shots.push({x:pos.x,y:pos.y,tx:target.x,ty:target.y,color:type.color,life:.13,kind:d.t});d.cd=(type.haste?type.rate*.72:type.rate)/(1+(d.l-1)*.08);d.flash=.12;if(type.chain){const other=enemies.find(e=>e!==target&&!e.dead&&Math.hypot(e.x-target.x,e.y-target.y)<85);if(other){damage(other,dmg*.42,'');shots.push({x:target.x,y:target.y,tx:other.x,ty:other.y,color:type.color,life:.1,kind:3})}}}}
+ shots.forEach(s=>s.life-=dt);shots=shots.filter(s=>s.life>0);
+ particles.forEach(p=>{p.life-=dt;p.x+=p.vx*dt;p.y+=p.vy*dt;p.vx*=.97;p.vy*=.97});particles=particles.filter(p=>p.life>0);
+ floating.forEach(f=>{f.life-=dt;f.y-=25*dt});floating=floating.filter(f=>f.life>0);
+ if(!over&&remaining===0&&enemies.length===0){wave++;coins+=25+wave*2;const crystalReward=wave%5===0?3:1;addShards(crystalReward);remaining=7+wave;spawnTotal=remaining;spawnTimer=1;say(`Vague ${wave} terminée ! +${25+wave*2} pièces et +${crystalReward} cristaux.`);toast(`Vague ${wave} · bonus de pièces`);beep(700,.12)}
+ updateUI()
+}
+function roundRect(x,y,w,h,r,fill,stroke){ctx.beginPath();ctx.roundRect(x,y,w,h,r);if(fill){ctx.fillStyle=fill;ctx.fill()}if(stroke){ctx.strokeStyle=stroke;ctx.lineWidth=1.5;ctx.stroke()}}
+function drawPath(){ctx.save();ctx.lineCap='round';ctx.lineJoin='round';ctx.beginPath();PATH.forEach((p,i)=>i?ctx.lineTo(p.x,p.y):ctx.moveTo(p.x,p.y));ctx.strokeStyle='#3d281b';ctx.lineWidth=60;ctx.stroke();ctx.strokeStyle='#8a6541';ctx.lineWidth=48;ctx.stroke();ctx.strokeStyle='#e0b25c88';ctx.lineWidth=3;ctx.setLineDash([9,13]);ctx.stroke();ctx.setLineDash([]);ctx.restore()}
+function drawPortal(){const p=PATH[0];ctx.save();ctx.translate(p.x,p.y);ctx.shadowColor='#69d7ff';ctx.shadowBlur=22;roundRect(-24,-24,48,48,14,'#1b4d70','#70dfff');ctx.shadowBlur=0;ctx.font='25px system-ui';ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillText('🌀',0,1);ctx.restore()}
+function drawExit(){const p=PATH[3];ctx.save();ctx.translate(p.x,p.y);roundRect(-20,-20,40,40,12,'#56324b','#ff849e');ctx.font='22px system-ui';ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillText('🚪',0,1);ctx.restore()}
+function drawBoard(){ctx.clearRect(0,0,W,H);const bg=ctx.createRadialGradient(300,340,40,300,340,460);bg.addColorStop(0,world()[1]);bg.addColorStop(1,world()[2]);ctx.fillStyle=bg;ctx.fillRect(0,0,W,H);
+ roundRect(104,98,392,484,26,'#00000022','#e0b25c88');
+ drawPath();drawPortal();drawExit();
+ for(let i=0;i<dice.length;i++){const p=cellPos(i),d=dice[i],isSel=selected===i;roundRect(p.x-38,p.y-35,76,70,16,'#0004',isSel?'#ffe29a':'#e0b25c33');if(d){drawDie(p.x,p.y,d,isSel)}else{ctx.fillStyle='#fff4dc33';ctx.font='20px system-ui';ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillText('+',p.x,p.y)}}
+ for(const e of enemies){ctx.save();ctx.shadowColor=e.boss?'#ffbf63':e.slow>0?'#73dfff':'#ff6e91';ctx.shadowBlur=e.boss?18:8;ctx.fillStyle=e.boss?'#ffb95c':e.slow>0?'#9de8ff':e.burn>0?'#ff876a':e.poison>0?'#78e6a6':'#f46c91';ctx.beginPath();ctx.arc(e.x,e.y,e.r,0,Math.PI*2);ctx.fill();ctx.shadowBlur=0;ctx.fillStyle='#182038';ctx.beginPath();ctx.arc(e.x-3,e.y-2,2,0,Math.PI*2);ctx.arc(e.x+4,e.y-2,2,0,Math.PI*2);ctx.fill();const bw=e.boss?48:26;roundRect(e.x-bw/2,e.y-e.r-10,bw,5,3,'#101729');roundRect(e.x-bw/2,e.y-e.r-10,bw*clamp(e.hp/e.max,0,1),5,3,e.boss?'#ffd36b':'#69e7a5');ctx.restore()}
+ for(const s of shots){ctx.save();ctx.globalAlpha=clamp(s.life/.13,0,1);ctx.strokeStyle=s.color;ctx.lineWidth=s.kind===3?4:3;ctx.shadowColor=s.color;ctx.shadowBlur=10;ctx.beginPath();ctx.moveTo(s.x,s.y);ctx.lineTo(s.tx,s.ty);ctx.stroke();ctx.restore()}
+ for(const p of particles){ctx.globalAlpha=clamp(p.life/p.max,0,1);ctx.fillStyle=p.color;ctx.beginPath();ctx.arc(p.x,p.y,p.r,0,Math.PI*2);ctx.fill()}ctx.globalAlpha=1;
+ for(const f of floating){ctx.globalAlpha=clamp(f.life,0,1);ctx.fillStyle=f.color;ctx.font='bold 15px system-ui';ctx.textAlign='center';ctx.fillText(f.text,f.x,f.y)}ctx.globalAlpha=1;
+ if(paused||over){ctx.fillStyle='#071020b8';ctx.fillRect(0,0,W,H);roundRect(100,285,400,120,20,'#111d35','#6079a8');ctx.fillStyle='#fff';ctx.font='bold 30px system-ui';ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillText(over?'PORTAIL DÉTRUIT':'PAUSE',300,330);ctx.font='15px system-ui';ctx.fillStyle='#b9c9e6';ctx.fillText(over?`Tu as atteint la vague ${wave} · ${kills} éliminés`:'La bataille est suspendue',300,370)}
+}
+function frame(t){const dt=last?Math.min(.06,(t-last)/1000)*speed:0;last=t;if(!paused&&!over&&!picking&&!$('modal').classList.contains('open'))tick(dt);drawBoard();raf=requestAnimationFrame(frame)}
+function endGame(){hp=0;over=true;paused=false;say(`Partie terminée : vague ${wave}, ${kills} ennemis éliminés.`);updateUI();setTimeout(()=>{if(over)modal('Le portail est tombé',`Tu as atteint la vague ${wave} et éliminé ${kills} ennemis. Chaque partie est une nouvelle chance de construire une meilleure défense.`,'Rejouer',()=>{closeModal();reset()})},250)}
+function renderDice(){ $('diceList').innerHTML=TYPES.map(t=>`<div class="dice-info"><span class="dice-icon" style="background:${t.color}22;color:${t.color}">${t.icon}</span><span><b>${t.name}</b><span class="muted">${t.desc}</span></span></div>`).join('')}
+$('summon').addEventListener('click',summon);$('upgrade').addEventListener('click',upgrade);$('reroll').addEventListener('click',reroll);
+$('pause').addEventListener('click',()=>{if(over)return;paused=!paused;last=0;updateUI();say(paused?'Partie en pause.':'La bataille reprend !')});
+$('speed').addEventListener('click',()=>{speed=speed===1?1.5:speed===1.5?2:speed===2?3:1;updateUI();toast(`Vitesse ×${speed}`)});
+$('restart').addEventListener('click',()=>modal('Recommencer ?',`Ta progression actuelle sera perdue. Tu repartiras avec 20 points de portail et 100 pièces.`,'Recommencer',()=>{closeModal();reset()}));
+$('help').addEventListener('click',showHelp);$('modalClose').addEventListener('click',closeModal);$('modal').addEventListener('click',e=>{if(e.target===$('modal'))closeModal()});
+$('sound').addEventListener('click',()=>{soundOn=!soundOn;$('sound').textContent=soundOn?'🔊':'🔇';if(soundOn)beep(600);toast(soundOn?'Son activé':'Son coupé')});
+canvas.addEventListener('pointerdown',selectAt);
+window.addEventListener('keydown',e=>{if(e.key==='Escape')closeModal();if((e.key===' '||e.key.toLowerCase()==='p')&&$('modal').classList.contains('open')===false){e.preventDefault();$('pause').click()}});
+/*
+ * CATALOGUE ÉTENDU DE DICE DEFENSE
+ * Les enregistrements ci-dessous alimentent les missions, succès, reliques,
+ * créatures, modificateurs d'arène et recherches du jeu.
+ * Chaque entrée a un identifiant stable pour permettre une sauvegarde durable.
+ */
+const EXTENDED_CATALOG = {
+  missions: [
+    {
+        "id": "mission_001",
+        "name": "Premiers pas",
+        "description": "Termine une vague sans perdre le portail.",
+        "kind": "wave",
+        "target": 2,
+        "reward": 5,
+        "category": "Débutant"
+    },
+    {
+        "id": "mission_002",
+        "name": "Collectionneur",
+        "description": "Débloque un nouvel élément.",
+        "kind": "unlock",
+        "target": 1,
+        "reward": 6,
+        "category": "Débutant"
+    },
+    {
+        "id": "mission_003",
+        "name": "Fusion brillante",
+        "description": "Réalise des fusions de dés.",
+        "kind": "merge",
+        "target": 3,
+        "reward": 6,
+        "category": "Débutant"
+    },
+    {
+        "id": "mission_004",
+        "name": "Gardien du portail",
+        "description": "Élimine des ennemis au fil des parties.",
+        "kind": "kill",
+        "target": 40,
+        "reward": 7,
+        "category": "Débutant"
+    },
+    {
+        "id": "mission_005",
+        "name": "Économie avisée",
+        "description": "Gagne des pièces en combat.",
+        "kind": "coins",
+        "target": 180,
+        "reward": 6,
+        "category": "Débutant"
+    },
+    {
+        "id": "mission_006",
+        "name": "Équipe variée",
+        "description": "Utilise plusieurs éléments différents.",
+        "kind": "elements",
+        "target": 4,
+        "reward": 7,
+        "category": "Débutant"
+    },
+    {
+        "id": "mission_007",
+        "name": "Chasseur de boss",
+        "description": "Vaincs un gardien colossal.",
+        "kind": "boss",
+        "target": 1,
+        "reward": 9,
+        "category": "Débutant"
+    },
+    {
+        "id": "mission_008",
+        "name": "Maître des vagues",
+        "description": "Atteins une vague avancée.",
+        "kind": "wave",
+        "target": 8,
+        "reward": 11,
+        "category": "Débutant"
+    },
+    {
+        "id": "mission_009",
+        "name": "Défense solide",
+        "description": "Termine une vague sans subir de dégât.",
+        "kind": "perfect",
+        "target": 1,
+        "reward": 8,
+        "category": "Débutant"
+    },
+    {
+        "id": "mission_010",
+        "name": "Pouvoir supérieur",
+        "description": "Améliore la puissance générale.",
+        "kind": "upgrade",
+        "target": 4,
+        "reward": 7,
+        "category": "Débutant"
+    },
+    {
+        "id": "mission_011",
+        "name": "Art de la fusion",
+        "description": "Atteins un dé de niveau élevé.",
+        "kind": "dielevel",
+        "target": 4,
+        "reward": 9,
+        "category": "Débutant"
+    },
+    {
+        "id": "mission_012",
+        "name": "Explorateur",
+        "description": "Joue plusieurs parties.",
+        "kind": "runs",
+        "target": 5,
+        "reward": 7,
+        "category": "Débutant"
+    },
+    {
+        "id": "mission_013",
+        "name": "Premiers pas 2",
+        "description": "Termine une vague sans perdre le portail.",
+        "kind": "wave",
+        "target": 4,
+        "reward": 6,
+        "category": "Débutant"
+    },
+    {
+        "id": "mission_014",
+        "name": "Collectionneur 2",
+        "description": "Débloque un nouvel élément.",
+        "kind": "unlock",
+        "target": 2,
+        "reward": 7,
+        "category": "Débutant"
+    },
+    {
+        "id": "mission_015",
+        "name": "Fusion brillante 2",
+        "description": "Réalise des fusions de dés.",
+        "kind": "merge",
+        "target": 5,
+        "reward": 7,
+        "category": "Débutant"
+    },
+    {
+        "id": "mission_016",
+        "name": "Gardien du portail 2",
+        "description": "Élimine des ennemis au fil des parties.",
+        "kind": "kill",
+        "target": 50,
+        "reward": 8,
+        "category": "Débutant"
+    },
+    {
+        "id": "mission_017",
+        "name": "Économie avisée 2",
+        "description": "Gagne des pièces en combat.",
+        "kind": "coins",
+        "target": 190,
+        "reward": 7,
+        "category": "Débutant"
+    },
+    {
+        "id": "mission_018",
+        "name": "Équipe variée 2",
+        "description": "Utilise plusieurs éléments différents.",
+        "kind": "elements",
+        "target": 5,
+        "reward": 8,
+        "category": "Débutant"
+    },
+    {
+        "id": "mission_019",
+        "name": "Chasseur de boss 2",
+        "description": "Vaincs un gardien colossal.",
+        "kind": "boss",
+        "target": 2,
+        "reward": 10,
+        "category": "Débutant"
+    },
+    {
+        "id": "mission_020",
+        "name": "Maître des vagues 2",
+        "description": "Atteins une vague avancée.",
+        "kind": "wave",
+        "target": 10,
+        "reward": 12,
+        "category": "Débutant"
+    },
+    {
+        "id": "mission_021",
+        "name": "Défense solide 2",
+        "description": "Termine une vague sans subir de dégât.",
+        "kind": "perfect",
+        "target": 2,
+        "reward": 9,
+        "category": "Débutant"
+    },
+    {
+        "id": "mission_022",
+        "name": "Pouvoir supérieur 2",
+        "description": "Améliore la puissance générale.",
+        "kind": "upgrade",
+        "target": 6,
+        "reward": 8,
+        "category": "Débutant"
+    },
+    {
+        "id": "mission_023",
+        "name": "Art de la fusion 2",
+        "description": "Atteins un dé de niveau élevé.",
+        "kind": "dielevel",
+        "target": 5,
+        "reward": 10,
+        "category": "Débutant"
+    },
+    {
+        "id": "mission_024",
+        "name": "Explorateur 2",
+        "description": "Joue plusieurs parties.",
+        "kind": "runs",
+        "target": 7,
+        "reward": 8,
+        "category": "Débutant"
+    },
+    {
+        "id": "mission_025",
+        "name": "Premiers pas 3",
+        "description": "Termine une vague sans perdre le portail.",
+        "kind": "wave",
+        "target": 6,
+        "reward": 7,
+        "category": "Stratégie"
+    },
+    {
+        "id": "mission_026",
+        "name": "Collectionneur 3",
+        "description": "Débloque un nouvel élément.",
+        "kind": "unlock",
+        "target": 3,
+        "reward": 8,
+        "category": "Stratégie"
+    },
+    {
+        "id": "mission_027",
+        "name": "Fusion brillante 3",
+        "description": "Réalise des fusions de dés.",
+        "kind": "merge",
+        "target": 7,
+        "reward": 8,
+        "category": "Stratégie"
+    },
+    {
+        "id": "mission_028",
+        "name": "Gardien du portail 3",
+        "description": "Élimine des ennemis au fil des parties.",
+        "kind": "kill",
+        "target": 60,
+        "reward": 9,
+        "category": "Stratégie"
+    },
+    {
+        "id": "mission_029",
+        "name": "Économie avisée 3",
+        "description": "Gagne des pièces en combat.",
+        "kind": "coins",
+        "target": 200,
+        "reward": 8,
+        "category": "Stratégie"
+    },
+    {
+        "id": "mission_030",
+        "name": "Équipe variée 3",
+        "description": "Utilise plusieurs éléments différents.",
+        "kind": "elements",
+        "target": 6,
+        "reward": 9,
+        "category": "Stratégie"
+    },
+    {
+        "id": "mission_031",
+        "name": "Chasseur de boss 3",
+        "description": "Vaincs un gardien colossal.",
+        "kind": "boss",
+        "target": 3,
+        "reward": 11,
+        "category": "Stratégie"
+    },
+    {
+        "id": "mission_032",
+        "name": "Maître des vagues 3",
+        "description": "Atteins une vague avancée.",
+        "kind": "wave",
+        "target": 12,
+        "reward": 13,
+        "category": "Stratégie"
+    },
+    {
+        "id": "mission_033",
+        "name": "Défense solide 3",
+        "description": "Termine une vague sans subir de dégât.",
+        "kind": "perfect",
+        "target": 3,
+        "reward": 10,
+        "category": "Stratégie"
+    },
+    {
+        "id": "mission_034",
+        "name": "Pouvoir supérieur 3",
+        "description": "Améliore la puissance générale.",
+        "kind": "upgrade",
+        "target": 8,
+        "reward": 9,
+        "category": "Stratégie"
+    },
+    {
+        "id": "mission_035",
+        "name": "Art de la fusion 3",
+        "description": "Atteins un dé de niveau élevé.",
+        "kind": "dielevel",
+        "target": 6,
+        "reward": 11,
+        "category": "Stratégie"
+    },
+    {
+        "id": "mission_036",
+        "name": "Explorateur 3",
+        "description": "Joue plusieurs parties.",
+        "kind": "runs",
+        "target": 9,
+        "reward": 9,
+        "category": "Stratégie"
+    },
+    {
+        "id": "mission_037",
+        "name": "Premiers pas 4",
+        "description": "Termine une vague sans perdre le portail.",
+        "kind": "wave",
+        "target": 8,
+        "reward": 8,
+        "category": "Stratégie"
+    },
+    {
+        "id": "mission_038",
+        "name": "Collectionneur 4",
+        "description": "Débloque un nouvel élément.",
+        "kind": "unlock",
+        "target": 4,
+        "reward": 9,
+        "category": "Stratégie"
+    },
+    {
+        "id": "mission_039",
+        "name": "Fusion brillante 4",
+        "description": "Réalise des fusions de dés.",
+        "kind": "merge",
+        "target": 9,
+        "reward": 9,
+        "category": "Stratégie"
+    },
+    {
+        "id": "mission_040",
+        "name": "Gardien du portail 4",
+        "description": "Élimine des ennemis au fil des parties.",
+        "kind": "kill",
+        "target": 70,
+        "reward": 10,
+        "category": "Stratégie"
+    },
+    {
+        "id": "mission_041",
+        "name": "Économie avisée 4",
+        "description": "Gagne des pièces en combat.",
+        "kind": "coins",
+        "target": 210,
+        "reward": 9,
+        "category": "Stratégie"
+    },
+    {
+        "id": "mission_042",
+        "name": "Équipe variée 4",
+        "description": "Utilise plusieurs éléments différents.",
+        "kind": "elements",
+        "target": 7,
+        "reward": 10,
+        "category": "Stratégie"
+    },
+    {
+        "id": "mission_043",
+        "name": "Chasseur de boss 4",
+        "description": "Vaincs un gardien colossal.",
+        "kind": "boss",
+        "target": 4,
+        "reward": 12,
+        "category": "Stratégie"
+    },
+    {
+        "id": "mission_044",
+        "name": "Maître des vagues 4",
+        "description": "Atteins une vague avancée.",
+        "kind": "wave",
+        "target": 14,
+        "reward": 14,
+        "category": "Stratégie"
+    },
+    {
+        "id": "mission_045",
+        "name": "Défense solide 4",
+        "description": "Termine une vague sans subir de dégât.",
+        "kind": "perfect",
+        "target": 4,
+        "reward": 11,
+        "category": "Stratégie"
+    },
+    {
+        "id": "mission_046",
+        "name": "Pouvoir supérieur 4",
+        "description": "Améliore la puissance générale.",
+        "kind": "upgrade",
+        "target": 10,
+        "reward": 10,
+        "category": "Stratégie"
+    },
+    {
+        "id": "mission_047",
+        "name": "Art de la fusion 4",
+        "description": "Atteins un dé de niveau élevé.",
+        "kind": "dielevel",
+        "target": 7,
+        "reward": 12,
+        "category": "Stratégie"
+    },
+    {
+        "id": "mission_048",
+        "name": "Explorateur 4",
+        "description": "Joue plusieurs parties.",
+        "kind": "runs",
+        "target": 11,
+        "reward": 10,
+        "category": "Stratégie"
+    },
+    {
+        "id": "mission_049",
+        "name": "Premiers pas 5",
+        "description": "Termine une vague sans perdre le portail.",
+        "kind": "wave",
+        "target": 10,
+        "reward": 9,
+        "category": "Collection"
+    },
+    {
+        "id": "mission_050",
+        "name": "Collectionneur 5",
+        "description": "Débloque un nouvel élément.",
+        "kind": "unlock",
+        "target": 5,
+        "reward": 10,
+        "category": "Collection"
+    },
+    {
+        "id": "mission_051",
+        "name": "Fusion brillante 5",
+        "description": "Réalise des fusions de dés.",
+        "kind": "merge",
+        "target": 11,
+        "reward": 10,
+        "category": "Collection"
+    },
+    {
+        "id": "mission_052",
+        "name": "Gardien du portail 5",
+        "description": "Élimine des ennemis au fil des parties.",
+        "kind": "kill",
+        "target": 80,
+        "reward": 11,
+        "category": "Collection"
+    },
+    {
+        "id": "mission_053",
+        "name": "Économie avisée 5",
+        "description": "Gagne des pièces en combat.",
+        "kind": "coins",
+        "target": 220,
+        "reward": 10,
+        "category": "Collection"
+    },
+    {
+        "id": "mission_054",
+        "name": "Équipe variée 5",
+        "description": "Utilise plusieurs éléments différents.",
+        "kind": "elements",
+        "target": 8,
+        "reward": 11,
+        "category": "Collection"
+    },
+    {
+        "id": "mission_055",
+        "name": "Chasseur de boss 5",
+        "description": "Vaincs un gardien colossal.",
+        "kind": "boss",
+        "target": 5,
+        "reward": 13,
+        "category": "Collection"
+    },
+    {
+        "id": "mission_056",
+        "name": "Maître des vagues 5",
+        "description": "Atteins une vague avancée.",
+        "kind": "wave",
+        "target": 16,
+        "reward": 15,
+        "category": "Collection"
+    },
+    {
+        "id": "mission_057",
+        "name": "Défense solide 5",
+        "description": "Termine une vague sans subir de dégât.",
+        "kind": "perfect",
+        "target": 5,
+        "reward": 12,
+        "category": "Collection"
+    },
+    {
+        "id": "mission_058",
+        "name": "Pouvoir supérieur 5",
+        "description": "Améliore la puissance générale.",
+        "kind": "upgrade",
+        "target": 12,
+        "reward": 11,
+        "category": "Collection"
+    },
+    {
+        "id": "mission_059",
+        "name": "Art de la fusion 5",
+        "description": "Atteins un dé de niveau élevé.",
+        "kind": "dielevel",
+        "target": 8,
+        "reward": 13,
+        "category": "Collection"
+    },
+    {
+        "id": "mission_060",
+        "name": "Explorateur 5",
+        "description": "Joue plusieurs parties.",
+        "kind": "runs",
+        "target": 13,
+        "reward": 11,
+        "category": "Collection"
+    },
+    {
+        "id": "mission_061",
+        "name": "Premiers pas 6",
+        "description": "Termine une vague sans perdre le portail.",
+        "kind": "wave",
+        "target": 12,
+        "reward": 10,
+        "category": "Collection"
+    },
+    {
+        "id": "mission_062",
+        "name": "Collectionneur 6",
+        "description": "Débloque un nouvel élément.",
+        "kind": "unlock",
+        "target": 6,
+        "reward": 11,
+        "category": "Collection"
+    },
+    {
+        "id": "mission_063",
+        "name": "Fusion brillante 6",
+        "description": "Réalise des fusions de dés.",
+        "kind": "merge",
+        "target": 13,
+        "reward": 11,
+        "category": "Collection"
+    },
+    {
+        "id": "mission_064",
+        "name": "Gardien du portail 6",
+        "description": "Élimine des ennemis au fil des parties.",
+        "kind": "kill",
+        "target": 90,
+        "reward": 12,
+        "category": "Collection"
+    },
+    {
+        "id": "mission_065",
+        "name": "Économie avisée 6",
+        "description": "Gagne des pièces en combat.",
+        "kind": "coins",
+        "target": 230,
+        "reward": 11,
+        "category": "Collection"
+    },
+    {
+        "id": "mission_066",
+        "name": "Équipe variée 6",
+        "description": "Utilise plusieurs éléments différents.",
+        "kind": "elements",
+        "target": 9,
+        "reward": 12,
+        "category": "Collection"
+    },
+    {
+        "id": "mission_067",
+        "name": "Chasseur de boss 6",
+        "description": "Vaincs un gardien colossal.",
+        "kind": "boss",
+        "target": 6,
+        "reward": 14,
+        "category": "Collection"
+    },
+    {
+        "id": "mission_068",
+        "name": "Maître des vagues 6",
+        "description": "Atteins une vague avancée.",
+        "kind": "wave",
+        "target": 18,
+        "reward": 16,
+        "category": "Collection"
+    },
+    {
+        "id": "mission_069",
+        "name": "Défense solide 6",
+        "description": "Termine une vague sans subir de dégât.",
+        "kind": "perfect",
+        "target": 6,
+        "reward": 13,
+        "category": "Collection"
+    },
+    {
+        "id": "mission_070",
+        "name": "Pouvoir supérieur 6",
+        "description": "Améliore la puissance générale.",
+        "kind": "upgrade",
+        "target": 14,
+        "reward": 12,
+        "category": "Collection"
+    },
+    {
+        "id": "mission_071",
+        "name": "Art de la fusion 6",
+        "description": "Atteins un dé de niveau élevé.",
+        "kind": "dielevel",
+        "target": 9,
+        "reward": 14,
+        "category": "Collection"
+    },
+    {
+        "id": "mission_072",
+        "name": "Explorateur 6",
+        "description": "Joue plusieurs parties.",
+        "kind": "runs",
+        "target": 15,
+        "reward": 12,
+        "category": "Collection"
+    },
+    {
+        "id": "mission_073",
+        "name": "Premiers pas 7",
+        "description": "Termine une vague sans perdre le portail.",
+        "kind": "wave",
+        "target": 14,
+        "reward": 11,
+        "category": "Défi"
+    },
+    {
+        "id": "mission_074",
+        "name": "Collectionneur 7",
+        "description": "Débloque un nouvel élément.",
+        "kind": "unlock",
+        "target": 7,
+        "reward": 12,        "category": "Défi"
+    },
+    {
+        "id": "mission_075",
+        "name": "Fusion brillante 7",
+        "description": "Réalise des fusions de dés.",
+        "kind": "merge",
+        "target": 15,
+        "reward": 12,
+        "category": "Défi"
+    },
+    {
+        "id": "mission_076",
+        "name": "Gardien du portail 7",
+        "description": "Élimine des ennemis au fil des parties.",
+        "kind": "kill",
+        "target": 100,
+        "reward": 13,
+        "category": "Défi"
+    },
+    {
+        "id": "mission_077",
+        "name": "Économie avisée 7",
+        "description": "Gagne des pièces en combat.",
+        "kind": "coins",
+        "target": 240,
+        "reward": 12,
+        "category": "Défi"
+    },
+    {
+        "id": "mission_078",
+        "name": "Équipe variée 7",
+        "description": "Utilise plusieurs éléments différents.",
+        "kind": "elements",
+        "target": 10,
+        "reward": 13,
+        "category": "Défi"
+    },
+    {
+        "id": "mission_079",
+        "name": "Chasseur de boss 7",
+        "description": "Vaincs un gardien colossal.",
+        "kind": "boss",
+        "target": 7,
+        "reward": 15,
+        "category": "Défi"
+    },
+    {
+        "id": "mission_080",
+        "name": "Maître des vagues 7",
+        "description": "Atteins une vague avancée.",
+        "kind": "wave",
+        "target": 20,
+        "reward": 17,
+        "category": "Défi"
+    },
+    {
+        "id": "mission_081",
+        "name": "Défense solide 7",
+        "description": "Termine une vague sans subir de dégât.",
+        "kind": "perfect",
+        "target": 7,
+        "reward": 14,
+        "category": "Défi"
+    },
+    {
+        "id": "mission_082",
+        "name": "Pouvoir supérieur 7",
+        "description": "Améliore la puissance générale.",
+        "kind": "upgrade",
+        "target": 16,
+        "reward": 13,
+        "category": "Défi"
+    },
+    {
+        "id": "mission_083",
+        "name": "Art de la fusion 7",
+        "description": "Atteins un dé de niveau élevé.",
+        "kind": "dielevel",
+        "target": 10,
+        "reward": 15,
+        "category": "Défi"
+    },
+    {
+        "id": "mission_084",
+        "name": "Explorateur 7",
+        "description": "Joue plusieurs parties.",
+        "kind": "runs",
+        "target": 17,
+        "reward": 13,
+        "category": "Défi"
+    },
+    {
+        "id": "mission_085",
+        "name": "Premiers pas 8",
+        "description": "Termine une vague sans perdre le portail.",
+        "kind": "wave",
+        "target": 16,
+        "reward": 12,
+        "category": "Défi"
+    },
+    {
+        "id": "mission_086",
+        "name": "Collectionneur 8",
+        "description": "Débloque un nouvel élément.",
+        "kind": "unlock",
+        "target": 8,
+        "reward": 13,
+        "category": "Défi"
+    },
+    {
+        "id": "mission_087",
+        "name": "Fusion brillante 8",
+        "description": "Réalise des fusions de dés.",
+        "kind": "merge",
+        "target": 17,
+        "reward": 13,
+        "category": "Défi"
+    },
+    {
+        "id": "mission_088",
+        "name": "Gardien du portail 8",
+        "description": "Élimine des ennemis au fil des parties.",
+        "kind": "kill",
+        "target": 110,
+        "reward": 14,
+        "category": "Défi"
+    },
+    {
+        "id": "mission_089",
+        "name": "Économie avisée 8",
+        "description": "Gagne des pièces en combat.",
+        "kind": "coins",
+        "target": 250,
+        "reward": 13,
+        "category": "Défi"
+    },
+    {
+        "id": "mission_090",
+        "name": "Équipe variée 8",
+        "description": "Utilise plusieurs éléments différents.",
+        "kind": "elements",
+        "target": 11,
+        "reward": 14,
+        "category": "Défi"
+    },
+    {
+        "id": "mission_091",
+        "name": "Chasseur de boss 8",
+        "description": "Vaincs un gardien colossal.",
+        "kind": "boss",
+        "target": 8,
+        "reward": 16,
+        "category": "Défi"
+    },
+    {
+        "id": "mission_092",
+        "name": "Maître des vagues 8",
+        "description": "Atteins une vague avancée.",
+        "kind": "wave",
+        "target": 22,
+        "reward": 18,
+        "category": "Défi"
+    },
+    {
+        "id": "mission_093",
+        "name": "Défense solide 8",
+        "description": "Termine une vague sans subir de dégât.",
+        "kind": "perfect",
+        "target": 8,
+        "reward": 15,
+        "category": "Défi"
+    },
+    {
+        "id": "mission_094",
+        "name": "Pouvoir supérieur 8",
+        "description": "Améliore la puissance générale.",
+        "kind": "upgrade",
+        "target": 18,
+        "reward": 14,
+        "category": "Défi"
+    },
+    {
+        "id": "mission_095",
+        "name": "Art de la fusion 8",
+        "description": "Atteins un dé de niveau élevé.",
+        "kind": "dielevel",
+        "target": 11,
+        "reward": 16,
+        "category": "Défi"
+    },
+    {
+        "id": "mission_096",
+        "name": "Explorateur 8",
+        "description": "Joue plusieurs parties.",
+        "kind": "runs",
+        "target": 19,
+        "reward": 14,
+        "category": "Défi"
+    },
+    {
+        "id": "mission_097",
+        "name": "Premiers pas 9",
+        "description": "Termine une vague sans perdre le portail.",
+        "kind": "wave",
+        "target": 18,
+        "reward": 13,
+        "category": "Expert"
+    },
+    {
+        "id": "mission_098",
+        "name": "Collectionneur 9",
+        "description": "Débloque un nouvel élément.",
+        "kind": "unlock",
+        "target": 9,
+        "reward": 14,
+        "category": "Expert"
+    },
+    {
+        "id": "mission_099",
+        "name": "Fusion brillante 9",
+        "description": "Réalise des fusions de dés.",
+        "kind": "merge",
+        "target": 19,
+        "reward": 14,
+        "category": "Expert"
+    },
+    {
+        "id": "mission_100",
+        "name": "Gardien du portail 9",
+        "description": "Élimine des ennemis au fil des parties.",
+        "kind": "kill",
+        "target": 120,
+        "reward": 15,
+        "category": "Expert"
+    },
+    {
+        "id": "mission_101",
+        "name": "Économie avisée 9",
+        "description": "Gagne des pièces en combat.",
+        "kind": "coins",
+        "target": 260,
+        "reward": 14,
+        "category": "Expert"
+    },
+    {
+        "id": "mission_102",
+        "name": "Équipe variée 9",
+        "description": "Utilise plusieurs éléments différents.",
+        "kind": "elements",
+        "target": 12,
+        "reward": 15,
+        "category": "Expert"
+    },
+    {
+        "id": "mission_103",
+        "name": "Chasseur de boss 9",
+        "description": "Vaincs un gardien colossal.",
+        "kind": "boss",
+        "target": 9,
+        "reward": 17,
+        "category": "Expert"
+    },
+    {
+        "id": "mission_104",
+        "name": "Maître des vagues 9",
+        "description": "Atteins une vague avancée.",
+        "kind": "wave",
+        "target": 24,
+        "reward": 19,
+        "category": "Expert"
+    },
+    {
+        "id": "mission_105",
+        "name": "Défense solide 9",
+        "description": "Termine une vague sans subir de dégât.",
+        "kind": "perfect",
+        "target": 9,
+        "reward": 16,
+        "category": "Expert"
+    },
+    {
+        "id": "mission_106",
+        "name": "Pouvoir supérieur 9",
+        "description": "Améliore la puissance générale.",
+        "kind": "upgrade",
+        "target": 20,
+        "reward": 15,
+        "category": "Expert"
+    },
+    {
+        "id": "mission_107",
+        "name": "Art de la fusion 9",
+        "description": "Atteins un dé de niveau élevé.",
+        "kind": "dielevel",
+        "target": 12,
+        "reward": 17,
+        "category": "Expert"
+    },
+    {
+        "id": "mission_108",
+        "name": "Explorateur 9",
+        "description": "Joue plusieurs parties.",
+        "kind": "runs",
+        "target": 21,
+        "reward": 15,
+        "category": "Expert"
+    },
+    {
+        "id": "mission_109",
+        "name": "Premiers pas 10",
+        "description": "Termine une vague sans perdre le portail.",
+        "kind": "wave",
+        "target": 20,
+        "reward": 14,
+        "category": "Expert"
+    },
+    {
+        "id": "mission_110",
+        "name": "Collectionneur 10",
+        "description": "Débloque un nouvel élément.",
+        "kind": "unlock",
+        "target": 10,
+        "reward": 15,
+        "category": "Expert"
+    },
+    {
+        "id": "mission_111",
+        "name": "Fusion brillante 10",
+        "description": "Réalise des fusions de dés.",
+        "kind": "merge",
+        "target": 21,
+        "reward": 15,
+        "category": "Expert"
+    },
+    {
+        "id": "mission_112",
+        "name": "Gardien du portail 10",
+        "description": "Élimine des ennemis au fil des parties.",
+        "kind": "kill",
+        "target": 130,
+        "reward": 16,
+        "category": "Expert"
+    },
+    {
+        "id": "mission_113",
+        "name": "Économie avisée 10",
+        "description": "Gagne des pièces en combat.",
+        "kind": "coins",
+        "target": 270,
+        "reward": 15,
+        "category": "Expert"
+    },
+    {
+        "id": "mission_114",
+        "name": "Équipe variée 10",
+        "description": "Utilise plusieurs éléments différents.",
+        "kind": "elements",
+        "target": 13,
+        "reward": 16,
+        "category": "Expert"
+    },
+    {
+        "id": "mission_115",
+        "name": "Chasseur de boss 10",
+        "description": "Vaincs un gardien colossal.",
+        "kind": "boss",
+        "target": 10,
+        "reward": 18,
+        "category": "Expert"
+    },
+    {
+        "id": "mission_116",
+        "name": "Maître des vagues 10",
+        "description": "Atteins une vague avancée.",
+        "kind": "wave",
+        "target": 26,
+        "reward": 20,
+        "category": "Expert"
+    },
+    {
+        "id": "mission_117",
+        "name": "Défense solide 10",
+        "description": "Termine une vague sans subir de dégât.",
+        "kind": "perfect",
+        "target": 10,
+        "reward": 17,
+        "category": "Expert"
+    },
+    {
+        "id": "mission_118",
+        "name": "Pouvoir supérieur 10",
+        "description": "Améliore la puissance générale.",
+        "kind": "upgrade",
+        "target": 22,
+        "reward": 16,
+        "category": "Expert"
+    },
+    {
+        "id": "mission_119",
+        "name": "Art de la fusion 10",
+        "description": "Atteins un dé de niveau élevé.",
+        "kind": "dielevel",
+        "target": 13,
+        "reward": 18,
+        "category": "Expert"
+    },
+    {
+        "id": "mission_120",
+        "name": "Explorateur 10",
+        "description": "Joue plusieurs parties.",
+        "kind": "runs",
+        "target": 23,
+        "reward": 16,
+        "category": "Expert"
+    },
+  ],
+  achievements: [
+    {
+        "id": "achievement_001",
+        "name": "Départ prometteur",
+        "description": "Atteins la vague 2.",
+        "kind": "wave",
+        "target": 2,
+        "reward": 3
+    },
+    {
+        "id": "achievement_002",
+        "name": "Survivant",
+        "description": "Atteins la vague 5.",
+        "kind": "wave",
+        "target": 5,
+        "reward": 3
+    },
+    {
+        "id": "achievement_003",
+        "name": "Stratège",
+        "description": "Atteins la vague 10.",
+        "kind": "wave",
+        "target": 10,
+        "reward": 3
+    },
+    {
+        "id": "achievement_004",
+        "name": "Légende du portail",
+        "description": "Atteins la vague 20.",
+        "kind": "wave",
+        "target": 20,
+        "reward": 3
+    },
+    {
+        "id": "achievement_005",
+        "name": "Petit arsenal",
+        "description": "Possède 4 éléments.",
+        "kind": "unlocks",
+        "target": 4,
+        "reward": 3
+    },
+    {
+        "id": "achievement_006",
+        "name": "Grand arsenal",
+        "description": "Débloque 8 éléments.",
+        "kind": "unlocks",
+        "target": 8,
+        "reward": 3
+    },
+    {
+        "id": "achievement_007",
+        "name": "Main verte",
+        "description": "Élimine 25 ennemis.",
+        "kind": "kills",
+        "target": 25,
+        "reward": 3
+    },
+    {
+        "id": "achievement_008",
+        "name": "Chasseur",
+        "description": "Élimine 100 ennemis.",
+        "kind": "kills",
+        "target": 100,
+        "reward": 3
+    },
+    {
+        "id": "achievement_009",
+        "name": "Destructeur",
+        "description": "Élimine 500 ennemis.",
+        "kind": "kills",
+        "target": 500,
+        "reward": 3
+    },
+    {
+        "id": "achievement_010",
+        "name": "Fusionneur",
+        "description": "Fusionne 10 dés.",
+        "kind": "merges",
+        "target": 10,
+        "reward": 3
+    },
+    {
+        "id": "achievement_011",
+        "name": "Fusionneur expert",
+        "description": "Fusionne 50 dés.",
+        "kind": "merges",
+        "target": 50,
+        "reward": 3
+    },
+    {
+        "id": "achievement_012",
+        "name": "Niveau maître",
+        "description": "Crée un dé niveau 5.",
+        "kind": "maxdie",
+        "target": 5,
+        "reward": 3
+    },
+    {
+        "id": "achievement_013",
+        "name": "Fortune",
+        "description": "Accumule 500 pièces gagnées.",
+        "kind": "earned",
+        "target": 500,
+        "reward": 3
+    },
+    {
+        "id": "achievement_014",
+        "name": "Trésor",
+        "description": "Accumule 2000 pièces gagnées.",
+        "kind": "earned",
+        "target": 2000,
+        "reward": 3
+    },
+    {
+        "id": "achievement_015",
+        "name": "Boss vaincu",
+        "description": "Vaincs un boss.",
+        "kind": "bosses",
+        "target": 1,
+        "reward": 3
+    },
+    {
+        "id": "achievement_016",
+        "name": "Tueur de boss",
+        "description": "Vaincs 10 boss.",
+        "kind": "bosses",
+        "target": 10,
+        "reward": 3
+    },
+    {
+        "id": "achievement_017",
+        "name": "Départ prometteur 2",
+        "description": "Atteins la vague 2.",
+        "kind": "wave",
+        "target": 4,
+        "reward": 4
+    },
+    {
+        "id": "achievement_018",
+        "name": "Survivant 2",
+        "description": "Atteins la vague 5.",
+        "kind": "wave",
+        "target": 10,
+        "reward": 4
+    },
+    {
+        "id": "achievement_019",
+        "name": "Stratège 2",
+        "description": "Atteins la vague 10.",
+        "kind": "wave",
+        "target": 20,
+        "reward": 4
+    },
+    {
+        "id": "achievement_020",
+        "name": "Légende du portail 2",
+        "description": "Atteins la vague 20.",
+        "kind": "wave",
+        "target": 40,
+        "reward": 4
+    },
+    {
+        "id": "achievement_021",
+        "name": "Petit arsenal 2",
+        "description": "Possède 4 éléments.",
+        "kind": "unlocks",
+        "target": 8,
+        "reward": 4
+    },
+    {
+        "id": "achievement_022",
+        "name": "Grand arsenal 2",
+        "description": "Débloque 8 éléments.",
+        "kind": "unlocks",
+        "target": 16,
+        "reward": 4
+    },
+    {
+        "id": "achievement_023",
+        "name": "Main verte 2",
+        "description": "Élimine 25 ennemis.",
+        "kind": "kills",
+        "target": 50,
+        "reward": 4
+    },
+    {
+        "id": "achievement_024",
+        "name": "Chasseur 2",
+        "description": "Élimine 100 ennemis.",
+        "kind": "kills",
+        "target": 200,
+        "reward": 4
+    },
+    {
+        "id": "achievement_025",
+        "name": "Destructeur 2",
+        "description": "Élimine 500 ennemis.",
+        "kind": "kills",
+        "target": 1000,
+        "reward": 4
+    },
+    {
+        "id": "achievement_026",
+        "name": "Fusionneur 2",
+        "description": "Fusionne 10 dés.",
+        "kind": "merges",
+        "target": 20,
+        "reward": 4
+    },
+    {
+        "id": "achievement_027",
+        "name": "Fusionneur expert 2",
+        "description": "Fusionne 50 dés.",
+        "kind": "merges",
+        "target": 100,
+        "reward": 4
+    },
+    {
+        "id": "achievement_028",
+        "name": "Niveau maître 2",
+        "description": "Crée un dé niveau 5.",
+        "kind": "maxdie",
+        "target": 10,
+        "reward": 4
+    },
+    {
+        "id": "achievement_029",
+        "name": "Fortune 2",
+        "description": "Accumule 500 pièces gagnées.",
+        "kind": "earned",
+        "target": 1000,
+        "reward": 4
+    },
+    {
+        "id": "achievement_030",
+        "name": "Trésor 2",
+        "description": "Accumule 2000 pièces gagnées.",
+        "kind": "earned",
+        "target": 4000,
+        "reward": 4
+    },
+    {
+        "id": "achievement_031",
+        "name": "Boss vaincu 2",
+        "description": "Vaincs un boss.",
+        "kind": "bosses",
+        "target": 2,
+        "reward": 4
+    },
+    {
+        "id": "achievement_032",
+        "name": "Tueur de boss 2",
+        "description": "Vaincs 10 boss.",
+        "kind": "bosses",
+        "target": 20,
+        "reward": 4
+    },
+    {
+        "id": "achievement_033",
+        "name": "Départ prometteur 3",
+        "description": "Atteins la vague 2.",
+        "kind": "wave",
+        "target": 6,
+        "reward": 5
+    },
+    {
+        "id": "achievement_034",
+        "name": "Survivant 3",
+        "description": "Atteins la vague 5.",
+        "kind": "wave",
+        "target": 15,
+        "reward": 5
+    },
+    {
+        "id": "achievement_035",
+        "name": "Stratège 3",
+        "description": "Atteins la vague 10.",
+        "kind": "wave",
+        "target": 30,
+        "reward": 5
+    },
+    {
+        "id": "achievement_036",
+        "name": "Légende du portail 3",
+        "description": "Atteins la vague 20.",
+        "kind": "wave",
+        "target": 60,
+        "reward": 5
+    },
+    {
+        "id": "achievement_037",
+        "name": "Petit arsenal 3",
+        "description": "Possède 4 éléments.",
+        "kind": "unlocks",
+        "target": 12,
+        "reward": 5
+    },
+    {
+        "id": "achievement_038",
+        "name": "Grand arsenal 3",
+        "description": "Débloque 8 éléments.",
+        "kind": "unlocks",
+        "target": 24,
+        "reward": 5
+    },
+    {
+        "id": "achievement_039",
+        "name": "Main verte 3",
+        "description": "Élimine 25 ennemis.",
+        "kind": "kills",
+        "target": 75,
+        "reward": 5
+    },
+    {
+        "id": "achievement_040",
+        "name": "Chasseur 3",
+        "description": "Élimine 100 ennemis.",
+        "kind": "kills",
+        "target": 300,
+        "reward": 5
+    },
+    {
+        "id": "achievement_041",
+        "name": "Destructeur 3",
+        "description": "Élimine 500 ennemis.",
+        "kind": "kills",
+        "target": 1500,
+        "reward": 5
+    },
+    {
+        "id": "achievement_042",
+        "name": "Fusionneur 3",
+        "description": "Fusionne 10 dés.",
+        "kind": "merges",
+        "target": 30,
+        "reward": 5
+    },
+    {
+        "id": "achievement_043",
+        "name": "Fusionneur expert 3",
+        "description": "Fusionne 50 dés.",
+        "kind": "merges",
+        "target": 150,
+        "reward": 5
+    },
+    {
+        "id": "achievement_044",
+        "name": "Niveau maître 3",
+        "description": "Crée un dé niveau 5.",
+        "kind": "maxdie",
+        "target": 15,
+        "reward": 5
+    },
+    {
+        "id": "achievement_045",
+        "name": "Fortune 3",
+        "description": "Accumule 500 pièces gagnées.",
+        "kind": "earned",
+        "target": 1500,
+        "reward": 5
+    },
+    {
+        "id": "achievement_046",
+        "name": "Trésor 3",
+        "description": "Accumule 2000 pièces gagnées.",
+        "kind": "earned",
+        "target": 6000,
+        "reward": 5
+    },
+    {
+        "id": "achievement_047",
+        "name": "Boss vaincu 3",
+        "description": "Vaincs un boss.",
+        "kind": "bosses",
+        "target": 3,
+        "reward": 5
+    },
+    {
+        "id": "achievement_048",
+        "name": "Tueur de boss 3",
+        "description": "Vaincs 10 boss.",
+        "kind": "bosses",
+        "target": 30,
+        "reward": 5
+    },
+    {
+        "id": "achievement_049",
+        "name": "Départ prometteur 4",
+        "description": "Atteins la vague 2.",
+        "kind": "wave",
+        "target": 8,
+        "reward": 6
+    },
+    {
+        "id": "achievement_050",
+        "name": "Survivant 4",
+        "description": "Atteins la vague 5.",
+        "kind": "wave",
+        "target": 20,
+        "reward": 6
+    },
+    {
+        "id": "achievement_051",
+        "name": "Stratège 4",
+        "description": "Atteins la vague 10.",
+        "kind": "wave",
+        "target": 40,
+        "reward": 6
+    },
+    {
+        "id": "achievement_052",
+        "name": "Légende du portail 4",
+        "description": "Atteins la vague 20.",
+        "kind": "wave",
+        "target": 80,
+        "reward": 6
+    },
+    {
+        "id": "achievement_053",
+        "name": "Petit arsenal 4",
+        "description": "Possède 4 éléments.",
+        "kind": "unlocks",
+        "target": 16,
+        "reward": 6
+    },
+    {
+        "id": "achievement_054",
+        "name": "Grand arsenal 4",
+        "description": "Débloque 8 éléments.",
+        "kind": "unlocks",
+        "target": 32,
+        "reward": 6
+    },
+    {
+        "id": "achievement_055",
+        "name": "Main verte 4",
+        "description": "Élimine 25 ennemis.",
+        "kind": "kills",
+        "target": 100,
+        "reward": 6
+    },
+    {
+        "id": "achievement_056",
+        "name": "Chasseur 4",
+        "description": "Élimine 100 ennemis.",
+        "kind": "kills",
+        "target": 400,
+        "reward": 6
+    },
+    {
+        "id": "achievement_057",
+        "name": "Destructeur 4",
+        "description": "Élimine 500 ennemis.",
+        "kind": "kills",
+        "target": 2000,
+        "reward": 6
+    },
+    {
+        "id": "achievement_058",
+        "name": "Fusionneur 4",
+        "description": "Fusionne 10 dés.",
+        "kind": "merges",
+        "target": 40,
+        "reward": 6
+    },
+    {
+        "id": "achievement_059",
+        "name": "Fusionneur expert 4",
+        "description": "Fusionne 50 dés.",
+        "kind": "merges",
+        "target": 200,
+        "reward": 6
+    },
+    {
+        "id": "achievement_060",
+        "name": "Niveau maître 4",
+        "description": "Crée un dé niveau 5.",
+        "kind": "maxdie",
+        "target": 20,
+        "reward": 6
+    },
+    {
+        "id": "achievement_061",
+        "name": "Fortune 4",
+        "description": "Accumule 500 pièces gagnées.",
+        "kind": "earned",
+        "target": 2000,
+        "reward": 6
+    },
+    {
+        "id": "achievement_062",
+        "name": "Trésor 4",
+        "description": "Accumule 2000 pièces gagnées.",
+        "kind": "earned",
+        "target": 8000,
+        "reward": 6
+    },
+    {
+        "id": "achievement_063",
+        "name": "Boss vaincu 4",
+        "description": "Vaincs un boss.",
+        "kind": "bosses",
+        "target": 4,
+        "reward": 6
+    },
+    {
+        "id": "achievement_064",
+        "name": "Tueur de boss 4",
+        "description": "Vaincs 10 boss.",
+        "kind": "bosses",
+        "target": 40,
+        "reward": 6
+    },
+    {
+        "id": "achievement_065",
+        "name": "Départ prometteur 5",
+        "description": "Atteins la vague 2.",
+        "kind": "wave",
+        "target": 10,
+        "reward": 7
+    },
+    {
+        "id": "achievement_066",
+        "name": "Survivant 5",
+        "description": "Atteins la vague 5.",
+        "kind": "wave",
+        "target": 25,
+        "reward": 7
+    },
+    {
+        "id": "achievement_067",
+        "name": "Stratège 5",
+        "description": "Atteins la vague 10.",
+        "kind": "wave",
+        "target": 50,
+        "reward": 7
+    },
+    {
+        "id": "achievement_068",
+        "name": "Légende du portail 5",
+        "description": "Atteins la vague 20.",
+        "kind": "wave",
+        "target": 100,
+        "reward": 7
+    },
+    {
+        "id": "achievement_069",
+        "name": "Petit arsenal 5",
+        "description": "Possède 4 éléments.",
+        "kind": "unlocks",
+        "target": 20,
+        "reward": 7
+    },
+    {
+        "id": "achievement_070",
+        "name": "Grand arsenal 5",
+        "description": "Débloque 8 éléments.",
+        "kind": "unlocks",
+        "target": 40,
+        "reward": 7
+    },
+    {
+        "id": "achievement_071",
+        "name": "Main verte 5",
+        "description": "Élimine 25 ennemis.",
+        "kind": "kills",
+        "target": 125,
+        "reward": 7
+    },
+    {
+        "id": "achievement_072",
+        "name": "Chasseur 5",
+        "description": "Élimine 100 ennemis.",
+        "kind": "kills",
+        "target": 500,
+        "reward": 7
+    },
+    {
+        "id": "achievement_073",
+        "name": "Destructeur 5",
+        "description": "Élimine 500 ennemis.",
+        "kind": "kills",
+        "target": 2500,        "reward": 7
+    },
+    {
+        "id": "achievement_074",
+        "name": "Fusionneur 5",
+        "description": "Fusionne 10 dés.",
+        "kind": "merges",
+        "target": 50,
+        "reward": 7
+    },
+    {
+        "id": "achievement_075",
+        "name": "Fusionneur expert 5",
+        "description": "Fusionne 50 dés.",
+        "kind": "merges",
+        "target": 250,
+        "reward": 7
+    },
+    {
+        "id": "achievement_076",
+        "name": "Niveau maître 5",
+        "description": "Crée un dé niveau 5.",
+        "kind": "maxdie",
+        "target": 25,
+        "reward": 7
+    },
+    {
+        "id": "achievement_077",
+        "name": "Fortune 5",
+        "description": "Accumule 500 pièces gagnées.",
+        "kind": "earned",
+        "target": 2500,
+        "reward": 7
+    },
+    {
+        "id": "achievement_078",
+        "name": "Trésor 5",
+        "description": "Accumule 2000 pièces gagnées.",
+        "kind": "earned",
+        "target": 10000,
+        "reward": 7
+    },
+    {
+        "id": "achievement_079",
+        "name": "Boss vaincu 5",
+        "description": "Vaincs un boss.",
+        "kind": "bosses",
+        "target": 5,
+        "reward": 7
+    },
+    {
+        "id": "achievement_080",
+        "name": "Tueur de boss 5",
+        "description": "Vaincs 10 boss.",
+        "kind": "bosses",
+        "target": 50,
+        "reward": 7
+    },
+    {
+        "id": "achievement_081",
+        "name": "Départ prometteur 6",
+        "description": "Atteins la vague 2.",
+        "kind": "wave",
+        "target": 12,
+        "reward": 8
+    },
+    {
+        "id": "achievement_082",
+        "name": "Survivant 6",
+        "description": "Atteins la vague 5.",
+        "kind": "wave",
+        "target": 30,
+        "reward": 8
+    },
+    {
+        "id": "achievement_083",
+        "name": "Stratège 6",
+        "description": "Atteins la vague 10.",
+        "kind": "wave",
+        "target": 60,
+        "reward": 8
+    },
+    {
+        "id": "achievement_084",
+        "name": "Légende du portail 6",
+        "description": "Atteins la vague 20.",
+        "kind": "wave",
+        "target": 120,
+        "reward": 8
+    },
+    {
+        "id": "achievement_085",
+        "name": "Petit arsenal 6",
+        "description": "Possède 4 éléments.",
+        "kind": "unlocks",
+        "target": 24,
+        "reward": 8
+    },
+    {
+        "id": "achievement_086",
+        "name": "Grand arsenal 6",
+        "description": "Débloque 8 éléments.",
+        "kind": "unlocks",
+        "target": 48,
+        "reward": 8
+    },
+    {
+        "id": "achievement_087",
+        "name": "Main verte 6",
+        "description": "Élimine 25 ennemis.",
+        "kind": "kills",
+        "target": 150,
+        "reward": 8
+    },
+    {
+        "id": "achievement_088",
+        "name": "Chasseur 6",
+        "description": "Élimine 100 ennemis.",
+        "kind": "kills",
+        "target": 600,
+        "reward": 8
+    },
+    {
+        "id": "achievement_089",
+        "name": "Destructeur 6",
+        "description": "Élimine 500 ennemis.",
+        "kind": "kills",
+        "target": 3000,
+        "reward": 8
+    },
+    {
+        "id": "achievement_090",
+        "name": "Fusionneur 6",
+        "description": "Fusionne 10 dés.",
+        "kind": "merges",
+        "target": 60,
+        "reward": 8
+    },
+    {
+        "id": "achievement_091",
+        "name": "Fusionneur expert 6",
+        "description": "Fusionne 50 dés.",
+        "kind": "merges",
+        "target": 300,
+        "reward": 8
+    },
+    {
+        "id": "achievement_092",
+        "name": "Niveau maître 6",
+        "description": "Crée un dé niveau 5.",
+        "kind": "maxdie",
+        "target": 30,
+        "reward": 8
+    },
+    {
+        "id": "achievement_093",
+        "name": "Fortune 6",
+        "description": "Accumule 500 pièces gagnées.",
+        "kind": "earned",
+        "target": 3000,
+        "reward": 8
+    },
+    {
+        "id": "achievement_094",
+        "name": "Trésor 6",
+        "description": "Accumule 2000 pièces gagnées.",
+        "kind": "earned",
+        "target": 12000,
+        "reward": 8
+    },
+    {
+        "id": "achievement_095",
+        "name": "Boss vaincu 6",
+        "description": "Vaincs un boss.",
+        "kind": "bosses",
+        "target": 6,
+        "reward": 8
+    },
+    {
+        "id": "achievement_096",
+        "name": "Tueur de boss 6",
+        "description": "Vaincs 10 boss.",
+        "kind": "bosses",
+        "target": 60,
+        "reward": 8
+    },
+    {
+        "id": "achievement_097",
+        "name": "Départ prometteur 7",
+        "description": "Atteins la vague 2.",
+        "kind": "wave",
+        "target": 14,
+        "reward": 9
+    },
+    {
+        "id": "achievement_098",
+        "name": "Survivant 7",
+        "description": "Atteins la vague 5.",
+        "kind": "wave",
+        "target": 35,
+        "reward": 9
+    },
+    {
+        "id": "achievement_099",
+        "name": "Stratège 7",
+        "description": "Atteins la vague 10.",
+        "kind": "wave",
+        "target": 70,
+        "reward": 9
+    },
+    {
+        "id": "achievement_100",
+        "name": "Légende du portail 7",
+        "description": "Atteins la vague 20.",
+        "kind": "wave",
+        "target": 140,
+        "reward": 9
+    },
+    {
+        "id": "achievement_101",
+        "name": "Petit arsenal 7",
+        "description": "Possède 4 éléments.",
+        "kind": "unlocks",
+        "target": 28,
+        "reward": 9
+    },
+    {
+        "id": "achievement_102",
+        "name": "Grand arsenal 7",
+        "description": "Débloque 8 éléments.",
+        "kind": "unlocks",
+        "target": 56,
+        "reward": 9
+    },
+    {
+        "id": "achievement_103",
+        "name": "Main verte 7",
+        "description": "Élimine 25 ennemis.",
+        "kind": "kills",
+        "target": 175,
+        "reward": 9
+    },
+    {
+        "id": "achievement_104",
+        "name": "Chasseur 7",
+        "description": "Élimine 100 ennemis.",
+        "kind": "kills",
+        "target": 700,
+        "reward": 9
+    },
+    {
+        "id": "achievement_105",
+        "name": "Destructeur 7",
+        "description": "Élimine 500 ennemis.",
+        "kind": "kills",
+        "target": 3500,
+        "reward": 9
+    },
+    {
+        "id": "achievement_106",
+        "name": "Fusionneur 7",
+        "description": "Fusionne 10 dés.",
+        "kind": "merges",
+        "target": 70,
+        "reward": 9
+    },
+    {
+        "id": "achievement_107",
+        "name": "Fusionneur expert 7",
+        "description": "Fusionne 50 dés.",
+        "kind": "merges",
+        "target": 350,
+        "reward": 9
+    },
+    {
+        "id": "achievement_108",
+        "name": "Niveau maître 7",
+        "description": "Crée un dé niveau 5.",
+        "kind": "maxdie",
+        "target": 35,
+        "reward": 9
+    },
+    {
+        "id": "achievement_109",
+        "name": "Fortune 7",
+        "description": "Accumule 500 pièces gagnées.",
+        "kind": "earned",
+        "target": 3500,
+        "reward": 9
+    },
+    {
+        "id": "achievement_110",
+        "name": "Trésor 7",
+        "description": "Accumule 2000 pièces gagnées.",
+        "kind": "earned",
+        "target": 14000,
+        "reward": 9
+    },
+    {
+        "id": "achievement_111",
+        "name": "Boss vaincu 7",
+        "description": "Vaincs un boss.",
+        "kind": "bosses",
+        "target": 7,
+        "reward": 9
+    },
+    {
+        "id": "achievement_112",
+        "name": "Tueur de boss 7",
+        "description": "Vaincs 10 boss.",
+        "kind": "bosses",
+        "target": 70,
+        "reward": 9
+    },
+    {
+        "id": "achievement_113",
+        "name": "Départ prometteur 8",
+        "description": "Atteins la vague 2.",
+        "kind": "wave",
+        "target": 16,
+        "reward": 10
+    },
+    {
+        "id": "achievement_114",
+        "name": "Survivant 8",
+        "description": "Atteins la vague 5.",
+        "kind": "wave",
+        "target": 40,
+        "reward": 10
+    },
+    {
+        "id": "achievement_115",
+        "name": "Stratège 8",
+        "description": "Atteins la vague 10.",
+        "kind": "wave",
+        "target": 80,
+        "reward": 10
+    },
+    {
+        "id": "achievement_116",
+        "name": "Légende du portail 8",
+        "description": "Atteins la vague 20.",
+        "kind": "wave",
+        "target": 160,
+        "reward": 10
+    },
+    {
+        "id": "achievement_117",
+        "name": "Petit arsenal 8",
+        "description": "Possède 4 éléments.",
+        "kind": "unlocks",
+        "target": 32,
+        "reward": 10
+    },
+    {
+        "id": "achievement_118",
+        "name": "Grand arsenal 8",
+        "description": "Débloque 8 éléments.",
+        "kind": "unlocks",
+        "target": 64,
+        "reward": 10
+    },
+    {
+        "id": "achievement_119",
+        "name": "Main verte 8",
+        "description": "Élimine 25 ennemis.",
+        "kind": "kills",
+        "target": 200,
+        "reward": 10
+    },
+    {
+        "id": "achievement_120",
+        "name": "Chasseur 8",
+        "description": "Élimine 100 ennemis.",
+        "kind": "kills",
+        "target": 800,
+        "reward": 10
+    },
+  ],
+  relics: [
+    {
+        "id": "relic_001",
+        "name": "Noyau de givre",
+        "element": "Glace",
+        "description": "Les ralentissements durent plus longtemps.",
+        "rarity": "Commun",
+        "cost": 3,
+        "power": 1.0
+    },
+    {
+        "id": "relic_002",
+        "name": "Braise ancienne",
+        "element": "Feu",
+        "description": "Les brûlures sont renforcées.",
+        "rarity": "Commun",
+        "cost": 5,
+        "power": 1.08
+    },
+    {
+        "id": "relic_003",
+        "name": "Bobine orageuse",
+        "element": "Énergie",
+        "description": "Les éclairs frappent plus fort.",
+        "rarity": "Commun",
+        "cost": 7,
+        "power": 1.16
+    },
+    {
+        "id": "relic_004",
+        "name": "Graine toxique",
+        "element": "Poison",
+        "description": "Le poison agit plus longtemps.",
+        "rarity": "Commun",
+        "cost": 9,
+        "power": 1.24
+    },
+    {
+        "id": "relic_005",
+        "name": "Plume du zéphyr",
+        "element": "Vent",
+        "description": "Les tirs sont légèrement accélérés.",
+        "rarity": "Commun",
+        "cost": 11,
+        "power": 1.32
+    },
+    {
+        "id": "relic_006",
+        "name": "Pierre du titan",
+        "element": "Terre",
+        "description": "Les impacts de zone sont renforcés.",
+        "rarity": "Commun",
+        "cost": 13,
+        "power": 1.0
+    },
+    {
+        "id": "relic_007",
+        "name": "Éclat solaire",
+        "element": "Lumière",
+        "description": "Les coups critiques sont plus fréquents.",
+        "rarity": "Commun",
+        "cost": 15,
+        "power": 1.08
+    },
+    {
+        "id": "relic_008",
+        "name": "Masque nocturne",
+        "element": "Ombre",
+        "description": "Les marques amplifient davantage les dégâts.",
+        "rarity": "Commun",
+        "cost": 17,
+        "power": 1.16
+    },
+    {
+        "id": "relic_009",
+        "name": "Bourse du marchand",
+        "element": "Économie",
+        "description": "Les ennemis rapportent davantage de pièces.",
+        "rarity": "Commun",
+        "cost": 19,
+        "power": 1.24
+    },
+    {
+        "id": "relic_010",
+        "name": "Boussole du veilleur",
+        "element": "Défense",
+        "description": "Le portail commence avec un bonus de protection.",
+        "rarity": "Commun",
+        "cost": 21,
+        "power": 1.32
+    },
+    {
+        "id": "relic_011",
+        "name": "Sablier fendu",
+        "element": "Tempo",
+        "description": "Le temps de recharge est réduit.",
+        "rarity": "Commun",
+        "cost": 23,
+        "power": 1.0
+    },
+    {
+        "id": "relic_012",
+        "name": "Couronne du fusionneur",
+        "element": "Fusion",
+        "description": "Les dés fusionnés gagnent un bonus temporaire.",
+        "rarity": "Commun",
+        "cost": 25,
+        "power": 1.08
+    },
+    {
+        "id": "relic_013",
+        "name": "Noyau de givre · 2",
+        "element": "Glace",
+        "description": "Les ralentissements durent plus longtemps.",
+        "rarity": "Commun",
+        "cost": 3,
+        "power": 1.16
+    },
+    {
+        "id": "relic_014",
+        "name": "Braise ancienne · 2",
+        "element": "Feu",
+        "description": "Les brûlures sont renforcées.",
+        "rarity": "Commun",
+        "cost": 5,
+        "power": 1.24
+    },
+    {
+        "id": "relic_015",
+        "name": "Bobine orageuse · 2",
+        "element": "Énergie",
+        "description": "Les éclairs frappent plus fort.",
+        "rarity": "Commun",
+        "cost": 7,
+        "power": 1.32
+    },
+    {
+        "id": "relic_016",
+        "name": "Graine toxique · 2",
+        "element": "Poison",
+        "description": "Le poison agit plus longtemps.",
+        "rarity": "Rare",
+        "cost": 9,
+        "power": 1.0
+    },
+    {
+        "id": "relic_017",
+        "name": "Plume du zéphyr · 2",
+        "element": "Vent",
+        "description": "Les tirs sont légèrement accélérés.",
+        "rarity": "Rare",
+        "cost": 11,
+        "power": 1.08
+    },
+    {
+        "id": "relic_018",
+        "name": "Pierre du titan · 2",
+        "element": "Terre",
+        "description": "Les impacts de zone sont renforcés.",
+        "rarity": "Rare",
+        "cost": 13,
+        "power": 1.16
+    },
+    {
+        "id": "relic_019",
+        "name": "Éclat solaire · 2",
+        "element": "Lumière",
+        "description": "Les coups critiques sont plus fréquents.",
+        "rarity": "Rare",
+        "cost": 15,
+        "power": 1.24
+    },
+    {
+        "id": "relic_020",
+        "name": "Masque nocturne · 2",
+        "element": "Ombre",
+        "description": "Les marques amplifient davantage les dégâts.",
+        "rarity": "Rare",
+        "cost": 17,
+        "power": 1.32
+    },
+    {
+        "id": "relic_021",
+        "name": "Bourse du marchand · 2",
+        "element": "Économie",
+        "description": "Les ennemis rapportent davantage de pièces.",
+        "rarity": "Rare",
+        "cost": 19,
+        "power": 1.0
+    },
+    {
+        "id": "relic_022",
+        "name": "Boussole du veilleur · 2",
+        "element": "Défense",
+        "description": "Le portail commence avec un bonus de protection.",
+        "rarity": "Rare",
+        "cost": 21,
+        "power": 1.08
+    },
+    {
+        "id": "relic_023",
+        "name": "Sablier fendu · 2",
+        "element": "Tempo",
+        "description": "Le temps de recharge est réduit.",
+        "rarity": "Rare",
+        "cost": 23,
+        "power": 1.16
+    },
+    {
+        "id": "relic_024",
+        "name": "Couronne du fusionneur · 2",
+        "element": "Fusion",
+        "description": "Les dés fusionnés gagnent un bonus temporaire.",
+        "rarity": "Rare",
+        "cost": 25,
+        "power": 1.24
+    },
+    {
+        "id": "relic_025",
+        "name": "Noyau de givre · 3",
+        "element": "Glace",
+        "description": "Les ralentissements durent plus longtemps.",
+        "rarity": "Rare",
+        "cost": 3,
+        "power": 1.32
+    },
+    {
+        "id": "relic_026",
+        "name": "Braise ancienne · 3",
+        "element": "Feu",
+        "description": "Les brûlures sont renforcées.",
+        "rarity": "Rare",
+        "cost": 5,
+        "power": 1.0
+    },
+    {
+        "id": "relic_027",
+        "name": "Bobine orageuse · 3",
+        "element": "Énergie",
+        "description": "Les éclairs frappent plus fort.",
+        "rarity": "Rare",
+        "cost": 7,
+        "power": 1.08
+    },
+    {
+        "id": "relic_028",
+        "name": "Graine toxique · 3",
+        "element": "Poison",
+        "description": "Le poison agit plus longtemps.",
+        "rarity": "Rare",
+        "cost": 9,
+        "power": 1.16
+    },
+    {
+        "id": "relic_029",
+        "name": "Plume du zéphyr · 3",
+        "element": "Vent",
+        "description": "Les tirs sont légèrement accélérés.",
+        "rarity": "Rare",
+        "cost": 11,
+        "power": 1.24
+    },
+    {
+        "id": "relic_030",
+        "name": "Pierre du titan · 3",
+        "element": "Terre",
+        "description": "Les impacts de zone sont renforcés.",
+        "rarity": "Rare",
+        "cost": 13,
+        "power": 1.32
+    },
+    {
+        "id": "relic_031",
+        "name": "Éclat solaire · 3",
+        "element": "Lumière",
+        "description": "Les coups critiques sont plus fréquents.",
+        "rarity": "Épique",
+        "cost": 15,
+        "power": 1.0
+    },
+    {
+        "id": "relic_032",
+        "name": "Masque nocturne · 3",
+        "element": "Ombre",
+        "description": "Les marques amplifient davantage les dégâts.",
+        "rarity": "Épique",
+        "cost": 17,
+        "power": 1.08
+    },
+    {
+        "id": "relic_033",
+        "name": "Bourse du marchand · 3",
+        "element": "Économie",
+        "description": "Les ennemis rapportent davantage de pièces.",
+        "rarity": "Épique",
+        "cost": 19,
+        "power": 1.16
+    },
+    {
+        "id": "relic_034",
+        "name": "Boussole du veilleur · 3",
+        "element": "Défense",
+        "description": "Le portail commence avec un bonus de protection.",
+        "rarity": "Épique",
+        "cost": 21,
+        "power": 1.24
+    },
+    {
+        "id": "relic_035",
+        "name": "Sablier fendu · 3",
+        "element": "Tempo",
+        "description": "Le temps de recharge est réduit.",
+        "rarity": "Épique",
+        "cost": 23,
+        "power": 1.32
+    },
+    {
+        "id": "relic_036",
+        "name": "Couronne du fusionneur · 3",
+        "element": "Fusion",
+        "description": "Les dés fusionnés gagnent un bonus temporaire.",
+        "rarity": "Épique",
+        "cost": 25,
+        "power": 1.0
+    },
+    {
+        "id": "relic_037",
+        "name": "Noyau de givre · 4",
+        "element": "Glace",
+        "description": "Les ralentissements durent plus longtemps.",
+        "rarity": "Épique",
+        "cost": 3,
+        "power": 1.08
+    },
+    {
+        "id": "relic_038",
+        "name": "Braise ancienne · 4",
+        "element": "Feu",
+        "description": "Les brûlures sont renforcées.",
+        "rarity": "Épique",
+        "cost": 5,
+        "power": 1.16
+    },
+    {
+        "id": "relic_039",
+        "name": "Bobine orageuse · 4",
+        "element": "Énergie",
+        "description": "Les éclairs frappent plus fort.",
+        "rarity": "Épique",
+        "cost": 7,
+        "power": 1.24
+    },
+    {
+        "id": "relic_040",
+        "name": "Graine toxique · 4",
+        "element": "Poison",
+        "description": "Le poison agit plus longtemps.",
+        "rarity": "Épique",
+        "cost": 9,
+        "power": 1.32
+    },
+    {
+        "id": "relic_041",
+        "name": "Plume du zéphyr · 4",
+        "element": "Vent",
+        "description": "Les tirs sont légèrement accélérés.",
+        "rarity": "Épique",
+        "cost": 11,
+        "power": 1.0
+    },
+    {
+        "id": "relic_042",
+        "name": "Pierre du titan · 4",
+        "element": "Terre",
+        "description": "Les impacts de zone sont renforcés.",
+        "rarity": "Épique",
+        "cost": 13,
+        "power": 1.08
+    },
+    {
+        "id": "relic_043",
+        "name": "Éclat solaire · 4",
+        "element": "Lumière",
+        "description": "Les coups critiques sont plus fréquents.",
+        "rarity": "Épique",
+        "cost": 15,
+        "power": 1.16
+    },
+    {
+        "id": "relic_044",
+        "name": "Masque nocturne · 4",
+        "element": "Ombre",
+        "description": "Les marques amplifient davantage les dégâts.",
+        "rarity": "Épique",
+        "cost": 17,
+        "power": 1.24
+    },
+    {
+        "id": "relic_045",
+        "name": "Bourse du marchand · 4",
+        "element": "Économie",
+        "description": "Les ennemis rapportent davantage de pièces.",
+        "rarity": "Épique",
+        "cost": 19,
+        "power": 1.32
+    },
+    {
+        "id": "relic_046",
+        "name": "Boussole du veilleur · 4",
+        "element": "Défense",
+        "description": "Le portail commence avec un bonus de protection.",
+        "rarity": "Légendaire",
+        "cost": 21,
+        "power": 1.0
+    },
+    {
+        "id": "relic_047",
+        "name": "Sablier fendu · 4",
+        "element": "Tempo",
+        "description": "Le temps de recharge est réduit.",
+        "rarity": "Légendaire",
+        "cost": 23,
+        "power": 1.08
+    },
+    {
+        "id": "relic_048",
+        "name": "Couronne du fusionneur · 4",
+        "element": "Fusion",
+        "description": "Les dés fusionnés gagnent un bonus temporaire.",
+        "rarity": "Légendaire",
+        "cost": 25,
+        "power": 1.16
+    },
+    {
+        "id": "relic_049",
+        "name": "Noyau de givre · 5",
+        "element": "Glace",
+        "description": "Les ralentissements durent plus longtemps.",
+        "rarity": "Légendaire",
+        "cost": 3,
+        "power": 1.24
+    },
+    {
+        "id": "relic_050",
+        "name": "Braise ancienne · 5",
+        "element": "Feu",
+        "description": "Les brûlures sont renforcées.",
+        "rarity": "Légendaire",
+        "cost": 5,
+        "power": 1.32
+    },
+    {
+        "id": "relic_051",
+        "name": "Bobine orageuse · 5",
+        "element": "Énergie",
+        "description": "Les éclairs frappent plus fort.",
+        "rarity": "Légendaire",
+        "cost": 7,
+        "power": 1.0
+    },
+    {
+        "id": "relic_052",
+        "name": "Graine toxique · 5",
+        "element": "Poison",
+        "description": "Le poison agit plus longtemps.",
+        "rarity": "Légendaire",
+        "cost": 9,
+        "power": 1.08
+    },
+    {
+        "id": "relic_053",
+        "name": "Plume du zéphyr · 5",
+        "element": "Vent",
+        "description": "Les tirs sont légèrement accélérés.",
+        "rarity": "Légendaire",
+        "cost": 11,
+        "power": 1.16
+    },
+    {
+        "id": "relic_054",
+        "name": "Pierre du titan · 5",
+        "element": "Terre",
+        "description": "Les impacts de zone sont renforcés.",
+        "rarity": "Légendaire",
+        "cost": 13,
+        "power": 1.24
+    },
+    {
+        "id": "relic_055",
+        "name": "Éclat solaire · 5",
+        "element": "Lumière",
+        "description": "Les coups critiques sont plus fréquents.",
+        "rarity": "Légendaire",
+        "cost": 15,
+        "power": 1.32
+    },
+    {
+        "id": "relic_056",
+        "name": "Masque nocturne · 5",
+        "element": "Ombre",
+        "description": "Les marques amplifient davantage les dégâts.",
+        "rarity": "Légendaire",
+        "cost": 17,
+        "power": 1.0
+    },
+    {
+        "id": "relic_057",
+        "name": "Bourse du marchand · 5",
+        "element": "Économie",
+        "description": "Les ennemis rapportent davantage de pièces.",
+        "rarity": "Légendaire",
+        "cost": 19,
+        "power": 1.08
+    },
+    {
+        "id": "relic_058",
+        "name": "Boussole du veilleur · 5",
+        "element": "Défense",
+        "description": "Le portail commence avec un bonus de protection.",
+        "rarity": "Légendaire",
+        "cost": 21,
+        "power": 1.16
+    },
+    {
+        "id": "relic_059",
+        "name": "Sablier fendu · 5",
+        "element": "Tempo",
+        "description": "Le temps de recharge est réduit.",
+        "rarity": "Légendaire",
+        "cost": 23,
+        "power": 1.24
+    },
+    {
+        "id": "relic_060",
+        "name": "Couronne du fusionneur · 5",
+        "element": "Fusion",
+        "description": "Les dés fusionnés gagnent un bonus temporaire.",
+        "rarity": "Légendaire",
+        "cost": 25,
+        "power": 1.32
+    },
+  ],
+  enemies: [
+    {
+        "id": "enemy_001",
+        "name": "Gobelin éclaireur",
+        "description": "Rapide et fragile",
+        "trait": "standard",
+        "health_scale": 1.09,
+        "speed_scale": 1.17
+    },
+    {
+        "id": "enemy_002",
+        "name": "Golem d'argile",
+        "description": "Lent et robuste",
+        "trait": "armored",
+        "health_scale": 1.96,
+        "speed_scale": 0.73
+    },
+    {
+        "id": "enemy_003",
+        "name": "Spectre brumeux",
+        "description": "Se déplace par à-coups",
+        "trait": "phase",
+        "health_scale": 1.31,
+        "speed_scale": 1.01
+    },
+    {
+        "id": "enemy_004",
+        "name": "Slime acide",
+        "description": "Laisse une zone toxique",
+        "trait": "toxic",
+        "health_scale": 1.2,
+        "speed_scale": 0.91
+    },
+    {
+        "id": "enemy_005",
+        "name": "Chauve-souris",
+        "description": "Très rapide",
+        "trait": "swift",
+        "health_scale": 0.76,
+        "speed_scale": 1.47
+    },
+    {
+        "id": "enemy_006",
+        "name": "Sentinelle",
+        "description": "Protège les ennemis proches",
+        "trait": "guard",
+        "health_scale": 1.64,
+        "speed_scale": 0.86
+    },
+    {
+        "id": "enemy_007",
+        "name": "Mimique",
+        "description": "Surprend avec un regain de vitesse",
+        "trait": "trick",
+        "health_scale": 1.36,
+        "speed_scale": 1.01
+    },
+    {
+        "id": "enemy_008",
+        "name": "Colosse runique",
+        "description": "Mini-boss résistant",
+        "trait": "elite",
+        "health_scale": 3.27,
+        "speed_scale": 0.66
+    },
+    {
+        "id": "enemy_009",
+        "name": "Araignée des failles",
+        "description": "Se divise en petites créatures",
+        "trait": "split",
+        "health_scale": 1.74,
+        "speed_scale": 1.12
+    },
+    {
+        "id": "enemy_010",
+        "name": "Oracle obscur",
+        "description": "Renforce les ennemis voisins",
+        "trait": "support",
+        "health_scale": 1.53,        "speed_scale": 0.81
+    },
+    {
+        "id": "enemy_011",
+        "name": "Gobelin éclaireur vétéran 2",
+        "description": "Rapide et fragile",
+        "trait": "standard",
+        "health_scale": 1.18,
+        "speed_scale": 1.18
+    },
+    {
+        "id": "enemy_012",
+        "name": "Golem d'argile vétéran 2",
+        "description": "Lent et robuste",
+        "trait": "armored",
+        "health_scale": 2.12,
+        "speed_scale": 0.74
+    },
+    {
+        "id": "enemy_013",
+        "name": "Spectre brumeux vétéran 2",
+        "description": "Se déplace par à-coups",
+        "trait": "phase",
+        "health_scale": 1.42,
+        "speed_scale": 1.03
+    },
+    {
+        "id": "enemy_014",
+        "name": "Slime acide vétéran 2",
+        "description": "Laisse une zone toxique",
+        "trait": "toxic",
+        "health_scale": 1.3,
+        "speed_scale": 0.93
+    },
+    {
+        "id": "enemy_015",
+        "name": "Chauve-souris vétéran 2",
+        "description": "Très rapide",
+        "trait": "swift",
+        "health_scale": 0.83,
+        "speed_scale": 1.49
+    },
+    {
+        "id": "enemy_016",
+        "name": "Sentinelle vétéran 2",
+        "description": "Protège les ennemis proches",
+        "trait": "guard",
+        "health_scale": 1.77,
+        "speed_scale": 0.88
+    },
+    {
+        "id": "enemy_017",
+        "name": "Mimique vétéran 2",
+        "description": "Surprend avec un regain de vitesse",
+        "trait": "trick",
+        "health_scale": 1.47,
+        "speed_scale": 1.03
+    },
+    {
+        "id": "enemy_018",
+        "name": "Colosse runique vétéran 2",
+        "description": "Mini-boss résistant",
+        "trait": "elite",
+        "health_scale": 3.54,
+        "speed_scale": 0.67
+    },
+    {
+        "id": "enemy_019",
+        "name": "Araignée des failles vétéran 2",
+        "description": "Se divise en petites créatures",
+        "trait": "split",
+        "health_scale": 1.89,
+        "speed_scale": 1.13
+    },
+    {
+        "id": "enemy_020",
+        "name": "Oracle obscur vétéran 2",
+        "description": "Renforce les ennemis voisins",
+        "trait": "support",
+        "health_scale": 1.65,
+        "speed_scale": 0.82
+    },
+    {
+        "id": "enemy_021",
+        "name": "Gobelin éclaireur vétéran 3",
+        "description": "Rapide et fragile",
+        "trait": "standard",
+        "health_scale": 1.27,
+        "speed_scale": 1.2
+    },
+    {
+        "id": "enemy_022",
+        "name": "Golem d'argile vétéran 3",
+        "description": "Lent et robuste",
+        "trait": "armored",
+        "health_scale": 2.29,
+        "speed_scale": 0.75
+    },
+    {
+        "id": "enemy_023",
+        "name": "Spectre brumeux vétéran 3",
+        "description": "Se déplace par à-coups",
+        "trait": "phase",
+        "health_scale": 1.52,
+        "speed_scale": 1.04
+    },
+    {
+        "id": "enemy_024",
+        "name": "Slime acide vétéran 3",
+        "description": "Laisse une zone toxique",
+        "trait": "toxic",
+        "health_scale": 1.4,
+        "speed_scale": 0.94
+    },
+    {
+        "id": "enemy_025",
+        "name": "Chauve-souris vétéran 3",
+        "description": "Très rapide",
+        "trait": "swift",
+        "health_scale": 0.89,
+        "speed_scale": 1.52
+    },
+    {
+        "id": "enemy_026",
+        "name": "Sentinelle vétéran 3",
+        "description": "Protège les ennemis proches",
+        "trait": "guard",
+        "health_scale": 1.91,
+        "speed_scale": 0.89
+    },
+    {
+        "id": "enemy_027",
+        "name": "Mimique vétéran 3",
+        "description": "Surprend avec un regain de vitesse",
+        "trait": "trick",
+        "health_scale": 1.59,
+        "speed_scale": 1.04
+    },
+    {
+        "id": "enemy_028",
+        "name": "Colosse runique vétéran 3",
+        "description": "Mini-boss résistant",
+        "trait": "elite",
+        "health_scale": 3.81,
+        "speed_scale": 0.68
+    },
+    {
+        "id": "enemy_029",
+        "name": "Araignée des failles vétéran 3",
+        "description": "Se divise en petites créatures",
+        "trait": "split",
+        "health_scale": 2.03,
+        "speed_scale": 1.15
+    },
+    {
+        "id": "enemy_030",
+        "name": "Oracle obscur vétéran 3",
+        "description": "Renforce les ennemis voisins",
+        "trait": "support",
+        "health_scale": 1.78,
+        "speed_scale": 0.84
+    },
+    {
+        "id": "enemy_031",
+        "name": "Gobelin éclaireur vétéran 4",
+        "description": "Rapide et fragile",
+        "trait": "standard",
+        "health_scale": 1.36,
+        "speed_scale": 1.22
+    },
+    {
+        "id": "enemy_032",
+        "name": "Golem d'argile vétéran 4",
+        "description": "Lent et robuste",
+        "trait": "armored",
+        "health_scale": 2.45,
+        "speed_scale": 0.76
+    },
+    {
+        "id": "enemy_033",
+        "name": "Spectre brumeux vétéran 4",
+        "description": "Se déplace par à-coups",
+        "trait": "phase",
+        "health_scale": 1.63,
+        "speed_scale": 1.06
+    },
+    {
+        "id": "enemy_034",
+        "name": "Slime acide vétéran 4",
+        "description": "Laisse une zone toxique",
+        "trait": "toxic",
+        "health_scale": 1.5,
+        "speed_scale": 0.95
+    },
+    {
+        "id": "enemy_035",
+        "name": "Chauve-souris vétéran 4",
+        "description": "Très rapide",
+        "trait": "swift",
+        "health_scale": 0.95,
+        "speed_scale": 1.54
+    },
+    {
+        "id": "enemy_036",
+        "name": "Sentinelle vétéran 4",
+        "description": "Protège les ennemis proches",
+        "trait": "guard",
+        "health_scale": 2.04,
+        "speed_scale": 0.9
+    },
+    {
+        "id": "enemy_037",
+        "name": "Mimique vétéran 4",
+        "description": "Surprend avec un regain de vitesse",
+        "trait": "trick",
+        "health_scale": 1.7,
+        "speed_scale": 1.06
+    },
+    {
+        "id": "enemy_038",
+        "name": "Colosse runique vétéran 4",
+        "description": "Mini-boss résistant",
+        "trait": "elite",
+        "health_scale": 4.08,
+        "speed_scale": 0.69
+    },
+    {
+        "id": "enemy_039",
+        "name": "Araignée des failles vétéran 4",
+        "description": "Se divise en petites créatures",
+        "trait": "split",
+        "health_scale": 2.18,
+        "speed_scale": 1.17
+    },
+    {
+        "id": "enemy_040",
+        "name": "Oracle obscur vétéran 4",
+        "description": "Renforce les ennemis voisins",
+        "trait": "support",
+        "health_scale": 1.9,
+        "speed_scale": 0.85
+    },
+    {
+        "id": "enemy_041",
+        "name": "Gobelin éclaireur vétéran 5",
+        "description": "Rapide et fragile",
+        "trait": "standard",
+        "health_scale": 1.45,
+        "speed_scale": 1.24
+    },
+    {
+        "id": "enemy_042",
+        "name": "Golem d'argile vétéran 5",
+        "description": "Lent et robuste",
+        "trait": "armored",
+        "health_scale": 2.61,
+        "speed_scale": 0.77
+    },
+    {
+        "id": "enemy_043",
+        "name": "Spectre brumeux vétéran 5",
+        "description": "Se déplace par à-coups",
+        "trait": "phase",
+        "health_scale": 1.74,
+        "speed_scale": 1.07
+    },
+    {
+        "id": "enemy_044",
+        "name": "Slime acide vétéran 5",
+        "description": "Laisse une zone toxique",
+        "trait": "toxic",
+        "health_scale": 1.59,
+        "speed_scale": 0.97
+    },
+    {
+        "id": "enemy_045",
+        "name": "Chauve-souris vétéran 5",
+        "description": "Très rapide",
+        "trait": "swift",
+        "health_scale": 1.01,
+        "speed_scale": 1.56
+    },
+    {
+        "id": "enemy_046",
+        "name": "Sentinelle vétéran 5",
+        "description": "Protège les ennemis proches",
+        "trait": "guard",
+        "health_scale": 2.17,
+        "speed_scale": 0.91
+    },
+    {
+        "id": "enemy_047",
+        "name": "Mimique vétéran 5",
+        "description": "Surprend avec un regain de vitesse",
+        "trait": "trick",
+        "health_scale": 1.81,
+        "speed_scale": 1.07
+    },
+    {
+        "id": "enemy_048",
+        "name": "Colosse runique vétéran 5",
+        "description": "Mini-boss résistant",
+        "trait": "elite",
+        "health_scale": 4.35,
+        "speed_scale": 0.7
+    },
+    {
+        "id": "enemy_049",
+        "name": "Araignée des failles vétéran 5",
+        "description": "Se divise en petites créatures",
+        "trait": "split",
+        "health_scale": 2.32,
+        "speed_scale": 1.18
+    },
+    {
+        "id": "enemy_050",
+        "name": "Oracle obscur vétéran 5",
+        "description": "Renforce les ennemis voisins",
+        "trait": "support",
+        "health_scale": 2.03,
+        "speed_scale": 0.86
+    },
+    {
+        "id": "enemy_051",
+        "name": "Gobelin éclaireur vétéran 6",
+        "description": "Rapide et fragile",
+        "trait": "standard",
+        "health_scale": 1.54,
+        "speed_scale": 1.25
+    },
+    {
+        "id": "enemy_052",
+        "name": "Golem d'argile vétéran 6",
+        "description": "Lent et robuste",
+        "trait": "armored",
+        "health_scale": 2.77,
+        "speed_scale": 0.78
+    },
+    {
+        "id": "enemy_053",
+        "name": "Spectre brumeux vétéran 6",
+        "description": "Se déplace par à-coups",
+        "trait": "phase",
+        "health_scale": 1.85,
+        "speed_scale": 1.09
+    },
+    {
+        "id": "enemy_054",
+        "name": "Slime acide vétéran 6",
+        "description": "Laisse une zone toxique",
+        "trait": "toxic",
+        "health_scale": 1.69,
+        "speed_scale": 0.98
+    },
+    {
+        "id": "enemy_055",
+        "name": "Chauve-souris vétéran 6",
+        "description": "Très rapide",
+        "trait": "swift",
+        "health_scale": 1.08,
+        "speed_scale": 1.58
+    },
+    {
+        "id": "enemy_056",
+        "name": "Sentinelle vétéran 6",
+        "description": "Protège les ennemis proches",
+        "trait": "guard",
+        "health_scale": 2.31,
+        "speed_scale": 0.93
+    },
+    {
+        "id": "enemy_057",
+        "name": "Mimique vétéran 6",
+        "description": "Surprend avec un regain de vitesse",
+        "trait": "trick",
+        "health_scale": 1.93,
+        "speed_scale": 1.09
+    },
+    {
+        "id": "enemy_058",
+        "name": "Colosse runique vétéran 6",
+        "description": "Mini-boss résistant",
+        "trait": "elite",
+        "health_scale": 4.62,
+        "speed_scale": 0.71
+    },
+    {
+        "id": "enemy_059",
+        "name": "Araignée des failles vétéran 6",
+        "description": "Se divise en petites créatures",
+        "trait": "split",
+        "health_scale": 2.46,
+        "speed_scale": 1.2
+    },
+    {
+        "id": "enemy_060",
+        "name": "Oracle obscur vétéran 6",
+        "description": "Renforce les ennemis voisins",
+        "trait": "support",
+        "health_scale": 2.16,
+        "speed_scale": 0.87
+    },
+    {
+        "id": "enemy_061",
+        "name": "Gobelin éclaireur vétéran 7",
+        "description": "Rapide et fragile",
+        "trait": "standard",
+        "health_scale": 1.63,
+        "speed_scale": 1.27
+    },
+    {
+        "id": "enemy_062",
+        "name": "Golem d'argile vétéran 7",
+        "description": "Lent et robuste",
+        "trait": "armored",
+        "health_scale": 2.93,
+        "speed_scale": 0.8
+    },
+    {
+        "id": "enemy_063",
+        "name": "Spectre brumeux vétéran 7",
+        "description": "Se déplace par à-coups",
+        "trait": "phase",
+        "health_scale": 1.96,
+        "speed_scale": 1.1
+    },
+    {
+        "id": "enemy_064",
+        "name": "Slime acide vétéran 7",
+        "description": "Laisse une zone toxique",
+        "trait": "toxic",
+        "health_scale": 1.79,
+        "speed_scale": 0.99
+    },
+    {
+        "id": "enemy_065",
+        "name": "Chauve-souris vétéran 7",
+        "description": "Très rapide",
+        "trait": "swift",
+        "health_scale": 1.14,
+        "speed_scale": 1.6
+    },
+    {
+        "id": "enemy_066",
+        "name": "Sentinelle vétéran 7",
+        "description": "Protège les ennemis proches",
+        "trait": "guard",
+        "health_scale": 2.44,
+        "speed_scale": 0.94
+    },
+    {
+        "id": "enemy_067",
+        "name": "Mimique vétéran 7",
+        "description": "Surprend avec un regain de vitesse",
+        "trait": "trick",
+        "health_scale": 2.04,
+        "speed_scale": 1.1
+    },
+    {
+        "id": "enemy_068",
+        "name": "Colosse runique vétéran 7",
+        "description": "Mini-boss résistant",
+        "trait": "elite",
+        "health_scale": 4.89,
+        "speed_scale": 0.72
+    },
+    {
+        "id": "enemy_069",
+        "name": "Araignée des failles vétéran 7",
+        "description": "Se divise en petites créatures",
+        "trait": "split",
+        "health_scale": 2.61,
+        "speed_scale": 1.22
+    },
+    {
+        "id": "enemy_070",
+        "name": "Oracle obscur vétéran 7",
+        "description": "Renforce les ennemis voisins",
+        "trait": "support",
+        "health_scale": 2.28,
+        "speed_scale": 0.88
+    },
+    {
+        "id": "enemy_071",
+        "name": "Gobelin éclaireur vétéran 8",
+        "description": "Rapide et fragile",
+        "trait": "standard",
+        "health_scale": 1.72,
+        "speed_scale": 1.29
+    },
+    {
+        "id": "enemy_072",
+        "name": "Golem d'argile vétéran 8",
+        "description": "Lent et robuste",
+        "trait": "armored",
+        "health_scale": 3.1,
+        "speed_scale": 0.81
+    },
+    {
+        "id": "enemy_073",
+        "name": "Spectre brumeux vétéran 8",
+        "description": "Se déplace par à-coups",
+        "trait": "phase",
+        "health_scale": 2.06,
+        "speed_scale": 1.12
+    },
+    {
+        "id": "enemy_074",
+        "name": "Slime acide vétéran 8",
+        "description": "Laisse une zone toxique",
+        "trait": "toxic",
+        "health_scale": 1.89,
+        "speed_scale": 1.01
+    },
+    {
+        "id": "enemy_075",
+        "name": "Chauve-souris vétéran 8",
+        "description": "Très rapide",
+        "trait": "swift",
+        "health_scale": 1.2,
+        "speed_scale": 1.62
+    },
+    {
+        "id": "enemy_076",
+        "name": "Sentinelle vétéran 8",
+        "description": "Protège les ennemis proches",
+        "trait": "guard",
+        "health_scale": 2.58,
+        "speed_scale": 0.95
+    },
+    {
+        "id": "enemy_077",
+        "name": "Mimique vétéran 8",
+        "description": "Surprend avec un regain de vitesse",
+        "trait": "trick",
+        "health_scale": 2.15,
+        "speed_scale": 1.12
+    },
+    {
+        "id": "enemy_078",
+        "name": "Colosse runique vétéran 8",
+        "description": "Mini-boss résistant",
+        "trait": "elite",
+        "health_scale": 5.16,
+        "speed_scale": 0.73
+    },
+    {
+        "id": "enemy_079",
+        "name": "Araignée des failles vétéran 8",
+        "description": "Se divise en petites créatures",
+        "trait": "split",
+        "health_scale": 2.75,
+        "speed_scale": 1.23
+    },
+    {
+        "id": "enemy_080",
+        "name": "Oracle obscur vétéran 8",
+        "description": "Renforce les ennemis voisins",
+        "trait": "support",
+        "health_scale": 2.41,
+        "speed_scale": 0.9
+    },
+  ],
+  arenas: [
+    {
+        "id": "arena_01",
+        "name": "Brouillard",
+        "description": "La portée de tir est légèrement réduite, mais les récompenses augmentent."
+    },
+    {
+        "id": "arena_02",
+        "name": "Vent arrière",
+        "description": "Les ennemis avancent plus vite et les pièces gagnées sont majorées."
+    },
+    {
+        "id": "arena_03",
+        "name": "Nuit étoilée",
+        "description": "Les tirs d'énergie gagnent en puissance."
+    },
+    {
+        "id": "arena_04",
+        "name": "Sol fertile",
+        "description": "Les effets de poison durent plus longtemps."
+    },
+    {
+        "id": "arena_05",
+        "name": "Chaleur vive",
+        "description": "Les brûlures infligent davantage de dégâts."
+    },
+    {
+        "id": "arena_06",
+        "name": "Givre profond",
+        "description": "Les ralentissements sont plus efficaces."
+    },
+    {
+        "id": "arena_07",
+        "name": "Portail instable",
+        "description": "Les vagues sont plus courtes mais plus intenses."
+    },
+    {
+        "id": "arena_08",
+        "name": "Trésor enfoui",
+        "description": "Des pièces bonus apparaissent à la fin de chaque vague."
+    },
+    {
+        "id": "arena_09",
+        "name": "Écho magique",
+        "description": "Les fusions produisent une impulsion visuelle et un petit bonus."
+    },
+    {
+        "id": "arena_10",
+        "name": "Défi du gardien",
+        "description": "Un ennemi élite supplémentaire apparaît."
+    },
+  ],
+  research: [
+    {
+        "id": "research_01",
+        "name": "Ingénierie des dés",
+        "description": "Augmente légèrement les dégâts de base.",
+        "cost": 8
+    },
+    {
+        "id": "research_02",
+        "name": "Cristallographie",
+        "description": "Améliore les gains de cristaux.",
+        "cost": 11
+    },
+    {
+        "id": "research_03",
+        "name": "Mécanique de précision",
+        "description": "Réduit les temps de recharge.",
+        "cost": 14
+    },
+    {
+        "id": "research_04",
+        "name": "Architecture défensive",
+        "description": "Renforce les points du portail.",
+        "cost": 17
+    },
+    {
+        "id": "research_05",
+        "name": "Alchimie élémentaire",
+        "description": "Améliore les effets persistants.",
+        "cost": 20
+    },
+    {
+        "id": "research_06",
+        "name": "Cartographie",
+        "description": "Augmente légèrement la portée.",
+        "cost": 23
+    },
+    {
+        "id": "research_07",
+        "name": "Économie du royaume",
+        "description": "Augmente les pièces de fin de vague.",
+        "cost": 26
+    },
+    {
+        "id": "research_08",
+        "name": "Fusion avancée",
+        "description": "Renforce les dés après fusion.",
+        "cost": 29
+    },
+    {
+        "id": "research_09",
+        "name": "Énergie stable",
+        "description": "Améliore les attaques en chaîne.",
+        "cost": 32
+    },
+    {
+        "id": "research_10",
+        "name": "Gardien ancestral",
+        "description": "Renforce la défense contre les boss.",
+        "cost": 35
+    },
+  ]
+};
+/* ── MÉTA-PROGRESSION PERSISTANTE ─────────────────────────────────────── */
+const META_KEY='dice-defense-meta-v3';
+const meta={
+  merges:0,
+  earned:0,
+  bosses:0,
+  perfectWaves:0,
+  runs:0,
+  unlockedMissions:[],
+  claimedMissions:[],
+  unlockedAchievements:[],
+  claimedRelics:[],
+  equippedRelics:[],
+  mastery:{},
+  research:{},
+  bestWave:1,
+  points:0,
+  totalKills:0,
+  totalCrystals:0,
+  dailyStamp:'',
+  missionProgress:{}
+};
+function loadMeta(){
+  try{
+    const raw=JSON.parse(localStorage.getItem(META_KEY)||'null');
+    if(!raw)return;
+    for(const key of Object.keys(meta)){
+      if(raw[key]!==undefined&&typeof raw[key]===typeof meta[key])meta[key]=raw[key];
+    }
+  }catch(error){
+    console.warn('Sauvegarde de progression illisible :',error);
+  }
+}
+function persistMeta(){
+  try{
+    localStorage.setItem(META_KEY,JSON.stringify(meta));
+  }catch(error){
+    toast('Sauvegarde locale indisponible');
+  }
+}
+function numberStat(kind){
+  switch(kind){
+    case 'wave':return wave;
+    case 'unlock':return unlocked.length-4;
+    case 'merge':return meta.merges;
+    case 'kill':return meta.totalKills;
+    case 'coins':return meta.earned;
+    case 'elements':return equipped.length;
+    case 'boss':return meta.bosses;
+    case 'perfect':return meta.perfectWaves||0;
+    case 'upgrade':return Math.max(0,power-1);
+    case 'dielevel':return Math.max(0,...dice.filter(Boolean).map(d=>d.l));
+    case 'runs':return meta.runs;
+    case 'unlocks':return unlocked.length;
+    case 'kills':return meta.totalKills;
+    case 'merges':return meta.merges;
+    case 'maxdie':return Math.max(0,...dice.filter(Boolean).map(d=>d.l));
+    case 'earned':return meta.earned;
+    case 'bosses':return meta.bosses;
+    default:return 0;
+  }
+}
+function awardCrystals(amount,reason){
+  if(amount<=0)return;
+  shards+=amount;
+  meta.totalCrystals+=amount;
+  saveCollection();
+  persistMeta();
+  renderCollection();
+  toast(`+${amount} cristaux · ${reason}`);
+}
+function addMastery(element,amount){
+  const key=String(element);
+  meta.mastery[key]=(meta.mastery[key]||0)+amount;
+  persistMeta();
+}
+function masteryLevel(element){
+  return Math.floor((meta.mastery[String(element)]||0)/100)+1;
+}
+function masteryProgress(element){
+  return (meta.mastery[String(element)]||0)%100;
+}
+function renderMastery(){
+  const root=$('masteryGrid');
+  if(!root)return;
+  root.innerHTML=TYPES.map((type,index)=>{
+    const xp=meta.mastery[String(index)]||0;
+    const level=masteryLevel(index);
+    const progress=masteryProgress(index);
+    return `<div class="meta-card" style="margin-bottom:7px">
+      <div class="element-top">
+        <span class="dice-icon" style="background:${type.color}22;color:${type.color}">${type.icon}</span>
+        <div><h3>${type.name} · Maîtrise ${level}</h3><div class="muted" style="font-size:9px">${xp} XP élémentaires</div></div>
+      </div>
+      <div class="meta-bar"><span style="width:${progress}%"></span></div>
+      <div class="meta-foot"><span>${progress}/100 XP</span><span>Bonus permanent à chaque palier</span></div>
+    </div>`;
+  }).join('');
+}
+function renderMissions(){
+  const root=$('missionGrid');
+  if(!root)return;
+  const list=EXTENDED_CATALOG.missions.slice(0,12);
+  root.innerHTML=list.map(m=>{
+    const value=numberStat(m.kind);
+    const done=value>=m.target;
+    const claimed=meta.claimedMissions.includes(m.id);
+    const pct=Math.min(100,Math.floor(value/m.target*100));
+    return `<article class="meta-card ${claimed?'done':''}">
+      <h3>${m.name}</h3>
+      <p>${m.description}</p>
+      <div class="meta-bar"><span style="width:${pct}%"></span></div>
+      <div class="meta-foot"><span>${Math.min(value,m.target)}/${m.target}</span><b>+${m.reward} 💎</b></div>
+      <button data-claim-mission="${m.id}" ${!done||claimed?'disabled':''}>${claimed?'Récompense prise':done?'Réclamer':'En cours'}</button>
+    </article>`;
+  }).join('');
+  root.querySelectorAll('[data-claim-mission]').forEach(button=>{
+    button.addEventListener('click',()=>{
+      const mission=EXTENDED_CATALOG.missions.find(item=>item.id===button.dataset.claimMission);
+      if(!mission||meta.claimedMissions.includes(mission.id)||numberStat(mission.kind)<mission.target)return;
+      meta.claimedMissions.push(mission.id);
+      awardCrystals(mission.reward,mission.name);
+      renderMissions();
+      persistMeta();
+    });
+  });
+}
+function renderAchievements(){
+  const root=$('achievementGrid');
+  if(!root)return;
+  const list=EXTENDED_CATALOG.achievements.slice(0,16);
+  root.innerHTML=list.map(a=>{
+    const value=numberStat(a.kind);
+    const done=value>=a.target;
+    const claimed=meta.unlockedAchievements.includes(a.id);
+    return `<article class="meta-card ${claimed?'done':''}">
+      <h3>${claimed?'🏅 ':''}${a.name}</h3>
+      <p>${a.description}</p>
+      <div class="meta-foot"><span>${Math.min(value,a.target)}/${a.target}</span><b>${done?'Débloqué':'À obtenir'}</b></div>
+    </article>`;
+  }).join('');
+  for(const a of list){
+    if(numberStat(a.kind)>=a.target&&!meta.unlockedAchievements.includes(a.id)){
+      meta.unlockedAchievements.push(a.id);
+      awardCrystals(a.reward,`Succès : ${a.name}`);
+    }
+  }
+  persistMeta();
+}
+function renderRelics(){
+  const root=$('relicGrid');
+  if(!root)return;
+  const list=EXTENDED_CATALOG.relics.slice(0,12);
+  root.innerHTML=list.map(r=>{
+    const owned=meta.claimedRelics.includes(r.id);
+    const equippedNow=meta.equippedRelics.includes(r.id);
+    return `<article class="meta-card ${owned?'done':''}">
+      <div class="relic-rarity">${r.rarity}</div>
+      <h3>${r.name}</h3>
+      <p>${r.description}</p>
+      <div class="meta-foot"><span>${r.element}</span><b>${r.cost} 💎</b></div>
+      <button data-relic="${r.id}" ${!owned&&shards<r.cost?'disabled':''}>${equippedNow?'Retirer':owned?'Équiper': 'Débloquer'}</button>
+    </article>`;
+  }).join('');
+  root.querySelectorAll('[data-relic]').forEach(button=>{
+    button.addEventListener('click',()=>{
+      const relic=EXTENDED_CATALOG.relics.find(item=>item.id===button.dataset.relic);
+      if(!relic)return;
+      const owned=meta.claimedRelics.includes(relic.id);
+      if(!owned){
+        if(shards<relic.cost)return;
+        shards-=relic.cost;
+        meta.claimedRelics.push(relic.id);
+        meta.equippedRelics.push(relic.id);
+      }else if(meta.equippedRelics.includes(relic.id)){
+        meta.equippedRelics=meta.equippedRelics.filter(id=>id!==relic.id);
+      }else if(meta.equippedRelics.length<3){
+        meta.equippedRelics.push(relic.id);
+      }else{
+        toast('Trois reliques maximum : retire-en une.');
+        return;
+      }
+      saveCollection();
+      persistMeta();
+      renderCollection();
+      renderRelics();
+      updateUI();
+    });
+  });
+}
+function renderMeta(){
+  renderMissions();
+  renderRelics();
+  renderAchievements();
+  renderMastery();
+}
+function switchMetaTab(name){
+  document.querySelectorAll('.meta-tab').forEach(button=>{
+    const active=button.dataset.tab===name;
+    button.classList.toggle('active',active);
+    button.setAttribute('aria-selected',String(active));
+  });
+  document.querySelectorAll('.meta-view').forEach(view=>{
+    view.classList.toggle('active',view.id===`view-${name}`);
+  });
+}
+function attachMetaTabs(){
+  document.querySelectorAll('.meta-tab').forEach(button=>{
+    button.addEventListener('click',()=>switchMetaTab(button.dataset.tab));
+  });
+}
+function relicMultiplier(){
+  let multiplier=1;
+  for(const id of meta.equippedRelics){
+    const relic=EXTENDED_CATALOG.relics.find(item=>item.id===id);
+    if(relic)multiplier*=relic.power;
+  }
+  return multiplier;
+}
+function grantDailyReward(){
+  const today=new Date().toISOString().slice(0,10);
+  if(meta.dailyStamp===today)return;
+  meta.dailyStamp=today;
+  awardCrystals(2,'bonus quotidien');
+  persistMeta();
+}
+function refreshMetaAfterEvent(){
+  renderMissions();
+  renderAchievements();
+  renderMastery();
+  persistMeta();
+}
+function updateBestWave(){
+  if(wave>meta.bestWave){
+    meta.bestWave=wave;
+    persistMeta();
+  }
+}
+/* ═══ MODE FOU ═══ */
+var waveHp=20,perks={},meteor=0,drag=null,picking=false,banner=null,shake=0,flashT=0;
+const calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
+const PERKS=[
+ ['dmg','💥 Fureur','+20 % de dégâts'],['rate','⚡ Frénésie','Tirs plus rapides'],['range','🔭 Longue-vue','+22 de portée'],
+ ['gold','🪙 Pillage','+3 pièces par ennemi'],['heal','❤️ Réparation','+5 points de portail'],['die','🎁 Renfort','Un dé de niveau 2 gratuit'],['comet','☄️ Comète','Météore chargé 50 % plus vite']];
+document.querySelector('.controls').insertAdjacentHTML('beforeend','<button class="action gold" id="meteor" style="grid-column:span 2">☄️ Météore</button>');
+document.body.insertAdjacentHTML('beforeend','<div class="modal-backdrop" id="perks"><div class="modal"><h2>Choisis un bonus</h2><div id="perkList" style="display:grid;gap:10px"></div></div></div>');
+function meteorUI(){const b=$('meteor');b.textContent=meteor>=100?'☄️ LANCER LE MÉTÉORE !':`☄️ Météore · ${Math.floor(meteor)} %`;b.style.setProperty('--m',meteor+'%');b.disabled=meteor<100||paused||over}
+$('meteor').onclick=()=>{if(meteor<100||paused||over)return;meteor=0;shake=.6;flashT=.5;for(const e of enemies){burst(e.x,e.y,'#ff9d42',22);damage(e,e.max*(e.boss?.2:.6),'burn')}beep(90,.45);meteorUI()};
+function showPerks(){
+ const free=dice.some(d=>!d);
+ const pool=PERKS.filter(p=>(p[0]!=='die'||free)&&(p[0]!=='heal'||hp<20)).sort(()=>Math.random()-.5).slice(0,3);
+ picking=true;drag=null;
+ $('perkList').innerHTML=pool.map(p=>`<button class="action primary" data-p="${p[0]}" style="font-size:16px">${p[1]}<br><small>${p[2]}</small></button>`).join('');
+ $('perks').classList.add('open');
+ $('perkList').querySelectorAll('button').forEach(b=>b.onclick=()=>{const k=b.dataset.p;perks[k]=(perks[k]||0)+1;
+  if(k==='heal')hp=Math.min(20,hp+5);
+  if(k==='die'){const i=dice.findIndex(d=>!d);if(i>=0)dice[i]=makeDie(equipped[rand(equipped.length)],2)}
+  picking=false;$('perks').classList.remove('open');beep(900,.15);updateUI()});
+}
+const _spawn=spawnEnemy;spawnEnemy=function(){_spawn();const e=enemies[enemies.length-1];e.hp=e.max*=Math.pow(1.09,Math.max(0,wave-4));if(e.boss)return;const r=Math.random();
+ if(wave>=3&&r<.2){e.kind='fast';e.spd=1.65;e.hp=e.max*=.6;e.r=8}
+ else if(wave>=5&&r<.36){e.kind='tank';e.spd=.65;e.hp=e.max*=2.4;e.r=15}
+ else if(wave>=8&&r<.48){e.kind='split';e.r=13}};
+const _damage=damage;damage=function(e,a,k){const was=e.dead;_damage(e,a*(1+.2*(perks.dmg||0)),k);if(was||!e.dead)return;
+ coins+=3*(perks.gold||0);meteor=Math.min(100,meteor+(e.boss?30:4)*(1+.5*(perks.comet||0)));
+ if(e.kind==='split')for(const off of[0,22])enemies.push({...e,kind:'mini',dead:false,p:Math.max(0,e.p-off),max:e.max*.35,hp:e.max*.35,r:7,spd:1.2})};
+const _tick=tick;tick=function(dt){const w=wave;for(const d of dice)if(d)d.cd-=dt*.14*(perks.rate||0);
+ _tick(dt);if(wave>w&&hp===waveHp)meta.perfectWaves++;if(wave>w)waveHp=hp;shake=Math.max(0,shake-dt);flashT=Math.max(0,flashT-dt);if(banner&&(banner.t-=dt)<=0)banner=null;
+ if(wave>w&&!over){meta.points=(Number(meta.points)||0)+1;persistMeta();toast('+1 point Rchat · Total : '+meta.points);updateBestWave();refreshMetaAfterEvent();banner={t:2,s:wave%5===0?'⚠️ BOSS EN APPROCHE':`VAGUE ${wave}`};if(w%3===0)showPerks()}
+ meteorUI()};
+function hit(e){const r=canvas.getBoundingClientRect(),x=(e.clientX-r.left-canvas.clientLeft)*W/canvas.clientWidth,y=(e.clientY-r.top-canvas.clientTop)*H/canvas.clientHeight;
+ const i=dice.findIndex((_,n)=>{const p=cellPos(n);return Math.abs(x-p.x)<44&&Math.abs(y-p.y)<44});return{x,y,i}}
+canvas.removeEventListener('pointerdown',selectAt);canvas.style.touchAction='none';
+canvas.addEventListener('pointerdown',e=>{if(paused||over||picking)return;const h=hit(e);if(h.i<0||!dice[h.i]){selected=-1;return}
+ drag={from:h.i,die:dice[h.i],x:h.x,y:h.y,sx:h.x,sy:h.y,moved:false};canvas.setPointerCapture(e.pointerId)});
+canvas.addEventListener('pointermove',e=>{if(!drag)return;const h=hit(e);drag.x=h.x;drag.y=h.y;if(Math.hypot(h.x-drag.sx,h.y-drag.sy)>14)drag.moved=true});
+canvas.addEventListener('pointercancel',()=>drag=null);
+canvas.addEventListener('pointerup',e=>{const g=drag;drag=null;if(!g||paused||over||dice[g.from]!==g.die)return;
+ if(!g.moved)return selectAt(e);
+ const to=hit(e).i,a=dice[g.from],b=dice[to];if(to<0||to===g.from)return;
+ if(b&&same(a,b)&&a.l<6){selected=g.from;const p=cellPos(to);const r=canvas.getBoundingClientRect();selectAt({clientX:r.left+canvas.clientLeft+p.x*canvas.clientWidth/W,clientY:r.top+canvas.clientTop+p.y*canvas.clientHeight/H});shake=.15}
+ else{dice[to]=a;dice[g.from]=b;selected=-1;beep(420);updateUI()}});
+const _draw=drawBoard;drawBoard=function(){
+ canvas.style.transform=shake>0&&!calm&&!paused&&!picking&&!over?`translate(${(Math.random()-.5)*shake*22}px,${(Math.random()-.5)*shake*22}px)`:'';
+ _draw();ctx.save();ctx.textAlign='center';ctx.textBaseline='middle';
+ for(const e of enemies){const m=e.boss?'👑':{fast:'💨',tank:'🛡️',split:'✂️',gold:'💰',heal:'➕'}[e.kind];if(m){ctx.font='14px system-ui';ctx.fillStyle='#fff';ctx.fillText(m,e.x,e.y+e.r*.55)}}
+ const from=drag?drag.from:selected,d=dice[from];
+ if(d){const p=cellPos(from);ctx.beginPath();ctx.arc(p.x,p.y,(TYPES[d.t].chain?285:265)+22*(perks.range||0),0,7);ctx.strokeStyle=TYPES[d.t].color+'66';ctx.lineWidth=2;ctx.stroke();
+  dice.forEach((o,i)=>{if(o&&i!==from&&same(o,d)&&d.l<6){const q=cellPos(i);ctx.lineWidth=4;roundRect(q.x-40,q.y-37,80,74,15,null,'#65e6ad');ctx.strokeStyle='#65e6ad';ctx.lineWidth=4;ctx.stroke()}})}
+ if(drag&&drag.moved&&d){ctx.globalAlpha=.9;drawDie(drag.x,drag.y-34,d,true);ctx.globalAlpha=1}
+ const B=enemies.find(e=>e.boss);if(B){roundRect(130,8,340,18,9,'#000a','#e0b25c');roundRect(132,10,Math.max(0,336*B.hp/B.max),14,7,'#ff6f61');ctx.font='bold 12px system-ui';ctx.fillStyle='#fff';ctx.fillText('👑 BOSS',300,18)}
+ if(flashT>0){ctx.fillStyle=`rgba(255,140,50,${flashT*.7})`;ctx.fillRect(0,0,W,H)}
+ if(banner&&!paused&&!over){ctx.globalAlpha=Math.min(1,banner.t);ctx.fillStyle='#ffd36b';ctx.strokeStyle='#000a';ctx.lineWidth=6;ctx.font='900 38px system-ui';ctx.strokeText(banner.s,300,585);ctx.fillText(banner.s,300,585)}
+ ctx.restore()};
+const _reset=reset;reset=function(){waveHp=20;perks={};meteor=0;drag=null;picking=false;banner={t:2,s:'VAGUE 1'};$('perks').classList.remove('open');_reset();say('Glisse un dé sur son jumeau pour fusionner. Un bonus toutes les 3 vagues !');meteorUI()};
+$('sound').textContent='🔇';
+/* ═══ INTERFACE ═══ */
+for(const [id,i,l,c] of [['summon','🎲','Invoquer',1],['upgrade','⚔️','Puissance',1],['reroll','🔀','Mélanger',1],['pause','⏸️','Pause'],['speed','⏩','Vitesse',1],['restart','↻','Rejouer']])$(id).innerHTML=`<i>${i}</i>${l}${c?'<b></b>':''}`;
+const secs=[...document.querySelectorAll('.side-panel>.section')];
+const hud=document.createElement('div');hud.id='hud';document.querySelector('.game-head').append(hud);
+hud.append(secs[2].querySelector('.wave-row'),secs[2].querySelector('.progress'));hud.insertAdjacentHTML('beforeend','<div id="perkChips"></div>');secs[2].remove();
+const groups=[[secs[1]],[secs[3]],[secs[0],secs[4]]];
+document.querySelector('.side-panel').insertAdjacentHTML('afterbegin','<div id="tabs"><button>🧬 Équipe</button><button>🏆 Progrès</button><button>📜 Guide</button></div>');
+const tabs=[...$('tabs').children];
+function openTab(n){groups.forEach((g,i)=>{g.forEach(s=>s.hidden=i!==n);tabs[i].setAttribute('aria-pressed',i===n)})}
+tabs.forEach((b,i)=>b.onclick=()=>openTab(i));openTab(0);
+const PIPS=['','4','08','048','0268','02468','023568'];
+function drawDie(x,y,d,sel){const t=TYPES[d.t],u=y-(sel?7:0);ctx.save();
+ roundRect(x-29,y-19,62,56,15,'#0006');roundRect(x-31,u-25,62,58,15,t.color);roundRect(x-31,u-25,62,58,15,'#0007');
+ roundRect(x-31,u-31,62,57,15,t.color,sel?'#fff':'#ffffff88');
+ const g=ctx.createLinearGradient(x-31,u-31,x+31,u+26);g.addColorStop(0,'#fff9');g.addColorStop(.55,'#fff0');g.addColorStop(1,'#0004');roundRect(x-31,u-31,62,57,15,g);
+ for(const n of PIPS[d.l]){ctx.beginPath();ctx.arc(x+(n%3-1)*16,u-3+(Math.floor(n/3)-1)*15,5.8,0,7);ctx.fillStyle='#2a1b16';ctx.fill();ctx.beginPath();ctx.arc(x+(n%3-1)*16,u-4+(Math.floor(n/3)-1)*15,4.2,0,7);ctx.fillStyle='#fff9ea';ctx.fill()}
+ ctx.beginPath();ctx.arc(x+29,u-28,11,0,7);ctx.fillStyle='#1a100d';ctx.fill();ctx.fillStyle=t.color;ctx.font='bold 14px system-ui';ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillText(t.icon,x+29,u-27);
+ if(d.joker){ctx.font='18px system-ui';ctx.fillText('🃏',x-27,u-27)}
+ if(d.flash>0){ctx.globalAlpha=d.flash/.12*.5;roundRect(x-31,u-31,62,57,15,'#fff')}ctx.restore()}
+const _ui=updateUI;updateUI=function(){_ui();$('hp').parentElement.style.setProperty('--hp',Math.max(0,hp)/20);
+ const h=PERKS.filter(p=>perks[p[0]]).map(p=>`<span>${p[1]} ×${perks[p[0]]}</span>`).join('');if($('perkChips').innerHTML!==h)$('perkChips').innerHTML=h};
+/* ═══ CONTENU + ═══ */
+var freeze=0,freezeCd=0,combo=0,comboT=0;
+const WORLDS=[['Tapis vert','#1d6b59','#0c342d'],['Nuit étoilée','#343382','#100f2f'],['Terre de lave','#86321f','#300e08'],['Banquise','#2f7595','#0f2c3f']];
+const world=()=>WORLDS[Math.floor((wave-1)/10)%WORLDS.length];
+const same=(a,b)=>a.l===b.l&&(a.t===b.t||a.joker||b.joker);PERKS.push(['crit','🎯 Précision','+10 % de coups critiques (×2)'],['joker','🃏 Chance','Plus de dés Joker'],['bank','🏦 Intérêts','+15 pièces à chaque vague']);
+document.querySelector('.controls').insertAdjacentHTML('beforeend','<button class="action" id="freeze"></button><button class="action" id="sell"></button>');
+const ready=()=>!paused&&!over&&!picking;
+$('freeze').onclick=()=>{if(!ready()||freezeCd>0)return;freeze=4;freezeCd=35;beep(1200,.3);updateUI()};
+$('sell').onclick=()=>{const d=dice[selected];if(!ready()||!d)return;const v=10*2**(d.l-1);coins+=v;dice[selected]=null;selected=-1;say(`Dé vendu : +${v} pièces.`);beep(520);updateUI()};
+const _summon=summon;$('summon').removeEventListener('click',summon);
+$('summon').addEventListener('click',()=>{const before=[...dice];_summon();const i=dice.findIndex((d,n)=>d&&!before[n]);
+ if(i>=0&&Math.random()<.07+.05*(perks.joker||0)){dice[i].joker=true;toast('🃏 Joker ! Il fusionne avec tout dé du même niveau')}});
+const _sp=spawnEnemy;spawnEnemy=function(){_sp();const e=enemies[enemies.length-1];if(e.boss||e.kind)return;const r=Math.random();
+ if(wave>=2&&r<.05){e.kind='gold';e.spd=1.35;e.hp=e.max*=1.5}else if(wave>=7&&r<.14){e.kind='heal';e.hp=e.max*=1.3;e.r=13}};
+const _dm=damage;damage=function(e,a,k){if(a>5&&Math.random()<.1*(perks.crit||0))a*=2;const was=e.dead;_dm(e,a,k);if(was||!e.dead)return;
+ if(e.kind==='gold'){coins+=25;floating.push({x:e.x,y:e.y,text:'+25 🪙',life:1,color:'#ffd36b'})}
+ combo++;comboT=1.6;if(combo%5===0){coins+=combo;floating.push({x:300,y:620,text:`COMBO ×${combo} · +${combo}`,life:1.2,color:'#ffd36b'})}};
+const _tk=tick;tick=function(dt){const w=wave;
+ freeze=Math.max(0,freeze-dt);freezeCd=Math.max(0,freezeCd-dt);if((comboT-=dt)<=0)combo=0;
+ for(const e of [...enemies]){if(e.dead||freeze>0)continue;
+  if(e.kind==='heal')for(const o of enemies)if(o!==e&&!o.dead&&Math.hypot(o.x-e.x,o.y-e.y)<60)o.hp=Math.min(o.max,o.hp+o.max*.04*dt);
+  if(e.boss&&wave%10===0&&(e.call=(e.call||0)+dt)>4){e.call=0;enemies.push({...e,boss:false,kind:'mini',max:e.max*.08,hp:e.max*.08,r:8,spd:1.3})}}
+ _tk(dt);if(wave>w&&!over){coins+=15*(perks.bank||0);if((wave-1)%10===0)banner={t:3,s:`🌍 ${world()[0]}`}}};
+const _dr=drawBoard;drawBoard=function(){_dr();if(freeze>0){ctx.fillStyle='#8fe3ff33';ctx.fillRect(0,0,W,H)}
+ if(combo>2){ctx.save();ctx.font='900 22px system-ui';ctx.textAlign='left';ctx.fillStyle='#ffd36b';ctx.fillText(`🔥 ×${combo}`,16,H-16);ctx.restore()}};
+const _u=updateUI;updateUI=function(){_u();const f=$('freeze'),s=$('sell'),d=dice[selected];
+ const a=freezeCd>0?`<i>❄️</i>${Math.ceil(freezeCd)} s`:'<i>❄️</i>Gel du temps',c=`<i>💰</i>${d?'Vendre +'+10*2**(d.l-1):'Vendre un dé'}`;
+ if(f.dataset.h!==a)f.innerHTML=f.dataset.h=a;if(s.dataset.h!==c)s.innerHTML=s.dataset.h=c;f.disabled=freezeCd>0||!ready();s.disabled=!d||!ready()};
+const _rs=reset;reset=function(){freeze=freezeCd=combo=comboT=0;_rs()};
+/* ═══ HÉROS, MINES, ÉVÉNEMENTS, SAUVEGARDE ═══ */
+var hero=null,mines=[],placing=false,ev=null,firstRun=true;
+const HEROES=[['mage','🧙 Mage','Météore et gel plus rapides'],['knight','🛡️ Chevalier','Répare 2 points de portail par vague'],['merchant','🪙 Marchande','+60 pièces au départ, +15 par vague'],['rogue','🗡️ Assassin','20 % de coups critiques']];
+const EVENTS={gold:'🌧️ Pluie d’or',rush:'💨 Ruée ennemie (+pièces)',weak:'🍂 Ennemis affaiblis',charge:'☄️ Météore +50 %'};
+const SAVE='diceDefenseRun';
+function saveRun(){if(!hero||over)return;try{localStorage.setItem(SAVE,JSON.stringify({dice,wave,hp,coins,kills,power,summonCost,upgradeCost,rerollCost,perks,meteor,mines,hero}))}catch(e){}}
+function dropRun(){try{localStorage.removeItem(SAVE)}catch(e){}}
+function chooseHero(){picking=true;document.querySelector('#perks h2').textContent='Choisis ton héros';
+ $('perkList').innerHTML=HEROES.map(h=>`<button class="action primary" data-h="${h[0]}">${h[1]}<br><small>${h[2]}</small></button>`).join('');$('perks').classList.add('open');
+ $('perkList').querySelectorAll('button').forEach(b=>b.onclick=()=>{hero=b.dataset.h;if(hero==='mage')perks.comet=1;if(hero==='merchant'){coins+=60;perks.bank=1}if(hero==='rogue')perks.crit=2;
+  picking=false;$('perks').classList.remove('open');saveRun();updateUI()})}
+const _sh=showPerks;showPerks=function(){document.querySelector('#perks h2').textContent='Choisis un bonus';_sh()};
+document.querySelector('.controls').insertAdjacentHTML('beforeend','<button class="action gold" id="mine"></button>');
+$('mine').onclick=()=>{if(!ready())return;placing=!placing&&coins>=40&&mines.length<3;if(!placing&&mines.length>=3)say('3 mines maximum.');updateUI()};
+canvas.addEventListener('pointerdown',e=>{if(!placing||!ready())return;e.stopImmediatePropagation();const h=hit(e),cx=v=>Math.max(42,Math.min(548,v)),cy=v=>Math.max(54,Math.min(626,v));
+ const spots=[[cx(h.x),54],[548,cy(h.y)],[cx(h.x),626],[42,cy(h.y)]].sort((a,b)=>Math.hypot(a[0]-h.x,a[1]-h.y)-Math.hypot(b[0]-h.x,b[1]-h.y));
+ const[x,y]=spots[0];if(Math.hypot(x-h.x,y-h.y)>45){say('Touche directement le chemin.');return}
+ mines.push({x,y});coins-=40;placing=false;beep(500);updateUI()},true);
+const _s2=spawnEnemy;spawnEnemy=function(){_s2();const e=enemies[enemies.length-1];if(ev==='rush')e.spd=(e.spd||1)*1.3;if(ev==='weak')e.hp=e.max*=.7};
+const _d2=damage;damage=function(e,a,k){const was=e.dead;_d2(e,a,k);if(!was&&e.dead)coins+=ev==='gold'?3:ev==='rush'?2:0};
+const _t2=tick;tick=function(dt){const w=wave;if(hero==='mage')freezeCd=Math.max(0,freezeCd-dt*.5);_t2(dt);
+ mines=mines.filter(m=>{if(!enemies.some(e=>!e.dead&&Math.hypot(e.x-m.x,e.y-m.y)<24))return true;
+  for(const e of [...enemies])if(!e.dead&&Math.hypot(e.x-m.x,e.y-m.y)<75)damage(e,e.max*(e.boss?.12:.7),'burn');burst(m.x,m.y,'#ffb347',30);shake=.3;beep(110,.25);return false});
+ if(wave>w&&!over){if(hero==='knight')hp=Math.min(20,hp+2);ev=null;
+  if(wave>=3&&Math.random()<.35){const k=Object.keys(EVENTS);ev=k[rand(k.length)];if(ev==='charge')meteor=Math.min(100,meteor+50);banner={t:3,s:EVENTS[ev]}}saveRun()}};
+const _d3=drawBoard;drawBoard=function(){_d3();ctx.save();ctx.textAlign='center';ctx.textBaseline='middle';
+ if(placing){ctx.strokeStyle='#ffe29a88';ctx.lineWidth=30;ctx.strokeRect(42,54,506,572)}
+ ctx.font='24px system-ui';ctx.fillStyle='#fff';for(const m of mines)ctx.fillText('💣',m.x,m.y);
+ if(ev){ctx.font='600 14px system-ui';ctx.fillStyle='#ffe29a';ctx.fillText(EVENTS[ev],300,668)}ctx.restore()};
+const _u2=updateUI;updateUI=function(){_u2();const b=$('mine'),t=`<i>💣</i>${placing?'Touche le chemin':'Mine · 40'}`;if(b.dataset.h!==t)b.innerHTML=b.dataset.h=t;b.disabled=!ready()||(!placing&&(coins<40||mines.length>=3))};
+const _e2=endGame;endGame=function(){dropRun();_e2()};
+const _r2=reset;reset=function(){let s=null;if(firstRun){try{s=JSON.parse(localStorage.getItem(SAVE))}catch(e){}}else dropRun();firstRun=false;
+ mines=[];placing=false;ev=null;hero=null;_r2();
+ if(s&&Array.isArray(s.dice)&&s.hero){({dice,wave,hp,coins,kills,power,summonCost,upgradeCost,rerollCost,perks,meteor,mines,hero}=s);remaining=spawnTotal=7+wave;banner={t:2,s:`REPRISE · VAGUE ${wave}`};say('Partie reprise au début de la vague.');updateUI()}
+ else chooseHero()};
+loadMeta();
+
+attachMetaTabs();grantDailyReward();renderDice();renderCollection();renderMeta();reset();
+})();
+</script>
+
+<!--
+ARCHITECTURE / GUIDE DE MAINTENANCE
+01. Design tokens et responsive layout
+02. Plateau canvas et coordonnées logiques
+03. Chemin des ennemis et interpolation
+04. Types élémentaires et capacités
+05. Placement, sélection et fusion
+06. Combat automatique et ciblage
+07. Effets persistants et dégâts périodiques
+08. Particules, tirs et notifications flottantes
+09. Économie de pièces et cristaux
+10. Déblocage des éléments et composition d'équipe
+11. Reliques, raretés et multiplicateurs
+12. Missions, succès et maîtrise élémentaire
+13. Sauvegarde locale versionnée
+14. Accessibilité clavier et tactile
+15. Boucle de rendu et limitation du delta temporel
+16. Interface de progression et navigation par onglets
+17. Catalogue de créatures et variantes de vagues
+18. Modificateurs d'arène et recherches
+19. Gestion des états pause, fin et redémarrage
+20. Paramètres sonores et préférences utilisateur
+-->
+
+</body>
+</html>
