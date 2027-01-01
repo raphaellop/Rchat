@@ -1,118 +1,22 @@
 (() => {
-  "use strict";
-  if (window.__rchatAppMissionsStarted) return;
-  const installed = () =>
-    window.matchMedia("(display-mode: standalone)").matches ||
-    window.matchMedia("(display-mode: fullscreen)").matches ||
-    window.navigator.standalone === true;
-  if (!installed()) return;
-  window.__rchatAppMissionsStarted = true;
-
-  const SUPABASE_URL = "https://iqqllfcwdisomsyypeuu.supabase.co";
-  const SUPABASE_KEY = "sb_publishable_XE9etqdqqg7BmLronBNgTw_1tkHblfk";
-  let client = null;
-  let authListenerBound = false;
-
-  function loadSupabase() {
-    if (window.supabase?.createClient) return Promise.resolve();
-    return new Promise((resolve, reject) => {
-      const existing = document.querySelector('script[data-rchat-supabase]');
-      if (existing) {
-        existing.addEventListener("load", resolve, { once: true });
-        existing.addEventListener("error", reject, { once: true });
-        return;
-      }
-      const script = document.createElement("script");
-      script.src = "https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2";
-      script.dataset.rchatSupabase = "true";
-      script.onload = resolve;
-      script.onerror = reject;
-      document.head.appendChild(script);
-    });
-  }
-
-  function showFallback(title, body, points) {
-    const message = title + " · +" + points + " points — " + body;
-    if (window.RchatNotifications?.show) {
-      window.RchatNotifications.show(message, { duration: 6500 });
-      return;
-    }
-    let node = document.getElementById("rchat-app-mission-toast");
-    if (!node) {
-      node = document.createElement("div");
-      node.id = "rchat-app-mission-toast";
-      node.setAttribute("role", "status");
-      node.setAttribute("aria-live", "polite");
-      node.style.cssText = "position:fixed;z-index:10020;left:14px;right:14px;bottom:calc(94px + env(safe-area-inset-bottom));max-width:520px;margin:auto;padding:16px 18px;border:1px solid #78caff66;border-radius:18px;background:linear-gradient(135deg,#10285c,#29205e);color:#fff;box-shadow:0 18px 55px #0009;font:600 14px/1.45 system-ui,sans-serif";
-      document.body.appendChild(node);
-    }
-    node.textContent = message;
-    node.hidden = false;
-    clearTimeout(node._hideTimer);
-    node._hideTimer = setTimeout(() => { node.hidden = true; }, 6500);
-  }
-
-  async function celebrate(mission) {
-    const title = mission.title || "Mission accomplie !";
-    const body = mission.body || "Tu viens de débloquer une récompense.";
-    const points = Number(mission.points) || 0;
-    if ("Notification" in window && Notification.permission === "granted" && "serviceWorker" in navigator) {
-      try {
-        const registration = await navigator.serviceWorker.getRegistration();
-        if (registration) {
-          await registration.showNotification("Bravo ! " + title, {
-            body: body + "  +" + points + " points",
-            icon: "./rchat-icon-192.png",
-            badge: "./rchat-icon-192.png",
-            tag: "rchat-mission-" + String(mission.key || "reward"),
-            renotify: false,
-            data: { url: "./index.html" }
-          });
-          return;
-        }
-      } catch (error) {
-        console.warn("[Rchat missions] Notification système indisponible:", error);
-      }
-    }
-    showFallback(title, body, points);
-  }
-
-  async function sync(missionKey) {
-    if (!installed() || !missionKey) return;
-    try {
-      if (!client) {
-        await loadSupabase();
-        if (!window.supabase?.createClient) return;
-        client = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
-      }
-      if (!authListenerBound) {
-        authListenerBound = true;
-        client.auth.onAuthStateChange((event, session) => {
-          if (event === "SIGNED_IN" && session?.user) window.setTimeout(() => sync("app_first_launch"), 0);
-        });
-      }
-      const { data: sessionData, error: sessionError } = await client.auth.getSession();
-      if (sessionError || !sessionData?.session) return;
-      const { data, error } = await client.rpc("rchat_app_mission_sync", {
-        p_is_installed: true,
-        p_mission_key: missionKey
-      });
-      if (error) {
-        console.warn("[Rchat missions] Synchronisation impossible:", error.message);
-        return;
-      }
-      const missions = Array.isArray(data?.missions) ? data.missions : [];
-      for (const mission of missions) await celebrate(mission);
-    } catch (error) {
-      console.warn("[Rchat missions] Erreur:", error);
-    }
-  }
-
-  window.RchatAppMissions = Object.freeze({ sync });
-  const start = () => sync("app_first_launch");
-  if (document.readyState === "loading") {
-    document.addEventListener("DOMContentLoaded", start, { once: true });
-  } else {
-    start();
-  }
+"use strict";
+if(window.__rchatMissionsV2)return;window.__rchatMissionsV2=true;
+const isApp=()=>matchMedia("(display-mode:standalone)").matches||matchMedia("(display-mode:fullscreen)").matches||navigator.standalone===true;
+const app=isApp();
+const URL="https://iqqllfcwdisomsyypeuu.supabase.co",KEY="sb_publishable_XE9etqdqqg7BmLronBNgTw_1tkHblfk";
+const web=[["web_first_visit","Premiers pas sur Rchat","Visiter et découvrir le site",2],["web_profile","Profil web prêt","Renseigner une présentation de profil",3],["web_first_message","Premier échange web","Envoyer un message public",3],["web_first_post","Première publication web","Partager une publication",5]];
+const mobile=[["app_first_launch","Bienvenue dans Rchat App","Ouvrir l’application pour la première fois",20],["profile_completed","Profil complété","Ajouter une photo et une présentation de 20 caractères",5],["first_public_message","Premier message","Envoyer un message public",3],["messages_10","Bavardage lancé","Envoyer 10 messages publics",5],["messages_50","Voix de la communauté","Envoyer 50 messages publics",10],["messages_100","Habitué du chat","Envoyer 100 messages publics",15],["first_private_message","Premier message privé","Envoyer un message privé",5],["private_10","Conversation suivie","Envoyer 10 messages privés",8],["first_community_post","Première publication","Publier dans la communauté",10],["posts_5","Créateur communautaire","Partager 5 publications",12],["first_event_registration","Au rendez-vous","S’inscrire à un événement",10],["events_3","Toujours présent","S’inscrire à 3 événements",15],["first_event_published","Organisateur","Publier un événement",15]];
+let client,session,claimed=new Set(),busy=false;
+function toast(t){let n=document.getElementById("rchat-mission-toast");if(!n){n=document.createElement("div");n.id="rchat-mission-toast";n.style.cssText="position:fixed;z-index:2147483646;bottom:calc(95px + env(safe-area-inset-bottom));left:14px;right:14px;max-width:480px;margin:auto;padding:14px 17px;border:1px solid #7fe6ff66;border-radius:16px;background:linear-gradient(130deg,#10285c,#29205e);color:white;box-shadow:0 16px 45px #0009;font:700 13px/1.5 system-ui";document.body.append(n)}n.textContent=t;n.hidden=false;clearTimeout(n._timer);n._timer=setTimeout(()=>n.hidden=true,5000)}
+function build(){if(document.getElementById("rchat-mission-launch"))return;
+const style=document.createElement("style");style.textContent="#rchat-mission-launch{position:fixed;z-index:9996;right:16px;bottom:calc(90px + env(safe-area-inset-bottom));border:1px solid #9edbff66;border-radius:16px;padding:12px 16px;background:linear-gradient(130deg,#245fbd,#6943bd);color:white;font:800 12px system-ui;box-shadow:0 12px 32px #0006}#rchat-mission-panel{position:fixed;z-index:9997;inset:auto 12px calc(145px + env(safe-area-inset-bottom)) auto;width:min(410px,calc(100vw - 24px));max-height:min(70vh,680px);overflow:auto;padding:17px;border:1px solid #a9caff44;border-radius:22px;background:rgba(7,15,37,.97);color:#f4f7ff;box-shadow:0 24px 80px #000b;backdrop-filter:blur(22px)}#rchat-mission-panel[hidden]{display:none}.rm-head{display:flex;justify-content:space-between;align-items:center;gap:12px}.rm-head strong{font:850 19px system-ui}.rm-head button{border:0;background:#ffffff16;color:white;border-radius:10px;padding:6px 11px}.rm-sub{color:#aabbdc;font:12px/1.5 system-ui;margin:6px 0 14px}.rm-card{display:grid;grid-template-columns:1fr auto;gap:8px;align-items:center;margin:8px 0;padding:12px;border:1px solid #a9caff24;border-radius:14px;background:#ffffff08}.rm-card b{display:block;font:750 12px system-ui}.rm-card small{display:block;margin-top:4px;color:#aabbdc;font:11px/1.4 system-ui}.rm-points{white-space:nowrap;color:#8ef0ff;font:850 12px system-ui}.rm-section{margin:15px 0 5px;color:#91a9d8;font:800 10px system-ui;letter-spacing:1.4px;text-transform:uppercase}@media(max-width:600px){#rchat-mission-launch{right:10px;bottom:calc(83px + env(safe-area-inset-bottom));padding:10px 12px}#rchat-mission-panel{inset:auto 8px calc(137px + env(safe-area-inset-bottom)) 8px;width:auto;max-height:68vh}}";document.head.append(style);
+const btn=document.createElement("button");btn.id="rchat-mission-launch";btn.type="button";btn.textContent="✦ Missions & points";btn.addEventListener("click",()=>{const p=document.getElementById("rchat-mission-panel");p.hidden=!p.hidden;if(!p.hidden)refresh()});
+const panel=document.createElement("section");panel.id="rchat-mission-panel";panel.hidden=true;panel.setAttribute("aria-label","Missions Rchat");panel.innerHTML='<div class="rm-head"><strong>✦ Missions Rchat</strong><button type="button" aria-label="Fermer">×</button></div><p class="rm-sub">Accomplis des actions utiles dans Rchat pour gagner des points. Chaque mission est récompensée une seule fois.</p><div id="rm-list">Chargement des missions…</div>';
+panel.querySelector("button").onclick=()=>panel.hidden=true;document.body.append(btn,panel);
+}
+function render(){const list=document.getElementById("rm-list");if(!list)return;const items=app?mobile:web;list.innerHTML="";const title=document.createElement("div");title.className="rm-section";title.textContent=app?"Missions de l’application":"Missions du site web";list.append(title);items.forEach(([key,name,desc,pts])=>{const card=document.createElement("div");card.className="rm-card";const info=document.createElement("div");const b=document.createElement("b");b.textContent=name;const s=document.createElement("small");s.textContent=desc;info.append(b,s);const reward=document.createElement("span");reward.className="rm-points";reward.textContent=claimed.has(key)?"✓ Obtenue":"+"+pts+" points";card.append(info,reward);list.append(card)})}
+async function refresh(){if(!client||!session){render();return}const items=app?mobile:web;for(const item of items){try{const {data,error}=await client.rpc("rchat_app_mission_sync",{p_is_installed:app,p_mission_key:item[0]});if(!error&&data?.awarded){claimed.add(item[0]);toast("Mission accomplie : "+item[1]+" · +"+item[3]+" points")}else if(data?.reason==="already_claimed")claimed.add(item[0])}catch(e){console.warn("[Rchat missions]",e)}}render()}
+async function init(){build();try{if(!window.supabase?.createClient){await new Promise((resolve,reject)=>{const s=document.createElement("script");s.src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2";s.onload=resolve;s.onerror=reject;document.head.append(s)})}client=window.supabase.createClient(URL,KEY);const {data}=await client.auth.getSession();session=data?.session;if(session){await refresh()}client.auth.onAuthStateChange((_event,s)=>{session=s;if(s)setTimeout(refresh,0);else{claimed.clear();render()}})}catch(e){console.warn("[Rchat missions] Initialisation:",e);render()}}
+if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",init,{once:true});else init();
+window.RchatMissions={refresh};
 })();
