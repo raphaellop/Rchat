@@ -1,4 +1,4 @@
-const CACHE_NAME = "rchat-static-v57-explorer-upgrade";
+const CACHE_NAME = "rchat-static-v58-plus-studio";
 const APP_SHELL = [
   "./index.html",
   "./chat.html",
