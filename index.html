@@ -107,6 +107,16 @@ body.is-installed-app #centre-informations .info-panel{grid-template-columns:1fr
 body.is-installed-app #centre-informations .info-intro{padding:0;border:0}
 body.is-installed-app #centre-informations .info-links{grid-template-columns:repeat(2,minmax(0,1fr))}
 @media(max-width:650px){body.is-installed-app #centre-informations .info-links{grid-template-columns:1fr}}
+
+/* Accès membre depuis l'accueil */
+.auth-home-actions{display:flex;align-items:center;justify-content:center;gap:11px;flex-wrap:wrap;margin:23px auto 0}
+.auth-home-btn{display:inline-flex;align-items:center;justify-content:center;gap:9px;min-height:47px;padding:11px 18px;border:1px solid #ffffff35;border-radius:14px;background:linear-gradient(110deg,#1479ed,#7146df);color:#fff;font-weight:850;box-shadow:0 10px 26px #175edb40;transition:transform .18s,filter .18s}
+.auth-home-btn.secondary{background:#ffffff10;border-color:#a9c5ff55;box-shadow:none;color:#eaf1ff}
+.auth-home-btn:hover{transform:translateY(-2px);filter:brightness(1.12)}
+.auth-home-btn .google-g{display:grid;place-items:center;width:23px;height:23px;border-radius:7px;background:#fff;color:#4285f4;font:900 16px Arial,sans-serif}
+body.is-installed-app .app-auth-actions{display:flex;align-items:center;gap:9px;flex-wrap:wrap;margin-top:18px}
+body.is-installed-app .app-auth-actions .auth-home-btn{min-height:42px;padding:9px 13px;font-size:.82rem}
+@media(max-width:520px){.hero .auth-home-actions{flex-direction:column}.hero .auth-home-btn{width:100%}body.is-installed-app .app-auth-actions{align-items:stretch;flex-direction:column}body.is-installed-app .app-auth-actions .auth-home-btn{width:100%}}
 </style>
 <link rel="canonical" href="https://raphaellop.github.io/Rchat/">
 </head>
@@ -128,7 +138,7 @@ body.is-installed-app #centre-informations .info-links{grid-template-columns:rep
     <p>Ton espace communautaire, tes discussions et tes outils réunis dans une seule application.</p>
     <div class="app-welcome-bottom">
      <span class="app-date" id="appDate">Ton espace est prêt.</span>
-     <a class="app-welcome-cta" href="chat.html">Ouvrir les discussions <span aria-hidden="true">→</span></a>
+     <div class="app-auth-actions"><a class="auth-home-btn" href="chat.html#auth">Créer un compte <span aria-hidden="true">→</span></a><a class="auth-home-btn secondary" href="chat.html#auth"><span class="google-g" aria-hidden="true">G</span> Se connecter avec Google</a></div>
     </div>
    </div>
   </div>
@@ -146,6 +156,7 @@ body.is-installed-app #centre-informations .info-links{grid-template-columns:rep
 <h1>Tout <span>Rchat</span>, au même endroit.</h1>
 <p>Retrouve tes applications, tes espaces communautaires et les informations essentielles depuis un accueil unique.</p>
 <div class="hero-meta"><span class="meta">✦ 13 applications</span><span class="meta">◈ Une seule plateforme</span><span class="meta">↗ Accès direct</span></div>
+<div class="auth-home-actions"><a class="auth-home-btn" href="chat.html#auth">Créer un compte <span aria-hidden="true">→</span></a><a class="auth-home-btn secondary" href="chat.html#auth"><span class="google-g" aria-hidden="true">G</span> Se connecter avec Google</a></div>
 </div></section>
 <section class="apps"><div class="wrap">
 <div class="section-title"><div><h2>Explorer les applications</h2><p>Retrouve tous les espaces et outils de Rchat au même endroit.</p></div><input class="search" id="search" type="search" placeholder="Rechercher une application…" aria-label="Rechercher une application"></div>
