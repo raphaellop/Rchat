@@ -249,6 +249,13 @@ main#home{margin-top:34px}
 </style>
 <link rel="canonical" href="https://raphaellop.github.io/Rchat/conversations.html">
 <meta name="robots" content="noindex, nofollow">
+<style>
+.code-image-trigger{white-space:nowrap;cursor:pointer;padding:9px 12px;font-size:11px}
+.code-premium-note{align-self:center;white-space:nowrap;color:#c9b8ff;font-size:10px;font-weight:800;text-decoration:underline;text-underline-offset:3px}
+.cc-image-link{display:block;width:fit-content;max-width:min(320px,100%);margin-top:8px;cursor:zoom-in}
+.cc-attachment-image{display:block;max-width:100%;max-height:260px;border-radius:14px;border:1px solid #9bbcff35;box-shadow:0 10px 24px #0005}
+@media(max-width:520px){.code-image-trigger{padding:8px;font-size:10px}.code-premium-note{font-size:9px}}
+</style>
 </head>
 <body>
 <script src="./rchat-maintenance.js?v=20261230-cleanup-1"></script>
@@ -279,7 +286,7 @@ main#home{margin-top:34px}
 <main id="chatView">
  <div class="chatwrap">
   <aside class="chatinfo"><button class="back" id="back">← Mes conversations</button><div class="eyebrow">Espace privé</div><h2 id="roomTitle">Conversation</h2><div class="codebox"><small>CODE D'INVITATION</small><strong id="roomCode">••••••••</strong><button class="btn secondary" id="shareCode" style="display:none;width:100%;padding:9px;margin-top:7px">Partager le code</button><button class="btn secondary" id="rotateCode" style="width:100%;padding:9px;margin-top:7px">Générer un code d’invitation</button></div><div class="members" id="roomMeta">Chargement des informations…</div><button class="btn secondary" id="leaveRoom" style="margin-top:auto;display:none">Quitter cette conversation</button></aside>
-  <section class="chatmain"><div class="chathead" style="display:flex;align-items:center;justify-content:space-between;gap:10px">✦ Discussion en direct <button class="btn secondary" id="openGroupPoll" type="button" style="padding:8px 11px;font-size:10px">＋ Sondage</button></div><section class="group-polls"><div class="group-poll-head"><strong>Sondages du groupe</strong><button class="btn secondary" id="refreshGroupPolls" type="button" style="padding:6px 9px;font-size:9px">Actualiser</button></div><div class="group-poll-list" id="groupPollList"><div class="group-poll-empty">Chargement des sondages…</div></div></section><div class="messages" id="messages"><div class="empty">Chargement des messages…</div></div><button class="btn jump" id="jump" type="button">Nouveaux messages ↓</button><div class="emojis" id="emojis"></div><form class="composer" id="sendForm"><textarea class="field" id="messageInput" rows="1" maxlength="2000" placeholder="Écris ton message…" aria-label="Message"></textarea><button class="btn" type="submit">Envoyer ↗</button></form></section>
+  <section class="chatmain"><div class="chathead" style="display:flex;align-items:center;justify-content:space-between;gap:10px">✦ Discussion en direct <button class="btn secondary" id="openGroupPoll" type="button" style="padding:8px 11px;font-size:10px">＋ Sondage</button></div><section class="group-polls"><div class="group-poll-head"><strong>Sondages du groupe</strong><button class="btn secondary" id="refreshGroupPolls" type="button" style="padding:6px 9px;font-size:9px">Actualiser</button></div><div class="group-poll-list" id="groupPollList"><div class="group-poll-empty">Chargement des sondages…</div></div></section><div class="messages" id="messages"><div class="empty">Chargement des messages…</div></div><button class="btn jump" id="jump" type="button">Nouveaux messages ↓</button><div class="emojis" id="emojis"></div><form class="composer" id="sendForm"><label class="btn secondary code-image-trigger" id="codeImageLabel" for="codeImageFile" title="Partager une image">＋ Image</label><input id="codeImageFile" type="file" accept="image/png,image/jpeg,image/webp,image/gif" hidden><a class="code-premium-note" id="codeImagePremium" href="premium.html" hidden>✦ Rchat+ requis</a><textarea class="field" id="messageInput" rows="1" maxlength="2000" placeholder="Écris ton message…" aria-label="Message"></textarea><button class="btn" type="submit">Envoyer ↗</button></form></section>
  </div>
 </main>
 <div class="modal" id="codeModal"><div class="modalbox"><div class="eyebrow">Code d'invitation</div><h2 style="font:700 24px 'Space Grotesk'">Voici ton nouveau code !</h2><p>Partage ce code avec les personnes que tu souhaites inviter. Il ne sera plus affiché intégralement ensuite.</p><div class="bigcode" id="createdCode">--------</div><button class="btn" id="copyCreated" style="width:100%">Copier le code</button><button class="btn secondary" id="closeModal" style="width:100%;margin-top:9px">Continuer</button></div></div>
@@ -403,7 +410,7 @@ function appendMessage(m){
 }
 async function loadMessages(){
  const room=currentRoom;if(!room)return;
- const {data,error}=await db.from("rchat3_conversation_messages").select("id,user_id,content,created_at").eq("conversation_id",room.id).order("created_at",{ascending:false}).limit(150);
+ const {data,error}=await db.from("rchat3_conversation_messages").select("id,user_id,content,created_at,attachment_path,attachment_name,attachment_type,attachment_size").eq("conversation_id",room.id).order("created_at",{ascending:false}).limit(150);
  if(error){toast("Messages : "+error.message);return}
  data.reverse();await fetchNames([...new Set(data.map(m=>m.user_id))]);
  if(currentRoom!==room)return;
@@ -544,7 +551,7 @@ async function loadRooms(){
 async function loadMessages(){
  const room=currentRoom;if(!room)return;const token=++ccMessageToken,box=$("messages");
  box.setAttribute("aria-busy","true");
- const {data,error}=await db.from("rchat3_conversation_messages").select("id,user_id,content,created_at").eq("conversation_id",room.id).order("created_at",{ascending:false}).limit(150);
+ const {data,error}=await db.from("rchat3_conversation_messages").select("id,user_id,content,created_at,attachment_path,attachment_name,attachment_type,attachment_size").eq("conversation_id",room.id).order("created_at",{ascending:false}).limit(150);
  if(token!==ccMessageToken||currentRoom!==room)return;
  if(error){box.removeAttribute("aria-busy");box.replaceChildren(node("div","empty","Impossible de charger les messages. Vérifie ta connexion puis réessaie."));toast("Messages : "+error.message);return}
  const rows=(data||[]).slice().reverse();await fetchNames([...new Set(rows.map(m=>m.user_id))]);
@@ -579,4 +586,60 @@ $("back").onclick=async()=>{ccRoomToken++;ccMessageToken++;groupPollLoadToken++;
 </script>
   <script src="rchat-community.js?v=4.1.0"></script>
 <script src="rchat-navigation.js?v=3" defer></script>
+<script id="code-chat-premium-images">
+const CC_IMAGE_BUCKET="rchat3-chat-files";
+let ccImagePremium=false;
+async function ccRefreshPremium(){
+ if(!user){ccImagePremium=false;return}
+ const {data,error}=await db.from("rchat3_premium").select("user_id").eq("user_id",user.id).eq("status","active").gt("expires_at",new Date().toISOString()).maybeSingle();
+ ccImagePremium=!error&&!!data;
+ $("codeImageLabel").hidden=!ccImagePremium;$("codeImagePremium").hidden=ccImagePremium;$("codeImageFile").disabled=!ccImagePremium;
+}
+const ccOriginalStart=start;
+start=async function(u){user=u;await ccRefreshPremium();return ccOriginalStart(u)};
+$("codeImageFile").addEventListener("change",()=>{
+ const file=$("codeImageFile").files?.[0];if(!file)return;
+ if(!ccImagePremium){$("codeImageFile").value="";toast("L'envoi d'images est réservé aux membres Rchat+.");return}
+ if(!/^image\\/(png|jpeg|webp|gif)$/i.test(file.type||"")){$("codeImageFile").value="";toast("Format accepté : PNG, JPG, WEBP ou GIF.");return}
+ if(file.size>8*1024*1024){$("codeImageFile").value="";toast("Image trop volumineuse : limite de 8 Mo.");return}
+ $("codeImageLabel").textContent="▧ "+file.name.slice(0,18);
+});
+const ccOriginalAppend=appendMessage;
+appendMessage=function(m){
+ ccOriginalAppend(m);
+ if(!m.attachment_path||!String(m.attachment_type||"").startsWith("image/"))return;
+ const el=document.querySelector('#messages [data-id="'+m.id+'"]');if(!el||el.querySelector(".cc-image-link"))return;
+ const link=document.createElement("a");link.className="cc-image-link";link.href="#";link.title=m.attachment_name||"Image partagée";
+ const img=document.createElement("img");img.className="cc-attachment-image";img.alt=m.attachment_name||"Image partagée";img.loading="lazy";link.append(img);
+ link.onclick=async ev=>{ev.preventDefault();const {data,error}=await db.storage.from(CC_IMAGE_BUCKET).createSignedUrl(m.attachment_path,3600);if(error){toast("Image inaccessible : "+error.message);return}window.open(data.signedUrl,"_blank","noopener")};
+ el.insertBefore(link,el.querySelector(".msgtime"));
+ db.storage.from(CC_IMAGE_BUCKET).createSignedUrl(m.attachment_path,3600).then(({data,error})=>{if(!error&&data?.signedUrl)img.src=data.signedUrl});
+};
+$("sendForm").onsubmit=async e=>{
+ e.preventDefault();
+ const input=$("messageInput"),raw=input.value,content=raw.trim(),room=currentRoom,file=$("codeImageFile").files?.[0]||null;
+ if((!content&&!file)||!room||sending)return;
+ if(file&&!ccImagePremium){toast("L'envoi d'images est réservé aux membres Rchat+.");return}
+ if(file&&!/^image\\/(png|jpeg|webp|gif)$/i.test(file.type||"")){toast("Format accepté : PNG, JPG, WEBP ou GIF.");return}
+ if(file&&file.size>8*1024*1024){toast("Image trop volumineuse : limite de 8 Mo.");return}
+ const blocked=rchatStrictBlockReason(content);if(blocked){toast(blocked);return}
+ sending=true;const btn=e.target.querySelector('button[type="submit"]');btn.disabled=true;input.focus();let uploadedPath=null;
+ try{
+  const attachment={};
+  if(file){
+   const ext=({"image/jpeg":"jpg","image/png":"png","image/webp":"webp","image/gif":"gif"})[file.type];
+   uploadedPath=room.id+"/"+user.id+"/codechat_"+crypto.randomUUID()+"."+ext;
+   const {error:uploadError}=await db.storage.from(CC_IMAGE_BUCKET).upload(uploadedPath,file,{contentType:file.type,upsert:false});
+   if(uploadError)throw uploadError;
+   Object.assign(attachment,{attachment_path:uploadedPath,attachment_name:file.name,attachment_type:file.type,attachment_size:file.size});
+  }
+  const {data,error}=await db.from("rchat3_conversation_messages").insert({conversation_id:room.id,user_id:user.id,content,...attachment}).select("id,user_id,content,created_at,attachment_path,attachment_name,attachment_type,attachment_size").single();
+  if(error)throw error;
+  if(currentRoom===room){if(input.value===raw){input.value="";store("cc-draft-"+room.id,"");grow()}$("codeImageFile").value="";$("codeImageLabel").textContent="＋ Image";appendMessage(data)}
+ }catch(error){
+  if(uploadedPath){try{await db.storage.from(CC_IMAGE_BUCKET).remove([uploadedPath])}catch(cleanupError){console.warn("Nettoyage de l'image non envoyée :",cleanupError)}}
+  const msg=String(error?.message||"");toast(msg.includes("RCHAT_CONTENT_BLOCKED")?"Message bloqué par le mode de sécurité strict.":msg.includes("RCHAT_RATE_LIMITED")?"Tu envoies trop de messages. Attends quelques secondes.":msg||"Envoi impossible.");
+ }finally{sending=false;btn.disabled=false}
+};
+</script>
 </body></html>
