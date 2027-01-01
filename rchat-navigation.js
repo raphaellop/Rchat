@@ -125,6 +125,8 @@
       glyph.textContent=icon;
       const name=document.createElement("span");
       name.textContent=label;
+      a.dataset.searchText=(label+" "+href+" "+group.title).toLocaleLowerCase("fr");
+      if(!external){a.addEventListener("click",()=>{try{const old=JSON.parse(localStorage.getItem("rchat-explorer-recent")||"[]");const recent=[href,...old.filter(x=>x!==href)].slice(0,4);localStorage.setItem("rchat-explorer-recent",JSON.stringify(recent))}catch{}})}
       a.append(glyph,name);
       links.appendChild(a);
     });
