@@ -741,6 +741,7 @@ function esc(s){return String(s??"")}
 const hm=d=>new Date(d).toLocaleTimeString("fr-FR",{hour:"2-digit",minute:"2-digit"});
 function daySep(box,iso){const d=new Date(iso),k=d.toDateString();if([...box.querySelectorAll(".day")].pop()?.dataset.d===k)return;const y=new Date();y.setDate(y.getDate()-1);const el=safeText("div",k===new Date().toDateString()?"Aujourd’hui":k===y.toDateString()?"Hier":d.toLocaleDateString("fr-FR",{weekday:"long",day:"numeric",month:"long",year:"numeric"}),"day");el.dataset.d=k;box.append(el)}
 const jump=safeText("button","↓ Revenir en bas","tiny jump");jump.type="button";jump.hidden=true;jump.setAttribute("aria-label","Revenir aux messages les plus récents");jump.title="Revenir en bas de la conversation";$("composer").before(jump);
+$("messageInput").setAttribute("aria-keyshortcuts","Control+Enter Meta+Enter");$("messageInput").addEventListener("keydown",e=>{if((e.ctrlKey||e.metaKey)&&e.key==="Enter"&&!e.isComposing){e.preventDefault();$("composer").requestSubmit()}});
 const atBottom=b=>b.scrollHeight-b.scrollTop-b.clientHeight<120;
 function updateJump(){const bottom=atBottom($("messages"));jump.hidden=bottom;if(bottom){jump.dataset.fresh="0";jump.textContent="↓ Revenir en bas"}else{jump.textContent=jump.dataset.fresh==="1"?"↓ Nouveaux messages":"↓ Revenir en bas"}}
 jump.onclick=()=>{$("messages").scrollTo({top:$("messages").scrollHeight,behavior:matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth"});jump.dataset.fresh="0";jump.textContent="↓ Revenir en bas";};
