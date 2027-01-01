@@ -382,7 +382,7 @@ footer{color:rgba(205,220,247,.62)}
 /* Confort de lecture et tablette */
 .msg{backdrop-filter:none;-webkit-backdrop-filter:none;flex-shrink:0}
 .day{align-self:center;flex-shrink:0;margin:8px 0;padding:3px 14px;border-radius:99px;background:rgba(5,10,23,.7);border:1px solid var(--line);color:var(--mute);font-size:12px;font-weight:600}
-.jump{align-self:center;margin:0 0 8px}.jump[hidden]{display:none}
+.jump{align-self:center;position:relative;z-index:5;margin:0 0 9px;padding:8px 15px;border:1px solid rgba(126,205,255,.32);border-radius:999px;background:rgba(17,35,72,.88);color:#e8f6ff;font:700 11px var(--body);letter-spacing:.01em;box-shadow:0 8px 24px rgba(0,0,0,.24),inset 0 1px rgba(255,255,255,.1);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);cursor:pointer;transition:opacity .18s,transform .18s,border-color .18s,background .18s}.jump:hover{transform:translateY(-2px);border-color:rgba(126,220,255,.65);background:rgba(27,52,101,.96)}.jump:focus-visible{outline:2px solid #8cecff;outline-offset:3px}.jump[hidden]{display:none}@media(prefers-reduced-motion:reduce){.jump{transition:none}}
 @media(hover:none){input,textarea,#messageInput{font-size:16px!important}.msgtools button,.primary-nav a{min-height:36px}}
 
 /* Espace de connexion : finition professionnelle Rchat */
@@ -740,11 +740,12 @@ function toast(t){if(window.RchatNotifications){window.RchatNotifications.show(t
 function esc(s){return String(s??"")}
 const hm=d=>new Date(d).toLocaleTimeString("fr-FR",{hour:"2-digit",minute:"2-digit"});
 function daySep(box,iso){const d=new Date(iso),k=d.toDateString();if([...box.querySelectorAll(".day")].pop()?.dataset.d===k)return;const y=new Date();y.setDate(y.getDate()-1);const el=safeText("div",k===new Date().toDateString()?"Aujourd’hui":k===y.toDateString()?"Hier":d.toLocaleDateString("fr-FR",{weekday:"long",day:"numeric",month:"long",year:"numeric"}),"day");el.dataset.d=k;box.append(el)}
-const jump=safeText("button","↓ Nouveaux messages","tiny jump");jump.type="button";jump.hidden=true;$("composer").before(jump);
+const jump=safeText("button","↓ Revenir en bas","tiny jump");jump.type="button";jump.hidden=true;jump.setAttribute("aria-label","Revenir aux messages les plus récents");jump.title="Revenir en bas de la conversation";$("composer").before(jump);
 const atBottom=b=>b.scrollHeight-b.scrollTop-b.clientHeight<120;
-jump.onclick=()=>{$("messages").scrollTop=$("messages").scrollHeight;jump.hidden=true};
-$("messages").addEventListener("scroll",()=>{if(atBottom($("messages")))jump.hidden=true});
-function keep(box,key,data){const stick=box.dataset.key!==String(key)||atBottom(box),top=box.scrollTop,last=String(data?.at(-1)?.id??""),fresh=last!==box.dataset.last;return()=>{box.dataset.key=key;box.dataset.last=last;box.scrollTop=stick?box.scrollHeight:top;if(stick)jump.hidden=true;else if(fresh)jump.hidden=false}}
+function updateJump(){const bottom=atBottom($("messages"));jump.hidden=bottom;if(bottom){jump.dataset.fresh="0";jump.textContent="↓ Revenir en bas"}else{jump.textContent=jump.dataset.fresh==="1"?"↓ Nouveaux messages":"↓ Revenir en bas"}}
+jump.onclick=()=>{$("messages").scrollTo({top:$("messages").scrollHeight,behavior:matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth"});jump.dataset.fresh="0";jump.textContent="↓ Revenir en bas";};
+$("messages").addEventListener("scroll",updateJump,{passive:true});
+function keep(box,key,data){const stick=box.dataset.key!==String(key)||atBottom(box),top=box.scrollTop,last=String(data?.at(-1)?.id??""),fresh=last!==box.dataset.last;return()=>{box.dataset.key=key;box.dataset.last=last;box.scrollTop=stick?box.scrollHeight:top;if(stick){jump.dataset.fresh="0";jump.hidden=true}else{if(fresh)jump.dataset.fresh="1";updateJump()}}}
 function frErr(m){return /invalid login/i.test(m)?"Pseudo ou mot de passe incorrect.":/not confirmed/i.test(m)?"Confirme d’abord ton adresse e-mail.":/already registered/i.test(m)?"Un compte existe déjà avec cet e-mail.":/at least 6/i.test(m)?"Le mot de passe doit contenir au moins 6 caractères.":/rate limit/i.test(m)?"Trop d’essais, réessaie dans quelques minutes.":m}
 
 function rchatStrictBlockReason(value){
