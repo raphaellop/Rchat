@@ -373,7 +373,7 @@ function store(k,v){try{if(v===undefined)return localStorage.getItem(k);v?localS
 function frError(m){if(/invalid login/i.test(m))return"E-mail ou mot de passe incorrect.";if(/already registered/i.test(m))return"Un compte existe déjà avec cet e-mail.";if(/not confirmed/i.test(m))return"Confirme d'abord ton e-mail.";if(/password should/i.test(m))return"Mot de passe trop court (6 caractères minimum).";return m}
 const conversationProfiles=new Map();
 function conversationAvatarUrl(id){const p=conversationProfiles.get(id);if(p?.avatar_url)return p.avatar_url;const style="lorelei";return "https://api.dicebear.com/9.x/"+style+"/png?seed="+encodeURIComponent(id||"rchat")+"-"+style+"&size=128&backgroundColor=0b1730,182b55,263f75&radius=50"}
-async function fetchNames(ids){const miss=ids.filter(i=>!names.has(i));if(!miss.length)return;const {data}=await db.from("rchat3_profiles").select("id,username,avatar_url,avatar_path").in("id",miss);for(const p of data||[]){if(p.avatar_path&&!p.avatar_url){const {data:media}=await db.storage.from("rchat3-media").createSignedUrl(p.avatar_path,3600);p.avatar_url=media?.signedUrl||null;}names.set(p.id,p.username||"Membre");conversationProfiles.set(p.id,p)}}
+async function fetchNames(ids){const miss=[...new Set(ids)].filter(i=>!names.has(i));if(!miss.length)return;const {data,error}=await db.from("rchat3_profiles").select("id,username,avatar_url,avatar_path").in("id",miss);if(error)throw error;const pending=(data||[]).filter(p=>p.avatar_path&&!p.avatar_url),paths=[...new Set(pending.map(p=>p.avatar_path))];let signedByPath=new Map();if(paths.length){const {data:signed,error:signedError}=await db.storage.from("rchat3-media").createSignedUrls(paths,3600);if(!signedError)signedByPath=new Map((signed||[]).map(x=>[x.path,x.signedUrl]));}for(const p of data||[]){if(p.avatar_path&&!p.avatar_url)p.avatar_url=signedByPath.get(p.avatar_path)||null;names.set(p.id,p.username||"Membre");conversationProfiles.set(p.id,p)}}
 function rchatStrictBlockReason(value){
  const normalized=String(value||"").normalize("NFD").replace(/[\\u0300-\\u036f]/g,"").toLowerCase();
  const compact=normalized.replace(/[^a-z0-9]/g,"");
@@ -551,14 +551,15 @@ async function loadRooms(){
 async function loadMessages(){
  const room=currentRoom;if(!room)return;const token=++ccMessageToken,box=$("messages");
  box.setAttribute("aria-busy","true");
- const {data,error}=await db.from("rchat3_conversation_messages").select("id,user_id,content,created_at,attachment_path,attachment_name,attachment_type,attachment_size").eq("conversation_id",room.id).order("created_at",{ascending:false}).limit(150);
+ const {data,error}=await db.from("rchat3_conversation_messages").select("id,user_id,content,created_at,attachment_path,attachment_name,attachment_type,attachment_size").eq("conversation_id",room.id).order("created_at",{ascending:false}).limit(100);
  if(token!==ccMessageToken||currentRoom!==room)return;
  if(error){box.removeAttribute("aria-busy");box.replaceChildren(node("div","empty","Impossible de charger les messages. Vérifie ta connexion puis réessaie."));toast("Messages : "+error.message);return}
- const rows=(data||[]).slice().reverse();await fetchNames([...new Set(rows.map(m=>m.user_id))]);
+ const rows=(data||[]).slice().reverse();try{await fetchNames([...new Set(rows.map(m=>m.user_id))])}catch(nameError){console.warn("Profils des messages :",nameError)}
  if(token!==ccMessageToken||currentRoom!==room)return;
+ const stick=box.scrollHeight-box.scrollTop-box.clientHeight<120||!box.querySelector(".msg"),previousTop=box.scrollTop;
  box.removeAttribute("aria-busy");box.replaceChildren();
  if(!rows.length){box.append(node("div","empty","La conversation commence ici. Envoie le premier message !"));return}
- rows.forEach(appendMessage);toBottom();
+ rows.forEach(appendMessage);if(stick)toBottom();else box.scrollTop=previousTop;
 }
 async function openRoom(room,role){
  const token=++ccRoomToken;
@@ -604,16 +605,20 @@ $("codeImageFile").addEventListener("change",()=>{
  if(file.size>8*1024*1024){$("codeImageFile").value="";toast("Image trop volumineuse : limite de 8 Mo.");return}
  $("codeImageLabel").textContent="▧ "+file.name.slice(0,18);
 });
+const ccSignedUrlCache=new Map();
+async function ccGetSignedUrl(path){const cached=ccSignedUrlCache.get(path);if(cached&&cached.expiresAt>Date.now()+60000)return cached.promise;const entry={expiresAt:Date.now()+3540000,promise:null};entry.promise=db.storage.from(CC_IMAGE_BUCKET).createSignedUrl(path,3600).then(({data,error})=>{if(error||!data?.signedUrl){ccSignedUrlCache.delete(path);return null}return data.signedUrl}).catch(error=>{ccSignedUrlCache.delete(path);console.warn("URL image CODE CHAT :",error);return null});ccSignedUrlCache.set(path,entry);return entry.promise}
+function ccLoadImage(img,path){if(img.dataset.loading==="1"||img.src)return;img.dataset.loading="1";ccGetSignedUrl(path).then(url=>{if(url)img.src=url;else img.alt="Image momentanément indisponible";img.dataset.loading="0"})}
+const ccImageObserver="IntersectionObserver" in window?new IntersectionObserver(entries=>entries.forEach(entry=>{if(entry.isIntersecting){ccLoadImage(entry.target,entry.target.dataset.storagePath);ccImageObserver.unobserve(entry.target)}}),{root:$("messages"),rootMargin:"180px"}):null;
 const ccOriginalAppend=appendMessage;
 appendMessage=function(m){
  ccOriginalAppend(m);
  if(!m.attachment_path||!String(m.attachment_type||"").startsWith("image/"))return;
  const el=document.querySelector('#messages [data-id="'+m.id+'"]');if(!el||el.querySelector(".cc-image-link"))return;
  const link=document.createElement("a");link.className="cc-image-link";link.href="#";link.title=m.attachment_name||"Image partagée";
- const img=document.createElement("img");img.className="cc-attachment-image";img.alt=m.attachment_name||"Image partagée";img.loading="lazy";link.append(img);
- link.onclick=async ev=>{ev.preventDefault();const {data,error}=await db.storage.from(CC_IMAGE_BUCKET).createSignedUrl(m.attachment_path,3600);if(error){toast("Image inaccessible : "+error.message);return}window.open(data.signedUrl,"_blank","noopener")};
+ const img=document.createElement("img");img.className="cc-attachment-image";img.alt=m.attachment_name||"Image partagée";img.loading="lazy";img.dataset.storagePath=m.attachment_path;link.append(img);
+ link.onclick=async ev=>{ev.preventDefault();const url=await ccGetSignedUrl(m.attachment_path);if(!url){toast("Image inaccessible pour le moment.");return}window.open(url,"_blank","noopener")};
  el.insertBefore(link,el.querySelector(".msgtime"));
- db.storage.from(CC_IMAGE_BUCKET).createSignedUrl(m.attachment_path,3600).then(({data,error})=>{if(!error&&data?.signedUrl)img.src=data.signedUrl});
+ if(ccImageObserver)ccImageObserver.observe(img);else ccLoadImage(img,m.attachment_path);
 };
 $("sendForm").onsubmit=async e=>{
  e.preventDefault();
