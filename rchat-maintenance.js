@@ -1,11 +1,6 @@
 (() => {
   "use strict";
 
-  const festivalScript = document.createElement("script");
-  festivalScript.src = new URL("rchat-newyear.js?v=2027-festival-2", document.currentScript?.src || location.href).href;
-  festivalScript.dataset.rchatNewYear = "true";
-  document.head.appendChild(festivalScript);
-
   // Maintenance remains enabled until this central switch is changed to false.
   const MAINTENANCE_ENABLED = false;
   const MAINTENANCE_VERSION = "2026-12-30-cleanup-1";
