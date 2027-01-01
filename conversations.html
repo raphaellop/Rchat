@@ -600,7 +600,7 @@ start=async function(u){user=u;await ccRefreshPremium();return ccOriginalStart(u
 $("codeImageFile").addEventListener("change",()=>{
  const file=$("codeImageFile").files?.[0];if(!file)return;
  if(!ccImagePremium){$("codeImageFile").value="";toast("L'envoi d'images est réservé aux membres Rchat+.");return}
- if(!/^image\\/(png|jpeg|webp|gif)$/i.test(file.type||"")){$("codeImageFile").value="";toast("Format accepté : PNG, JPG, WEBP ou GIF.");return}
+ if(!/^image\/(png|jpeg|webp|gif)$/i.test(file.type||"")){$("codeImageFile").value="";toast("Format accepté : PNG, JPG, WEBP ou GIF.");return}
  if(file.size>8*1024*1024){$("codeImageFile").value="";toast("Image trop volumineuse : limite de 8 Mo.");return}
  $("codeImageLabel").textContent="▧ "+file.name.slice(0,18);
 });
@@ -620,7 +620,7 @@ $("sendForm").onsubmit=async e=>{
  const input=$("messageInput"),raw=input.value,content=raw.trim(),room=currentRoom,file=$("codeImageFile").files?.[0]||null;
  if((!content&&!file)||!room||sending)return;
  if(file&&!ccImagePremium){toast("L'envoi d'images est réservé aux membres Rchat+.");return}
- if(file&&!/^image\\/(png|jpeg|webp|gif)$/i.test(file.type||"")){toast("Format accepté : PNG, JPG, WEBP ou GIF.");return}
+ if(file&&!/^image\/(png|jpeg|webp|gif)$/i.test(file.type||"")){toast("Format accepté : PNG, JPG, WEBP ou GIF.");return}
  if(file&&file.size>8*1024*1024){toast("Image trop volumineuse : limite de 8 Mo.");return}
  const blocked=rchatStrictBlockReason(content);if(blocked){toast(blocked);return}
  sending=true;const btn=e.target.querySelector('button[type="submit"]');btn.disabled=true;input.focus();let uploadedPath=null;
