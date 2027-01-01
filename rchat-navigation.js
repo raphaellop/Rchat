@@ -177,7 +177,7 @@
       section.hidden=shown===0;total+=shown;
     });
     empty.style.display=total?"none":"block";
-    recentSection.hidden=!!query||recentSection.hidden;
+    renderRecent();
   };
   search.addEventListener("input",filterPages);
   const close=()=>{panel.classList.remove("open");panel.setAttribute("aria-hidden","true");toggle.setAttribute("aria-expanded","false");};
