@@ -614,3 +614,31 @@ body.rchat-page-admin #dashboard .panel{border-radius:18px}
 }
 @media(max-width:420px){body.rchat-page-widget .actions{grid-template-columns:1fr}}
 @media(prefers-reduced-motion:reduce){body.rchat-page-updates .release,body.rchat-page-widget .action{transition:none}}
+
+
+/* RCHAT 4.0.6 — finition transversale pour toutes les pages */
+:root{--rchat-radius-sm:12px;--rchat-radius-md:18px;--rchat-radius-lg:26px;--rchat-focus:rgba(117,232,228,.72)}
+html{scroll-padding-top:88px}
+body{min-width:320px}
+img,svg,video,canvas{max-width:100%}
+button,a,[role="button"]{-webkit-tap-highlight-color:transparent}
+button:focus-visible,a:focus-visible,[role="button"]:focus-visible{outline:2px solid var(--rchat-focus)!important;outline-offset:3px}
+h1,h2,h3{letter-spacing:-.025em;text-wrap:balance}
+p{ text-wrap:pretty }
+hr{border:0;border-top:1px solid var(--rchat-line);margin:22px 0}
+table{border-collapse:separate;border-spacing:0;max-width:100%;overflow:hidden;border:1px solid var(--rchat-line);border-radius:14px}
+th,td{border-bottom:1px solid rgba(158,185,255,.1);padding:11px 13px}
+th{background:rgba(105,143,235,.12);color:#eaf1ff;font-weight:850}
+tr:last-child td{border-bottom:0}
+pre,code{overflow-wrap:anywhere}
+:where(.panel,.card,.info-card,.tool-card,.room,.stat,.detail,.preview-card,.preview,.codebox,.modalbox){border-radius:var(--rchat-radius-md)}
+:where(.btn,.button,.nav-cta,.tiny,.ghost,.icon-btn){touch-action:manipulation}
+:where(.btn,.button,.nav-cta):active{transform:translateY(0) scale(.985)}
+:where(input,textarea,select){max-width:100%;accent-color:#82baff}
+@media(max-width:760px){
+ html{scroll-padding-top:70px}
+ body{background-attachment:scroll}
+ :where(.panel,.card,.info-card,.tool-card,.room,.stat,.detail,.preview-card,.preview,.codebox){min-width:0}
+ table{display:block;overflow-x:auto;white-space:nowrap}
+}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
