@@ -55,8 +55,10 @@
       });
       document.body.appendChild(dock);
     }
+  }
+  if (!document.querySelector('script[data-rchat-app-missions]')) {
     const missionScript = document.createElement("script");
-    missionScript.src = new URL("rchat-app-missions.js?v=1", location.href).href;
+    missionScript.src = new URL("rchat-app-missions.js?v=2", location.href).href;
     missionScript.defer = true;
     missionScript.dataset.rchatAppMissions = "true";
     document.head.appendChild(missionScript);
