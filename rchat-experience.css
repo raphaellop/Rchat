@@ -1,0 +1,230 @@
+/* RCHAT EXPERIENCE 4.2 — système visuel partagé pour toutes les pages
+   Couleurs, composants et comportements visuels communs.
+   Les scripts métier et les règles propres à chaque page restent inchangés. */
+:root{
+  --rx-bg:#070b1d;
+  --rx-surface:rgba(17,27,57,.82);
+  --rx-surface-strong:rgba(20,33,69,.94);
+  --rx-line:rgba(143,174,255,.22);
+  --rx-text:#f4f7ff;
+  --rx-muted:#aebcda;
+  --rx-blue:#68aaff;
+  --rx-cyan:#5ce4eb;
+  --rx-violet:#a987ff;
+  --rx-pink:#e58bff;
+  --rx-gold:#ffd27b;
+  --rx-radius:20px;
+  --rx-shadow:0 20px 58px rgba(0,0,0,.32),inset 0 1px rgba(255,255,255,.045);
+}
+html{scroll-behavior:smooth;scroll-padding-top:88px}
+body{color:var(--rx-text);-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+body,button,input,textarea,select{font-synthesis:none}
+img,svg,video,canvas{max-width:100%}
+a,button,[role="button"]{-webkit-tap-highlight-color:transparent}
+:where(a,button,input,textarea,select,[tabindex]):focus-visible{
+  outline:2px solid rgba(105,231,239,.9)!important;
+  outline-offset:3px;
+}
+::selection{background:#75e8e4;color:#071126}
+h1,h2,h3,h4{ text-wrap:balance }
+p,li{ text-wrap:pretty }
+
+/* En-têtes et navigation */
+:where(.top,.topbar,.site-header,header.top,header.topbar){
+  background:rgba(7,12,30,.86)!important;
+  border-color:var(--rx-line)!important;
+  box-shadow:0 12px 36px rgba(0,0,0,.18)!important;
+  -webkit-backdrop-filter:blur(22px) saturate(145%);
+  backdrop-filter:blur(22px) saturate(145%);
+}
+:where(.brand-mark,.mark,.logo){
+  box-shadow:0 8px 26px rgba(75,139,255,.30),inset 0 1px rgba(255,255,255,.32);
+}
+:where(.nav,.primary-nav,.navlinks,.topnav,.rchat-global-nav){
+  scrollbar-width:thin;
+  scrollbar-color:rgba(130,168,255,.42) transparent;
+}
+:where(.nav a,.primary-nav a,.navlinks a,.topnav a,.rchat-global-nav>a,.rchat-global-nav>details>summary){
+  border-radius:12px;
+  transition:background .18s ease,color .18s ease,border-color .18s ease,transform .18s ease;
+}
+:where(.nav a:hover,.primary-nav a:hover,.navlinks a:hover,.topnav a:hover,.rchat-global-nav>a:hover){
+  background:rgba(126,161,255,.13)!important;
+  border-color:rgba(146,182,255,.23)!important;
+  color:#fff!important;
+  transform:translateY(-1px);
+}
+:where(.nav a.active,.primary-nav a.active,.navlinks a.active,.topnav a.active,.rchat-global-nav>a[aria-current="page"]){
+  background:linear-gradient(110deg,rgba(47,126,244,.28),rgba(144,83,225,.23))!important;
+  border:1px solid rgba(141,178,255,.34)!important;
+  color:#fff!important;
+}
+
+/* Bandeaux d’accueil et titres de page */
+:where(.hero,.welcome,.app-welcome,.auth-visual,.queue-card,.intro-hero){
+  border:1px solid rgba(147,179,255,.24);
+  box-shadow:var(--rx-shadow);
+  background-image:linear-gradient(125deg,rgba(34,75,145,.20),rgba(93,56,151,.14) 58%,rgba(28,139,153,.12));
+}
+:where(.eyebrow,.kicker,.app-kicker,.plus-label){
+  color:#9cecf1;
+}
+:where(.hero p,.welcome p,.app-welcome p){color:#c3d0ec}
+
+/* Surfaces de contenu partagées */
+:where(.panel,.card,.info-card,.tool-card,.room,.post,.event,.stat,.detail,.preview-card,.preview,.codebox,.modalbox,.auth-card,.admin-row,.release,.doc,.article,.toc,.main-panel,.side-panel){
+  border-color:var(--rx-line);
+  box-shadow:var(--rx-shadow);
+}
+:where(.panel,.card,.info-card,.tool-card,.room,.post,.event,.stat,.detail,.preview-card,.preview,.codebox,.auth-card,.admin-row,.release,.doc,.article,.toc){
+  backdrop-filter:blur(16px) saturate(125%);
+  -webkit-backdrop-filter:blur(16px) saturate(125%);
+}
+:where(.panel,.card,.info-card,.tool-card,.room,.post,.event,.stat,.detail,.preview-card,.preview,.codebox,.auth-card,.admin-row,.release,.doc,.article,.toc){
+  transition:border-color .2s ease,box-shadow .2s ease,transform .2s ease;
+}
+@media(hover:hover) and (prefers-reduced-motion:no-preference){
+  :where(.panel,.card,.info-card,.tool-card,.room,.post,.event,.stat,.detail,.preview-card,.preview,.codebox,.auth-card,.admin-row,.release):hover{
+    border-color:rgba(139,190,255,.42);
+  }
+}
+:where(.section-title,.panel-head,.card-head){gap:12px}
+
+/* Boutons : une même finition, les couleurs de statut restent distinctes */
+:where(.btn,.button,.action,.nav-cta,.auth-home-btn,.small-btn,.soft-btn,.icon-btn,.logout,.back,.ghost){
+  min-height:40px;
+  border-radius:13px;
+  font-weight:800;
+  transition:transform .17s ease,filter .17s ease,box-shadow .17s ease,border-color .17s ease;
+  touch-action:manipulation;
+}
+:where(.btn:not(.secondary):not(.danger):not(.good),.button,.nav-cta,.auth-home-btn:not(.secondary)){
+  background:linear-gradient(110deg,#398eea,#7165e8 58%,#9a58d1);
+  border:1px solid rgba(255,255,255,.18);
+  color:#fff;
+  box-shadow:0 9px 24px rgba(67,112,220,.22),inset 0 1px rgba(255,255,255,.2);
+}
+:where(.btn.secondary,.tiny,.ghost,.icon-btn,.small-btn,.soft-btn,.logout,.back){
+  border:1px solid var(--rx-line);
+  background:rgba(255,255,255,.065);
+  color:#e7efff;
+  box-shadow:none;
+}
+:where(.btn:not(:disabled),.button:not(:disabled),.action:not(:disabled),.nav-cta:not(:disabled),.auth-home-btn:not(:disabled)):hover{
+  filter:brightness(1.09) saturate(1.08);
+  transform:translateY(-2px);
+}
+:where(.btn,.button,.action,.nav-cta,.auth-home-btn):disabled{
+  opacity:.52;
+  cursor:not-allowed;
+  filter:saturate(.5);
+  transform:none;
+}
+:where(.btn.danger,.danger){background:linear-gradient(110deg,#bd496e,#923f74);color:#fff}
+:where(.btn.good,.good,.equipped){background:linear-gradient(110deg,#137b6a,#268e83);color:#fff}
+
+/* Champs, recherche, filtres et zones de saisie */
+:where(input:not([type="checkbox"]):not([type="radio"]):not([type="range"]):not([type="file"]),textarea,select,.field,.search){
+  border-color:var(--rx-line);
+  border-radius:13px;
+  color:var(--rx-text);
+  background:rgba(5,11,29,.58);
+  box-shadow:inset 0 1px rgba(255,255,255,.025);
+}
+:where(input,textarea,select):focus{
+  border-color:rgba(92,228,235,.7)!important;
+  box-shadow:0 0 0 4px rgba(92,228,235,.10)!important;
+}
+:where(input,textarea,select):disabled{opacity:.6;cursor:not-allowed}
+:where(input,textarea,select)::placeholder{color:#8798bd}
+
+/* États, badges, notifications et fenêtres */
+:where(.pill,.tag,.badge,.status,.status-pill,.statusPill,.meta,.hero-tag){
+  border-radius:999px;
+}
+:where(.toast,[role="status"],[role="alert"]){
+  box-shadow:0 18px 48px rgba(0,0,0,.42),inset 0 1px rgba(255,255,255,.08);
+}
+:where(.modal,.modalbox,dialog,.modal-backdrop .modal){
+  border-color:rgba(151,180,255,.34);
+  box-shadow:0 28px 90px rgba(0,0,0,.56);
+}
+:where(.empty,.empty-state,[data-empty-state]){
+  text-wrap:pretty;
+}
+
+/* Documentation, tableaux et pages d’information */
+:where(.article,.doc,.toc){line-height:1.75}
+:where(.article h2,.doc h2){scroll-margin-top:100px}
+table{max-width:100%;border-collapse:separate;border-spacing:0;border-color:var(--rx-line)}
+:where(th){color:#eaf1ff;font-weight:850}
+:where(td,th){border-color:rgba(158,185,255,.13)}
+pre,code{overflow-wrap:anywhere}
+
+/* Jeux et zones interactives : ne pas déformer les plateaux */
+:where(.board-wrap,.game-board,.scene-panel,.game-area){min-width:0}
+canvas{touch-action:manipulation}
+:where(.game-head,.game-toolbar,.game-controls){min-width:0}
+:where(.action-grid,.app-grid,.tools-grid,.feature-grid){min-width:0}
+
+/* Petites finitions transversales */
+hr{border:0;border-top:1px solid var(--rx-line)}
+:where(footer,.foot,.page-footer){color:var(--rx-muted)}
+[hidden]{display:none!important}
+
+@media(max-width:900px){
+  :where(.nav,.primary-nav,.navlinks,.topnav){max-width:72vw;overflow-x:auto;flex-wrap:nowrap;scrollbar-width:none}
+  :where(.nav,.primary-nav,.navlinks,.topnav)::-webkit-scrollbar{display:none}
+}
+@media(max-width:700px){
+  html{scroll-padding-top:74px}
+  :where(.top,.topbar,.site-header,header.top,header.topbar){padding-left:14px!important;padding-right:14px!important}
+  :where(.hero,.welcome,.app-welcome){border-radius:20px}
+  :where(.panel,.card,.info-card,.tool-card,.room,.post,.event,.stat,.detail,.preview-card,.preview,.codebox,.auth-card,.admin-row,.release,.doc,.article,.toc){min-width:0}
+  table{display:block;overflow-x:auto;white-space:nowrap}
+  :where(.nav,.primary-nav,.navlinks,.topnav){max-width:calc(100vw - 120px)}
+  :where(.btn,.button,.action,.nav-cta,.auth-home-btn){max-width:100%}
+}
+@media(max-width:420px){
+  :where(.hero h1,.welcome h1){overflow-wrap:anywhere}
+  :where(.section-title,.panel-head){align-items:flex-start;flex-wrap:wrap}
+}
+@media(prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
+}
+
+/* Signature visuelle cohérente sur les pages de jeux Rchat */
+body.rchat-dice-page{
+  background:
+    radial-gradient(ellipse at 12% 4%,rgba(36,143,221,.23),transparent 34%),
+    radial-gradient(ellipse at 88% 12%,rgba(145,82,220,.22),transparent 36%),
+    linear-gradient(145deg,#080d20,#101a3c 55%,#0a1c30)!important;
+}
+body.rchat-dice-page :where(.main-panel,.side-panel){
+  border-color:rgba(133,164,255,.3)!important;
+  box-shadow:0 22px 62px rgba(0,0,0,.4),inset 0 1px rgba(255,255,255,.06)!important;
+}
+body.rchat-dice-page .topbar{
+  background:linear-gradient(110deg,rgba(21,43,82,.94),rgba(51,35,88,.94),rgba(14,68,82,.94))!important;
+  border-color:rgba(143,174,255,.34)!important;
+}
+body.rchat-dice-page .logo{
+  background:linear-gradient(145deg,#39d8de,#626ee8 55%,#b86ce9)!important;
+  border-color:#c8f7ff!important;box-shadow:0 7px 25px #4e8dff66!important;
+}
+body.rchat-dice-page .main-panel,body.rchat-dice-page .side-panel{
+  background:linear-gradient(145deg,rgba(22,35,75,.96),rgba(12,21,48,.97) 60%,rgba(35,25,72,.96))!important;
+}
+body.rchat-dice-page .game-head,body.rchat-dice-page .controls{
+  border-color:rgba(128,154,230,.24)!important;
+}
+body.rchat-dice-page .stat{
+  border-color:rgba(137,160,236,.36)!important;
+}
+body.rchat-dice-page .action.primary{background:linear-gradient(120deg,#0aaeb9,#426fe1,#8255d0)!important}
+body.rchat-dice-page .action.gold{background:linear-gradient(120deg,#e59b35,#d65c68,#8d4eb0)!important}
+body.rchat-dice-page #sell{background:linear-gradient(120deg,#c17b2e,#b94e62,#784c9c)!important}
+body.rchat-dice-page #freeze{background:linear-gradient(120deg,#147fba,#4e6fdf,#8659c8)!important}
+body.rchat-dice-page #mine{background:linear-gradient(120deg,#287f5d,#9a8b37,#b86a36)!important}
+body.rchat-dice-page #meteor{background:linear-gradient(120deg,#f36c35,#ce3e78,#7845bd)!important}
