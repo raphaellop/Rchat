@@ -1,4 +1,4 @@
-const CACHE_NAME = "rchat-static-v54-private-push-2026-12-31";
+const CACHE_NAME = "rchat-static-v55-no-newyear";
 const APP_SHELL = [
   "./index.html",
   "./chat.html",
@@ -30,7 +30,6 @@ const APP_SHELL = [
   "./rchat-navigation.js",
   "./rchat-notifications.js",
   "./rchat-maintenance.js?v=20261230-cleanup-1",
-  "./rchat-newyear.js?v=2027-festival-2",
   "./rchat-app-missions.js?v=1",
   "./rchat-notifications.js?v=1",
   "./rchat-navigation.js?v=7",
