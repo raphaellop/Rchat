@@ -1,4 +1,4 @@
-const CACHE_NAME = "rchat-static-v56-unified-visuals";
+const CACHE_NAME = "rchat-static-v57-explorer-upgrade";
 const APP_SHELL = [
   "./index.html",
   "./chat.html",
@@ -7,6 +7,7 @@ const APP_SHELL = [
   "./charte.html",
   "./chess.html",
   "./jeu1436.html",
+  "./dice-defense.html",
   "./jeu1436/index.html",
   "./labyrinthe.html",
   "./profil.html",
@@ -25,6 +26,7 @@ const APP_SHELL = [
   "./RR_animations_premium(1).html",
   "./manifest.webmanifest",
   "./rchat-global.css",
+  "./rchat-experience.css",
   "./rchat-community.js",
   "./rchat-loading.js",
   "./rchat-navigation.js",
