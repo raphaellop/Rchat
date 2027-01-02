@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#090d2b">
+<meta name="description" content="Le portail des jeux Rchat : retrouve tous les jeux au même endroit.">
+<title>Les jeux Rchat — Arcade</title>
+<link rel="stylesheet" href="rchat-global.css?v=4.0.6">
+<style>
+:root{color-scheme:dark;--line:#91aaff45;--muted:#b3c2ed}
+*{box-sizing:border-box}body{margin:0;min-height:100vh;color:#f6f7ff;font:15px/1.5 Inter,system-ui,sans-serif;background:radial-gradient(ellipse at 12% 0%,#174b9b 0,transparent 34%),radial-gradient(ellipse at 88% 18%,#642c9b 0,transparent 32%),linear-gradient(145deg,#060a23,#0b1745 60%,#170d3e)}
+a{color:inherit;text-decoration:none}.wrap{width:min(1120px,calc(100% - 34px));margin:auto}
+header{height:68px;border-bottom:1px solid var(--line);background:#050a20c9;backdrop-filter:blur(18px);display:flex;align-items:center}
+.head{display:flex;align-items:center;justify-content:space-between;gap:14px}.brand{font-weight:950;font-size:1.2rem;display:flex;align-items:center;gap:10px}.brand i{font-style:normal;display:grid;place-items:center;width:39px;height:39px;border-radius:13px;background:linear-gradient(145deg,#21caff,#7047ed);box-shadow:0 0 25px #398bff55}
+.back{padding:9px 13px;border:1px solid var(--line);border-radius:12px;background:#ffffff0b;color:#dce7ff;font-weight:750}
+.hero{padding:42px 0 24px;text-align:center}.kicker{display:inline-flex;gap:8px;align-items:center;border:1px solid var(--line);border-radius:99px;padding:7px 13px;color:#c5eaff;background:#ffffff0a;font-size:.74rem;font-weight:850;letter-spacing:.13em}.hero h1{font-size:clamp(2.5rem,7vw,4.8rem);line-height:1;margin:18px 0 12px;letter-spacing:-.06em}.hero h1 span{background:linear-gradient(90deg,#63e8ff,#c2a0ff,#ffc8e7);color:transparent;background-clip:text}.hero p{color:var(--muted);max-width:620px;margin:auto}
+.chess-stage{height:112px;display:flex;justify-content:center;align-items:center;gap:clamp(12px,4vw,40px);margin:18px auto 0}.piece{font-family:Georgia,serif;line-height:1;text-shadow:0 5px 0 #11183e,0 12px 25px #000b;filter:drop-shadow(0 0 15px #8f7cff66)}.piece:nth-child(1){font-size:55px;color:#f0d7ff}.piece:nth-child(2){font-size:76px;color:#a6eaff;transform:translateY(-8px)}.piece:nth-child(3){font-size:61px;color:#ffd98e}.piece:nth-child(4){font-size:49px;color:#c5caff}
+.section-head{display:flex;align-items:end;justify-content:space-between;gap:12px;margin:12px 0 16px}.section-head h2{margin:0;font-size:1.3rem}.section-head p{margin:4px 0 0;color:var(--muted);font-size:.87rem}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:15px;padding-bottom:48px}
+.game{--accent:#55caff;position:relative;overflow:hidden;min-height:230px;padding:19px;border-radius:23px;border:1px solid var(--line);background:linear-gradient(145deg,#182c6ddd,#0a143deF);box-shadow:0 16px 35px #0004,inset 0 1px #ffffff20;display:flex;flex-direction:column;transition:transform .2s,border-color .2s,box-shadow .2s}
+.game:before{content:"";position:absolute;width:190px;height:160px;right:-60px;top:-75px;border-radius:50%;background:var(--accent);opacity:.2;filter:blur(45px);pointer-events:none}
+.game:hover{transform:translateY(-5px);border-color:var(--accent);box-shadow:0 22px 40px #0006,0 0 24px color-mix(in srgb,var(--accent),transparent 82%)}
+.art{height:105px;display:grid;place-items:center;font-size:68px;line-height:1;filter:drop-shadow(0 10px 12px #0008);position:relative}
+.game h3{margin:10px 0 4px;font-size:1.12rem}.game p{margin:0;color:#b9c8ef;font-size:.84rem;min-height:42px}.launch{margin-top:auto;padding-top:15px;color:var(--accent);font-weight:850;font-size:.86rem}
+.label{position:absolute;right:13px;top:13px;padding:4px 8px;border:1px solid #ffffff25;border-radius:99px;background:#ffffff0d;color:#dbe7ff;font-size:.66rem;font-weight:800}
+footer{padding:20px 0 30px;border-top:1px solid var(--line);color:#9eadd8;font-size:.82rem}
+@media(max-width:760px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.game{min-height:220px}}
+@media(max-width:480px){.hero{padding-top:30px}.chess-stage{height:90px}.piece:nth-child(1){font-size:43px}.piece:nth-child(2){font-size:61px}.piece:nth-child(3){font-size:49px}.piece:nth-child(4){font-size:39px}.grid{gap:10px}.game{padding:14px;min-height:210px;border-radius:18px}.art{height:90px;font-size:55px}.game h3{font-size:1rem}.game p{font-size:.78rem}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<header><div class="wrap head"><a class="brand" href="index.html"><i>R</i> Rchat · Arcade</a><a class="back" href="index.html">← Accueil</a></div></header>
+<main class="wrap">
+<section class="hero">
+<div class="kicker">♟ PORTAIL DES JEUX RCHAT</div>
+<h1>Place au <span>jeu.</span></h1>
+<p>Tous les jeux Rchat sont réunis ici. Choisis ton univers et lance une partie.</p>
+<div class="chess-stage" aria-hidden="true"><span class="piece">♛</span><span class="piece">♞</span><span class="piece">♜</span><span class="piece">♟</span></div>
+</section>
+<section aria-labelledby="games-title">
+<div class="section-head"><div><h2 id="games-title">Tous les jeux</h2><p>Une collection, plusieurs façons de jouer.</p></div></div>
+<div class="grid">
+<a class="game" style="--accent:#e7bd70" href="dice-defense.html"><span class="label">Stratégie</span><div class="art">🎲</div><h3>Dice Defense</h3><p>Place tes dés, améliore ta défense et protège le portail vague après vague.</p><span class="launch">Jouer maintenant →</span></a>
+<a class="game" style="--accent:#75baff" href="chess.html"><span class="label">Réflexion</span><div class="art">♞</div><h3>Échecs</h3><p>Prépare tes coups, développe ta stratégie et tente de prendre l'avantage.</p><span class="launch">Jouer maintenant →</span></a>
+<a class="game" style="--accent:#65e8ff" href="labyrinthe.html"><span class="label">Exploration</span><div class="art">🌀</div><h3>Labyrinthe</h3><p>Explore des parcours et trouve ton chemin à travers les labyrinthes.</p><span class="launch">Jouer maintenant →</span></a>
+<a class="game" style="--accent:#6ee6df" href="evenements.html"><span class="label">Atelier</span><div class="art">🔵</div><h3>Labo des billes</h3><p>Découvre l'atelier interactif et expérimente avec les billes.</p><span class="launch">Ouvrir l'atelier →</span></a>
+<a class="game" style="--accent:#9c91ff" href="jeu1436.html"><span class="label">Arcade</span><div class="art">🫧</div><h3>Jeu1436 · Rchat Pile</h3><p>Empile les bulles en 3D, fais grimper ton score et bats ton record.</p><span class="launch">Jouer maintenant →</span></a>
+</div>
+</section>
+</main>
+<footer><div class="wrap">Rchat · Arcade — Tous les jeux au même endroit.</div></footer>
+</body></html>
