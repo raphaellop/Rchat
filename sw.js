@@ -1,4 +1,4 @@
-const CACHE_NAME = "rchat-static-v60-stability";
+const CACHE_NAME = "rchat-static-v61-navigation-assets";
 const APP_SHELL = [
   "./index.html",
   "./chat.html",
@@ -27,6 +27,7 @@ const APP_SHELL = [
   "./RR_animations_premium(1).html",
   "./manifest.webmanifest",
   "./rchat-global.css",
+  "./rchat-global.css?v=4.0.6",
   "./rchat-experience.css",
   "./rchat-experience.css?v=4.2.0",
   "./rchat-community.js",
