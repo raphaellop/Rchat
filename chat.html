@@ -623,12 +623,26 @@ body.signup-pending-mode #app,body.signup-pending-mode footer{pointer-events:non
 #members .plus-badge{display:inline-grid;place-items:center;margin-left:6px;padding:1px 5px;border:1px solid rgba(211,174,255,.4);border-radius:7px;background:linear-gradient(135deg,#a878ff,#6c52d9);color:white;font-size:9px;line-height:1.5;vertical-align:middle}
 @media(hover:none){#members .member:hover{transform:none}#members .member:active{transform:scale(.98)}}
 @media(prefers-reduced-motion:reduce){#members .member,#members .member:before{transition:none!important}}
+
+/* Chargement d'ouverture : animation courte, sans bloquer l'interface */
+#rchat-loading{position:fixed;inset:0;z-index:2000;display:grid;place-items:center;padding:24px;background:rgba(4,9,24,.82);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);opacity:0;visibility:hidden;pointer-events:none;transition:opacity .22s ease,visibility .22s ease}
+#rchat-loading.is-active{opacity:1;visibility:visible;pointer-events:auto}
+.rchat-loader-card{display:flex;flex-direction:column;align-items:center;gap:15px;min-width:190px;padding:27px 32px;border:1px solid rgba(210,229,255,.2);border-radius:24px;background:linear-gradient(145deg,rgba(30,48,91,.76),rgba(8,16,39,.84));box-shadow:0 24px 80px rgba(0,0,0,.35),inset 0 1px 0 rgba(255,255,255,.12)}
+.rchat-loader-mark{position:relative;width:76px;height:76px;display:grid;place-items:center;border-radius:24px;background:linear-gradient(145deg,#b9ccff,#819eff 58%,#83eaf4);color:#071126;font:800 31px var(--display);box-shadow:0 10px 35px rgba(111,151,255,.3),inset 0 1px 0 rgba(255,255,255,.7);animation:rchat-mark-breathe 1.15s ease-in-out infinite}
+.rchat-loader-orbit{position:absolute;inset:-13px;border:1.5px solid rgba(128,234,255,.22);border-radius:50%;animation:rchat-orbit-spin 1.25s linear infinite}
+.rchat-loader-orbit:before,.rchat-loader-orbit:after{content:"";position:absolute;width:8px;height:8px;border-radius:50%;background:#83eaf4;box-shadow:0 0 13px #83eaf4}
+.rchat-loader-orbit:before{top:7px;left:11px}.rchat-loader-orbit:after{right:1px;bottom:15px;width:5px;height:5px;background:#a9bdff;box-shadow:0 0 12px #a9bdff}
+.rchat-loader-caption{color:#f3f7ff;font:700 12px var(--body);letter-spacing:.12em;text-transform:uppercase}
+.rchat-loader-caption:after{content:"";display:inline-block;width:18px;text-align:left;animation:rchat-loader-dots 1s steps(4,end) infinite}
+@keyframes rchat-orbit-spin{to{transform:rotate(360deg)}}@keyframes rchat-mark-breathe{50%{transform:scale(.94);filter:brightness(1.12)}}@keyframes rchat-loader-dots{0%{content:""}25%{content:"."}50%{content:".."}75%,100%{content:"..."}}
+@media(prefers-reduced-motion:reduce){.rchat-loader-mark,.rchat-loader-orbit,.rchat-loader-caption:after{animation:none!important}}
 </style>
 <link rel="canonical" href="https://raphaellop.github.io/Rchat/chat.html">
 <meta name="robots" content="noindex, nofollow">
 <link rel="stylesheet" href="rchat-experience.css?v=4.2.0">
 </head>
 <body class="chat" data-rchat-page="chat">
+<div id="rchat-loading" aria-hidden="true" role="status" aria-label="Chargement de Rchat"><div class="rchat-loader-card"><div class="rchat-loader-mark" aria-hidden="true">R<span class="rchat-loader-orbit"></span></div><div class="rchat-loader-caption">Préparation du chat</div></div></div>
 <script src="./rchat-maintenance.js?v=20261230-cleanup-1"></script>
 <header class="site-header">
  <div class="header-inner">
@@ -995,19 +1009,32 @@ $("login").onclick=()=>authAction("login");$("signup").onclick=()=>authAction("s
 ["username","email","password","passwordConfirm"].forEach(id=>$(id).addEventListener("keydown",e=>{if(e.key==="Enter"){e.preventDefault();$("signupNext").click()}}));
 $("reset").onclick=async()=>{const email=prompt("Adresse e-mail associée à ton compte Rchat :");if(!email||!email.trim())return;const {error}=await db.auth.resetPasswordForEmail(email.trim(),{redirectTo:location.origin+location.pathname});toast(error?error.message:"E-mail de réinitialisation envoyé si le compte existe.");};
 $("logout").onclick=()=>db.auth.signOut();
+function showRchatLoading(){
+ const overlay=$("rchat-loading");if(!overlay)return performance.now();
+ overlay.classList.add("is-active");overlay.setAttribute("aria-hidden","false");return performance.now();
+}
+async function hideRchatLoading(startedAt){
+ const remaining=Math.max(0,520-(performance.now()-(startedAt||performance.now())));
+ if(remaining)await new Promise(resolve=>setTimeout(resolve,remaining));
+ const overlay=$("rchat-loading");if(!overlay)return;
+ overlay.classList.remove("is-active");overlay.setAttribute("aria-hidden","true");
+}
 async function start(u){
  // L'autorisation a déjà été vérifiée une fois par authAction() ou getSession().
  // Ne surtout pas refaire une seconde vérification ici.
- user=u;
- await startRchatPresence();$("auth").style.display="none";$("app").style.display="flex";
- await loadStaffRole();await loadProfile();await loadChannels();await loadMembers();await loadPrivateChats();if(channel)await loadMessages();
- db.channel("rchat3-chat-live").on("postgres_changes",{event:"*",schema:"public",table:"rchat3_messages"},async payload=>{if(activeDM){return}if(channel&&payload.new?.channel_id===channel.id)await loadMessages();await loadUnreadIndicators()}).subscribe();
- db.channel("rchat3-private-live").on("postgres_changes",{event:"*",schema:"public",table:"rchat3_private_messages"},payload=>{loadPrivateChats();if(activeDM&&(payload.new?.sender_id===activeDM||payload.new?.recipient_id===activeDM))loadPrivateMessages()}).subscribe();
- if(pollLive)await db.removeChannel(pollLive);
- pollLive=db.channel("rchat4-polls-live")
-  .on("postgres_changes",{event:"*",schema:"public",table:"rchat3_polls"},payload=>{if(channel&&payload.new?.channel_id===channel.id)loadPolls()})
-  .on("postgres_changes",{event:"*",schema:"public",table:"rchat3_poll_votes"},()=>{if(channel&&!activeDM)loadPolls()})
-  .subscribe();
+ const loadingStarted=showRchatLoading();
+ try{
+  user=u;
+  await startRchatPresence();$("auth").style.display="none";$("app").style.display="flex";
+  await loadStaffRole();await loadProfile();await loadChannels();await loadMembers();await loadPrivateChats();if(channel)await loadMessages();
+  db.channel("rchat3-chat-live").on("postgres_changes",{event:"*",schema:"public",table:"rchat3_messages"},async payload=>{if(activeDM){return}if(channel&&payload.new?.channel_id===channel.id)await loadMessages();await loadUnreadIndicators()}).subscribe();
+  db.channel("rchat3-private-live").on("postgres_changes",{event:"*",schema:"public",table:"rchat3_private_messages"},payload=>{loadPrivateChats();if(activeDM&&(payload.new?.sender_id===activeDM||payload.new?.recipient_id===activeDM))loadPrivateMessages()}).subscribe();
+  if(pollLive)await db.removeChannel(pollLive);
+  pollLive=db.channel("rchat4-polls-live")
+   .on("postgres_changes",{event:"*",schema:"public",table:"rchat3_polls"},payload=>{if(channel&&payload.new?.channel_id===channel.id)loadPolls()})
+   .on("postgres_changes",{event:"*",schema:"public",table:"rchat3_poll_votes"},()=>{if(channel&&!activeDM)loadPolls()})
+   .subscribe();
+ }finally{await hideRchatLoading(loadingStarted);}
 }
 
 async function startRchatPresence(){
