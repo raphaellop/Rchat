@@ -1,191 +1,54 @@
-
-<!DOCTYPE html>
+<!doctype html>
 <html lang="fr">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="theme-color" content="#080b16">
-
-  <title>Rchat IA — Rchat</title>
-
-  <style>
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-    }
-
-    body {
-      min-height: 100vh;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      padding: 24px;
-      background:
-        radial-gradient(ellipse at 50% 35%,
-          rgba(67, 55, 180, .19), transparent 55%),
-        #080b16;
-      color: #f5f6ff;
-      font-family: -apple-system, BlinkMacSystemFont,
-        "Segoe UI", sans-serif;
-    }
-
-    .container {
-      width: 100%;
-      max-width: 440px;
-      text-align: center;
-      animation: appear .7s ease both;
-    }
-
-    .logo {
-      width: 76px;
-      height: 76px;
-      margin: 0 auto 25px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      border-radius: 23px;
-      background: linear-gradient(135deg, #087cff, #702cff);
-      box-shadow: 0 12px 45px rgba(80, 65, 255, .3);
-      font-size: 43px;
-      font-weight: 900;
-    }
-
-    h1 {
-      font-size: 29px;
-      font-weight: 850;
-      letter-spacing: -1px;
-      margin-bottom: 12px;
-    }
-
-    h1 span {
-      background: linear-gradient(90deg, #53a7ff, #a17aff);
-      -webkit-background-clip: text;
-      background-clip: text;
-      color: transparent;
-    }
-
-    p {
-      color: #929bb5;
-      font-size: 15px;
-      line-height: 1.7;
-    }
-
-    .loading {
-      width: 38px;
-      height: 38px;
-      margin: 35px auto 17px;
-      border: 3px solid rgba(255,255,255,.1);
-      border-top-color: #7960ff;
-      border-right-color: #258aff;
-      border-radius: 50%;
-      animation: spin .8s linear infinite;
-    }
-
-    .status {
-      color: #aab4d0;
-      font-size: 13px;
-    }
-
-    .button {
-      display: inline-block;
-      margin-top: 30px;
-      padding: 14px 25px;
-      border-radius: 14px;
-      background: linear-gradient(110deg, #087cff, #702cff);
-      color: white;
-      text-decoration: none;
-      font-size: 14px;
-      font-weight: 750;
-      transition: transform .2s, box-shadow .2s;
-    }
-
-    .button:hover {
-      transform: translateY(-3px);
-      box-shadow: 0 8px 25px rgba(80,80,255,.3);
-    }
-
-    footer {
-      margin-top: 65px;
-      color: #58627c;
-      font-size: 11px;
-      letter-spacing: .5px;
-    }
-
-    @keyframes spin {
-      to { transform: rotate(360deg); }
-    }
-
-    @keyframes appear {
-      from { opacity: 0; transform: translateY(15px); }
-      to { opacity: 1; transform: translateY(0); }
-    }
-
-    @media (prefers-reduced-motion: reduce) {
-      *, *::before, *::after {
-        animation-duration: .01ms !important;
-        transition-duration: .01ms !important;
-      }
-    }
-  </style>
-  <link rel="stylesheet" href="rchat-global.css?v=4.0.6">
-<link rel="canonical" href="https://raphaellop.github.io/Rchat/ia.html">
-<meta name="robots" content="noindex, nofollow">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#080d24">
+<meta name="description" content="Accède à RchatIA, l'espace assistant intelligent de Rchat.">
+<title>RchatIA — Assistant intelligent</title>
+<link rel="stylesheet" href="rchat-global.css?v=4.0.6">
 <link rel="stylesheet" href="rchat-experience.css?v=4.2.0">
+<link rel="canonical" href="https://raphaellop.github.io/Rchat/ia.html">
+<style>
+:root{color-scheme:dark;--line:#9cbaff35;--muted:#aebde4}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;min-height:100vh;color:#f5f7ff;font:15px/1.6 Inter,system-ui,-apple-system,"Segoe UI",sans-serif;background:radial-gradient(ellipse at 12% 0,#174d9b 0,transparent 36%),radial-gradient(ellipse at 90% 15%,#632d9c 0,transparent 34%),linear-gradient(145deg,#060a21,#0c1742 62%,#160d3b)}
+a{color:inherit;text-decoration:none}.wrap{width:min(1050px,calc(100% - 34px));margin:auto}
+header{height:68px;display:flex;align-items:center;border-bottom:1px solid var(--line);background:#050a20c9;backdrop-filter:blur(18px)}
+nav{display:flex;align-items:center;justify-content:space-between;gap:14px;width:100%}.brand{display:flex;align-items:center;gap:10px;font-weight:950;font-size:1.2rem}.mark{width:40px;height:40px;display:grid;place-items:center;border-radius:14px;background:linear-gradient(145deg,#22caff,#7045ed);box-shadow:0 0 25px #398bff55;font-size:1.35rem}
+.back{padding:9px 13px;border:1px solid var(--line);border-radius:12px;background:#ffffff0b;color:#dce7ff;font-weight:750}
+main{padding:42px 0 65px}.hero{position:relative;overflow:hidden;padding:clamp(24px,5vw,48px);border:1px solid #9db8ff45;border-radius:30px;background:linear-gradient(125deg,#102b68ed,#19245deF 52%,#40206feF);box-shadow:0 25px 70px #0005,inset 0 1px #ffffff28}
+.hero:after{content:"∞";position:absolute;right:4%;bottom:-105px;font-size:clamp(190px,32vw,330px);font-weight:900;line-height:1;color:#ffffff0a;pointer-events:none}
+.content{position:relative;z-index:1;max-width:680px}.kicker{display:inline-flex;align-items:center;gap:8px;padding:7px 12px;border:1px solid #a7dfff44;border-radius:99px;background:#4bcaff12;color:#c7f1ff;font-size:.73rem;font-weight:850;letter-spacing:.13em}.pulse{width:8px;height:8px;border-radius:50%;background:#61e5c1;box-shadow:0 0 12px #61e5c1}
+h1{font-size:clamp(2.6rem,7vw,5rem);line-height:1.02;letter-spacing:-.065em;margin:19px 0 12px}h1 span{background:linear-gradient(90deg,#5de7ff,#b7a0ff,#ff9be8);background-clip:text;color:transparent}
+.lead{max-width:570px;color:#d1ddff;font-size:1.02rem;margin:0}
+.actions{display:flex;flex-wrap:wrap;gap:11px;margin-top:27px}.primary,.secondary{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:49px;padding:12px 18px;border-radius:14px;font-weight:850;transition:transform .18s,filter .18s}.primary{color:#10244f;background:linear-gradient(110deg,#8feaff,#c9b8ff);box-shadow:0 10px 28px #42a9ff30}.secondary{border:1px solid #b5caff50;background:#ffffff0b;color:#e8efff}.primary:hover,.secondary:hover{transform:translateY(-2px);filter:brightness(1.08)}
+.status{display:flex;align-items:flex-start;gap:10px;margin-top:18px;color:#c2d0f4;font-size:.85rem}.status-icon{display:grid;place-items:center;flex:none;width:24px;height:24px;border-radius:8px;background:#ffffff13;color:#8ee9ff}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:13px;margin-top:18px}.feature{padding:19px;border:1px solid var(--line);border-radius:19px;background:linear-gradient(145deg,#14295be8,#0b153beF);box-shadow:0 12px 28px #0002}.feature .ico{width:39px;height:39px;display:grid;place-items:center;border-radius:13px;background:#ffffff12;color:#8feaff;font-size:1.2rem}.feature h2{font-size:1rem;margin:12px 0 4px}.feature p{font-size:.84rem;color:var(--muted);margin:0}
+.note{margin-top:17px;padding:16px 18px;border:1px solid #a9bdff30;border-radius:17px;background:#081332a8;color:#bdcbee;font-size:.84rem}.note strong{color:#fff}
+footer{padding:18px 0 30px;border-top:1px solid var(--line);color:#9aaad7;font-size:.82rem}.foot{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}.foot a{color:#c6d9ff}
+@media(max-width:700px){main{padding:24px 0 42px}.hero{border-radius:23px}.grid{grid-template-columns:1fr}.feature{display:flex;align-items:center;gap:13px}.feature .ico{flex:none}.feature h2{margin:0 0 3px}.actions{flex-direction:column}.actions a{width:100%}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{scroll-behavior:auto!important;transition:none!important}}
+</style>
 </head>
-
 <body>
 <script src="./rchat-maintenance.js?v=20261230-cleanup-1"></script>
-  <main class="container">
-
-    <div class="logo">∞</div>
-
-    <h1>Rchat <span>IA</span></h1>
-
-    <p>
-      Ton assistant intelligent t'attend.
-      Ouvre le nouvel espace RchatIA lorsque tu es prêt. La redirection n’est plus automatique.
-    </p>
-
-    <div class="loading" aria-hidden="true"></div>
-
-    <div class="status">
-      Prêt à ouvrir le service externe.
-    </div>
-
-    <a
-      class="button"
-      href="https://rchatia.raphaelgonthier.workers.dev/"
-    >
-      Accéder à RchatIA →
-    </a>
-
-    <footer>
-      RCHAT · COMMUNITY SPACE
-    </footer>
-
-  </main>
-
-  <script>
-    const destination = "https://rchatia.raphaelgonthier.workers.dev/";
-    const access = document.querySelector(".button");
-    const status = document.querySelector(".status");
-    access.addEventListener("click", async event => {
-      event.preventDefault();
-      access.setAttribute("aria-disabled","true");
-      access.textContent = "Connexion en cours…";
-      status.textContent = "Vérification de la disponibilité de RchatIA…";
-      try {
-        const check = await fetch(destination,{mode:"no-cors",cache:"no-store",signal:AbortSignal.timeout(7000)});
-        status.textContent = "Ouverture de RchatIA…";
-        window.location.assign(destination);
-      } catch {
-        status.textContent = "RchatIA ne répond pas pour le moment. Vérifie ta connexion ou réessaie plus tard.";
-        access.removeAttribute("aria-disabled");
-        access.textContent = "Réessayer d’ouvrir RchatIA →";
-      }
-    });
-  </script>
-<script src="rchat-community.js?v=4.0.1"></script>
-</body>
-</html>
+<header><div class="wrap"><nav aria-label="Navigation principale"><a class="brand" href="index.html"><span class="mark">R</span> Rchat</a><a class="back" href="index.html">← Retour à l’accueil</a></nav></div></header>
+<main class="wrap">
+<section class="hero" aria-labelledby="title"><div class="content">
+<div class="kicker"><span class="pulse"></span> ESPACE INTELLIGENCE ARTIFICIELLE</div>
+<h1 id="title">Rchat<span>IA</span></h1>
+<p class="lead">Un espace dédié à ton assistant intelligent, accessible depuis l’univers Rchat. Lance le service dans son interface dédiée.</p>
+<div class="actions"><a class="primary" id="openAssistant" href="https://rchatia.raphaelgonthier.workers.dev/" target="_blank" rel="noopener noreferrer">Ouvrir RchatIA <span aria-hidden="true">↗</span></a><a class="secondary" href="index.html">Explorer Rchat</a></div>
+<div class="status" role="status"><span class="status-icon">i</span><span>RchatIA s’ouvre dans un nouvel onglet. Si rien ne se passe, autorise l’ouverture de la page ou utilise le lien direct ci-dessous.</span></div>
+</div></section>
+<section class="grid" aria-label="À propos de RchatIA">
+<article class="feature"><span class="ico" aria-hidden="true">✦</span><div><h2>Un espace dédié</h2><p>Une interface séparée pour retrouver les fonctions de l’assistant.</p></div></article>
+<article class="feature"><span class="ico" aria-hidden="true">⌁</span><div><h2>Accès direct</h2><p>Le bouton ouvre le service RchatIA sans détour ni fausse vérification.</p></div></article>
+<article class="feature"><span class="ico" aria-hidden="true">◈</span><div><h2>Dans l’univers Rchat</h2><p>Reviens à l’accueil ou aux discussions en quelques secondes.</p></div></article>
+</section>
+<div class="note"><strong>À savoir :</strong> cette page est le portail d’accès. La disponibilité, la connexion et les fonctions de l’assistant dépendent du service RchatIA lui-même.</div>
+</main>
+<footer><div class="wrap foot"><span>© <span id="year"></span> Rchat · RchatIA</span><span><a href="chat.html">Discussions</a> · <a href="jeux.html">Jeux</a> · <a href="profil.html">Profil</a></span></div></footer>
+<script>document.getElementById('year').textContent=new Date().getFullYear();</script>
+<script src="rchat-community.js?v=4.0.1" defer></script>
+</body></html>
