@@ -92,3 +92,8 @@ Les retours et propositions d’amélioration sont les bienvenus. Pour signaler 
 ## Licence
 
 Rchat est un logiciel propriétaire. Tous droits réservés à son créateur ; la publication du dépôt ne donne pas le droit de copier, modifier ou redistribuer le code. Consulte le fichier [LICENSE](LICENSE) pour les conditions complètes.
+
+
+## Organisation du dépôt
+
+La carte des dossiers, les règles de rangement et les précautions de performance sont décrites dans [docs/STRUCTURE.md](docs/STRUCTURE.md). Les chemins des pages publiques restent à la racine pour préserver les URL GitHub Pages existantes.
