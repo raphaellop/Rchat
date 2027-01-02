@@ -117,6 +117,19 @@ body.is-installed-app #centre-informations .info-links{grid-template-columns:rep
 body.is-installed-app .app-auth-actions{display:flex;align-items:center;gap:9px;flex-wrap:wrap;margin-top:18px}
 body.is-installed-app .app-auth-actions .auth-home-btn{min-height:42px;padding:9px 13px;font-size:.82rem}
 @media(max-width:520px){.hero .auth-home-actions{flex-direction:column}.hero .auth-home-btn{width:100%}body.is-installed-app .app-auth-actions{align-items:stretch;flex-direction:column}body.is-installed-app .app-auth-actions .auth-home-btn{width:100%}}
+
+/* Portail des jeux : un seul accès visuel depuis l'accueil */
+.game-hub-card{min-height:176px;justify-content:flex-end;background:radial-gradient(circle at 50% 20%,#7452d966,transparent 58%),linear-gradient(145deg,#17245e,#0b1236 78%);border-color:#a98bff66}
+.game-hub-card .game-hub-art{height:105px;display:flex;align-items:center;justify-content:center;gap:clamp(4px,1.3vw,17px);position:relative}
+.game-hub-card .game-hub-art:before{content:"";position:absolute;width:190px;height:80px;bottom:2px;border-radius:50%;background:radial-gradient(ellipse,#8a5cff55,transparent 70%);filter:blur(8px)}
+.game-hub-card .chess-piece{position:relative;display:grid;place-items:center;line-height:1;font-family:Georgia,serif;text-shadow:0 5px 0 #16113b,0 8px 18px #000b;filter:drop-shadow(0 0 12px #9c7aff66)}
+.game-hub-card .queen{font-size:clamp(45px,5vw,63px);color:#f5d6ff}
+.game-hub-card .knight{font-size:clamp(48px,5.5vw,70px);color:#a8e8ff;transform:translateY(-5px)}
+.game-hub-card .rook{font-size:clamp(42px,4.7vw,59px);color:#f3c878}
+.game-hub-card .pawn{font-size:clamp(39px,4.3vw,54px);color:#c7caff}
+.game-hub-card:hover .chess-piece{animation:chessLift .45s ease both}
+@keyframes chessLift{50%{transform:translateY(-9px) rotate(-3deg)}}
+@media(max-width:650px){.game-hub-card .game-hub-art{height:90px}}
 </style>
 <link rel="canonical" href="https://raphaellop.github.io/Rchat/">
 <link rel="stylesheet" href="rchat-experience.css?v=4.2.0">
@@ -162,15 +175,33 @@ body.is-installed-app .app-auth-actions .auth-home-btn{min-height:42px;padding:9
 <section class="apps"><div class="wrap">
 <div class="section-title"><div><h2>Explorer les applications</h2><p>Retrouve tous les espaces et outils de Rchat au même endroit.</p></div><input class="search" id="search" type="search" placeholder="Rechercher une application…" aria-label="Rechercher une application"></div>
 <div class="app-grid" id="appGrid">
+
+  </div>
+ </div>
+</section>
+
+<section class="hero"><div class="wrap">
+<span class="eyebrow"><span class="dot"></span> TON ESPACE RCHAT</span>
+<h1>Tout <span>Rchat</span>, au même endroit.</h1>
+<p>Retrouve tes applications, tes espaces communautaires et les informations essentielles depuis un accueil unique.</p>
+<div class="hero-meta"><span class="meta">✦ 13 applications</span><span class="meta">◈ Une seule plateforme</span><span class="meta">↗ Accès direct</span></div>
+<div class="auth-home-actions"><a class="auth-home-btn" href="chat.html#auth">Créer un compte <span aria-hidden="true">→</span></a><a class="auth-home-btn secondary" href="chat.html#auth"><span class="google-g" aria-hidden="true">G</span> Se connecter avec Google</a></div>
+</div></section>
+<section class="apps"><div class="wrap">
+<div class="section-title"><div><h2>Explorer les applications</h2><p>Retrouve tous les espaces et outils de Rchat au même endroit.</p></div><input class="search" id="search" type="search" placeholder="Rechercher une application…" aria-label="Rechercher une application"></div>
+<div class="app-grid" id="appGrid">
 <a class="app" style="--accent:#24caff;--ix:0%;--iy:0%" href="chat.html" data-name="chat discussions"><span class="app-top"><img class="app-icon" src="assets/app-icons-3d/chat.webp" alt=""></span><strong>Discussions</strong><small>Discute avec la communauté</small></a>
 <a class="app" style="--accent:#a66aff;--ix:33.333%;--iy:0%" href="conversations.html" data-name="code chat conversations"><span class="app-top"><img class="app-icon" src="assets/app-icons-3d/code-chat.webp" alt=""></span><strong>CODE CHAT</strong><small>Conversations privées et groupes</small></a>
 <a class="app" style="--accent:#25cfff;--ix:66.666%;--iy:0%" href="communaute.html" data-name="communauté membres"><span class="app-top"><img class="app-icon" src="assets/app-icons-3d/communaute.webp" alt=""></span><strong>Communauté</strong><small>Publications et échanges</small></a>
 <a class="app" style="--accent:#328cff;--ix:100%;--iy:0%" href="evenements-communautaires.html" data-name="événements calendrier"><span class="app-top"><img class="app-icon" src="assets/app-icons-3d/evenements.webp" alt=""></span><strong>Événements</strong><small>Rendez-vous et activités</small></a>
-<a class="app" style="--accent:#e0b25c;--ix:100%;--iy:100%" href="dice-defense.html" data-name="dice defense dés royaume stratégie jeu"><span class="app-top"><span class="app-icon" aria-hidden="true" style="display:grid;place-items:center;font-size:43px;background:linear-gradient(145deg,#67472b,#bd8b43);border-radius:18px">🎲</span></span><strong>Dice Defense</strong><small>Défends le portail · +1 point par vague</small></a>
+
+<a class="app game-hub-card" style="--accent:#a98bff" href="jeux.html" data-name="jeux arcade jeux rchat dice defense échecs labyrinthe billes pile">
+<span class="game-hub-art" aria-hidden="true"><span class="chess-piece queen">♛</span><span class="chess-piece knight">♞</span><span class="chess-piece rook">♜</span><span class="chess-piece pawn">♟</span></span>
+<strong>Les jeux Rchat</strong><small>Un seul espace pour retrouver tous les jeux</small><span class="tag">Arcade</span></a>
 <a class="app" style="--accent:#ffbd45;--ix:0%;--iy:50%" href="defis.html" data-name="défis trophée"><span class="app-top"><img class="app-icon" src="assets/app-icons-3d/defis.webp" alt=""></span><strong>Défis</strong><small>Relève de nouveaux défis</small></a>
-<a class="app" style="--accent:#398bff;--ix:33.333%;--iy:50%" href="chess.html" data-name="échecs jeu"><span class="app-top"><img class="app-icon" src="assets/app-icons-3d/echecs.webp" alt=""></span><strong>Échecs</strong><small>Joue et progresse</small></a>
-<a class="app" style="--accent:#38caff;--ix:66.666%;--iy:50%" href="labyrinthe.html" data-name="labyrinthe jeux exploration"><span class="app-top"><img class="app-icon" src="assets/app-icons-3d/jeu-labyrinthe.webp" alt=""></span><strong>Labyrinthe</strong><small>Explore des mondes générés</small></a>
-<a class="app" style="--accent:#38d9e8;--ix:100%;--iy:50%" href="evenements.html" data-name="labo billes médias atelier"><span class="app-top"><img class="app-icon" src="assets/app-icons-3d/jeu-billes.webp" alt=""></span><strong>Labo des billes</strong><small>Atelier interactif</small></a>
+
+
+
 <a class="app" style="--accent:#42d7ff;--ix:0%;--iy:100%" href="jeu1436.html" data-name="jeu1436 rchat pile jeu bulles records score"><span class="app-top"><img class="app-icon" src="assets/app-icons-3d/jeu-billes.webp" alt=""></span><strong>Jeu1436 · Rchat Pile</strong><small>Empile les bulles en 3D et bats ton record</small></a>
 <a class="app" style="--accent:#5cdfff;--ix:0%;--iy:100%" href="ia.html" data-name="rchatia intelligence artificielle assistant"><span class="app-top"><img class="app-icon" src="assets/app-icons-3d/rchat-ia.webp" alt=""></span><strong>RchatIA</strong><small>Ton assistant intelligent</small></a>
 <a class="app" style="--accent:#9a78ff;--ix:33.333%;--iy:100%" href="profil.html" data-name="profil compte"><span class="app-top"><img class="app-icon" src="assets/app-icons-3d/profil.webp" alt=""></span><strong>Profil</strong><small>Personnalise ton espace</small></a>
