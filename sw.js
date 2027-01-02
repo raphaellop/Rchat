@@ -1,4 +1,4 @@
-const CACHE_NAME = "rchat-static-v62-light-install";
+const CACHE_NAME = "rchat-static-v63-fast-static-assets";
 // Cache initial volontairement léger : les autres pages et ressources sont
 // mises en cache automatiquement après leur première visite (stratégie réseau d'abord).
 const APP_SHELL = [
@@ -79,6 +79,28 @@ self.addEventListener("fetch", (event) => {
 
   const url = new URL(request.url);
   if (url.origin !== self.location.origin) return;
+
+  // Ressources statiques : servir le cache immédiatement lorsqu'il existe,
+  // puis le rafraîchir en arrière-plan pour accélérer les visites suivantes.
+  if (["style", "script", "image", "font"].includes(request.destination)) {
+    event.respondWith((async () => {
+      const cache = await caches.open(CACHE_NAME);
+      const cached = await cache.match(request);
+      const update = fetch(request).then(async (response) => {
+        if (response && response.ok && response.type === "basic") {
+          try { await cache.put(request, response.clone()); } catch (_) {}
+        }
+        return response;
+      }).catch(() => null);
+
+      if (cached) {
+        event.waitUntil(update.then(() => undefined));
+        return cached;
+      }
+      return (await update) || Response.error();
+    })());
+    return;
+  }
 
   event.respondWith((async () => {
     const cache = await caches.open(CACHE_NAME);
